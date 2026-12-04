@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=7a4db1c">
-  <script src="../../assets/js/theme.js?v=7a4db1c" defer></script>
-  <script src="../../assets/js/phone3d.js?v=7a4db1c" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=29688fb">
+  <script src="../../assets/js/theme.js?v=29688fb" defer></script>
+  <script src="../../assets/js/phone3d.js?v=29688fb" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -109,6 +109,9 @@
         <h2 id="bandit-news">New in build 2026-12-04</h2>
         <ul>
           <li>From build 2026-11-25 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
+          <li>The phone no longer stops on the battery symbol when it restarts with a charger connected. The Nokia UEFI and Android were using the same register of the power chip for two different things, and after a quick restart near a full battery the UEFI took the battery for empty. Android now writes the real charge there.</li>
+          <li>The battery gauge uses the Nokia data of the BV-4BW. It was counting about 2590 mAh instead of 3400, so the percentage went down about 30% faster than the real charge. A full discharge with the new data has not been measured yet.</li>
+          <li>The percentage no longer runs for the first 20 minutes after a boot, and on a weak USB port it no longer goes up while the battery discharges.</li>
           <li>Closing an app costs less work. Android keeps a preview of every closed app for the recents screen: storing it took 160 ms of CPU on the 1520, now 71 ms. The previews are a little softer and the close animation is the same.</li>
           <li>Smoothness measured on a 1520 in real apps: Telegram X with chats open, switching apps from recents, Settings, Chrome and Google Maps show 97 to 100% of frames on time. Heavy apps can still drop frames while they open.</li>
           <li>Everything of builds 2026-11-26 and 2026-11-25 is in this build: less drain with the screen off, no more Wi-Fi band jumps, the Updater download that resumes by itself, the fix for the hang at boot, the camera changes from the 930 and the new thermal limits.</li>

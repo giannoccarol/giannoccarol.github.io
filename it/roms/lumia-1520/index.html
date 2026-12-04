@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=7a4db1c">
-  <script src="../../../assets/js/theme.js?v=7a4db1c" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=7a4db1c" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=29688fb">
+  <script src="../../../assets/js/theme.js?v=29688fb" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=29688fb" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -109,6 +109,9 @@
         <h2 id="bandit-news">Novità della build del 04/12/2026</h2>
         <ul>
           <li>Dalla build del 25/11/2026 questa build si installa da Impostazioni &gt; Sistema &gt; Aggiornamenti, senza PC.</li>
+          <li>Il telefono non si ferma più sul simbolo della batteria quando si riavvia con un caricatore collegato. La UEFI di Nokia e Android usavano lo stesso registro del chip di alimentazione per due cose diverse, e dopo un riavvio ravvicinato a batteria quasi piena la UEFI credeva la batteria scarica. Ora Android ci scrive la carica vera.</li>
+          <li>L’indicatore della batteria usa i dati Nokia della BV-4BW. Contava circa 2590 mAh invece di 3400, quindi la percentuale scendeva circa il 30% più in fretta della carica vera. Una scarica completa con i dati nuovi non è ancora stata misurata.</li>
+          <li>La percentuale non corre più nei primi 20 minuti dopo l’avvio, e su una porta USB debole non sale più mentre la batteria si scarica.</li>
           <li>Chiudere un’app costa meno lavoro. Android tiene un’anteprima di ogni app chiusa per la schermata delle app recenti: salvarla costava 160 ms di CPU sul 1520, ora 71 ms. Le anteprime sono un po’ meno nitide e l’animazione di chiusura è la stessa.</li>
           <li>Fluidità misurata su un 1520 nelle app vere: Telegram X con le chat aperte, il cambio app dai recenti, Impostazioni, Chrome e Google Maps hanno dal 97 al 100% dei fotogrammi in tempo. Le app pesanti possono ancora perdere fotogrammi mentre si aprono.</li>
           <li>In questa build c’è tutto quello delle build del 26/11/2026 e del 25/11/2026: meno consumo a schermo spento, niente più salti del Wi-Fi tra le bande, il download dell’Updater che riprende da solo, la correzione del blocco all’avvio, le modifiche alla fotocamera arrivate dal 930 e i nuovi limiti termici.</li>
