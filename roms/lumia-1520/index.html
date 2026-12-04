@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=5b0d3c5">
-  <script src="../../assets/js/theme.js?v=5b0d3c5" defer></script>
-  <script src="../../assets/js/phone3d.js?v=5b0d3c5" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=9a02eb2">
+  <script src="../../assets/js/theme.js?v=9a02eb2" defer></script>
+  <script src="../../assets/js/phone3d.js?v=9a02eb2" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -159,7 +159,7 @@
           <div>
             <h4>Calls and sound</h4>
             <ul class="mark is-works">
-              <li>Outgoing calls</li>
+              <li>Calls with the earpiece and the microphone. The other side hears the voice a little low</li>
               <li>Loudspeaker (TI TAS2552 amplifier) and earpiece</li>
               <li>Headset jack detection</li>
             </ul>
@@ -174,8 +174,9 @@
             </ul>
           </div>
           <div>
-            <h4>Sensors, storage and battery</h4>
+            <h4>Location, sensors, storage and battery</h4>
             <ul class="mark is-works">
+              <li>GPS with a satellite fix</li>
               <li>Accelerometer, gyroscope, magnetometer, light, proximity</li>
               <li>MicroSD, also as adoptable storage</li>
               <li>Battery percentage and charging, also Qi wireless</li>
@@ -193,9 +194,7 @@
               <li>The camera changes of build 2026-11-25 (video exposure, 1080p at 60 fps): measured on the 930, not tried on a 1520 yet</li>
               <li>The thermal limits at their real temperatures</li>
               <li>Updates through the Updater with Google apps installed: the test phone has none</li>
-              <li>Microphone in calls: the earlier test turned out to be unreliable on these phones, so it needs a new one</li>
               <li>Incoming calls</li>
-              <li>Calls, SMS and mobile data with this build, not tested again yet</li>
               <li>The clock after a full power off with this build</li>
               <li>Always-on display: included but off by default, never tested on a 1520</li>
               <li>Battery life over long periods</li>
@@ -205,7 +204,6 @@
           <div class="callout">
             <h3 class="status-title">Not working yet</h3>
             <ul class="mark is-broken">
-              <li>GPS: no satellite fix yet. The same software gets a fix on the Lumia 930, so an outdoor test on a 1520 comes next</li>
               <li>No deep sleep on this firmware: the CPU now powers down between wakeups, but standby still drains the battery faster than on Windows</li>
               <li>Voice in videos is audible but low and with some noise: the microphones arrive much weaker than they should</li>
               <li>SELinux is permissive</li>
