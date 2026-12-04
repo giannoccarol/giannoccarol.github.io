@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=96e27b2">
-  <script src="../../../assets/js/theme.js?v=96e27b2" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=96e27b2" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=7a4db1c">
+  <script src="../../../assets/js/theme.js?v=7a4db1c" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=7a4db1c" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -67,11 +67,11 @@
       <header class="device-hero">
         <div>
           <h1 class="device__name" id="martini-title">Lumia 930</h1>
-          <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-experimental">Build di prova</span></p>
+          <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
             <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build di prova 2026-11-26
+              Scarica la build del 26/11/2026
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Scarica l’installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a>
@@ -106,18 +106,18 @@
       </div>
 
       <section class="news" aria-labelledby="martini-news">
-        <h2 id="martini-news">Novità della build di prova del 26/11/2026</h2>
+        <h2 id="martini-news">Novità della build del 26/11/2026</h2>
         <ul>
           <li>Aggiornamenti senza PC, da Impostazioni &gt; Sistema &gt; Aggiornamenti: trova le build successive, le scarica e le installa attraverso la recovery. Se la partizione recovery è vuota, la ROM ci scrive la recovery LineageOS. Una TWRP che hai installato lì resta, e installa anche lei l’aggiornamento. Le app Google e Magisk restano, come con un sideload. Se il Wi-Fi cade durante il download, riprende da solo. Sul telefono di prova, con le app Google, un aggiornamento completo ha richiesto 2 minuti e 32 secondi dal tocco ad Android.</li>
           <li>La correzione del blocco all’avvio trovato sul <a href="../lumia-1520/">Lumia 1520</a>: il firmware video poteva partire mentre il modem si stava ancora caricando, e il telefono si bloccava fino a un riavvio forzato. Il 930 carica i firmware nello stesso modo, quindi riceve la stessa correzione: uno alla volta.</li>
           <li>Meno consumo a schermo spento: ora il clock principale del chip si spegne mentre lo schermo è spento. Di notte sul telefono di prova, senza cavo: 81,5 mA prima, 61,7 mA adesso. Non è ancora il sonno profondo.</li>
           <li>Il Wi-Fi non salta più tra 2,4 e 5 GHz. Con un segnale debole a 5 GHz il telefono cambiava banda ogni 20 secondi quando era inattivo, con una breve interruzione ogni volta. Sul telefono di prova: prima 12-15 cambi in 5 minuti, ora nessuno in 8 minuti.</li>
-          <li>Questa build contiene tutte le modifiche alla fotocamera e alla gestione termica della build di prova del 25/11/2026.</li>
+          <li>Questa build contiene tutte le modifiche alla fotocamera e alla gestione termica della build del 25/11/2026.</li>
         </ul>
       </section>
 
       <aside class="telegram" aria-label="Canale Telegram">
-        <p><strong>Segui i port di 1520 e 930 su Telegram</strong>Build di prova, avanzamenti e richieste di tester escono prima lì.</p>
+        <p><strong>Segui i port di 1520 e 930 su Telegram</strong>Nuove build, avanzamenti e richieste di tester escono prima lì.</p>
         <a class="button" href="https://t.me/Android_Port_Nokia_1520_930" data-goatcounter-click="telegram-1520-930">Entra nel canale</a>
       </aside>
 
@@ -278,8 +278,8 @@ adb sideload lineage-18.1-20261126-UNOFFICIAL-martini.zip</code></pre>
       <section class="block" id="martini-downloads" aria-labelledby="martini-downloads-title">
         <h2 id="martini-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930">ROM, build di prova 2026-11-26</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono; calibrazione e dati del modem del telefono li copia l'installer dal telefono stesso</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261125-martini" data-goatcounter-click="download-rom-930-prev">ROM, build di prova 2026-11-25</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930">ROM, build del 26/11/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono; calibrazione e dati del modem del telefono li copia l'installer dal telefono stesso</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261125-martini" data-goatcounter-click="download-rom-930-prev">ROM, build del 25/11/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Installer 0.3.4</a><span>Per Windows e Linux, in comune con il Lumia 1520</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a><span><code>twrp-3.7.0_9-0-martini.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>
