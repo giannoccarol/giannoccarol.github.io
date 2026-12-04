@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=29688fb">
-  <script src="../../assets/js/theme.js?v=29688fb" defer></script>
-  <script src="../../assets/js/phone3d.js?v=29688fb" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=5b0d3c5">
+  <script src="../../assets/js/theme.js?v=5b0d3c5" defer></script>
+  <script src="../../assets/js/phone3d.js?v=5b0d3c5" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -69,9 +69,9 @@
           <h1 class="device__name" id="martini-title">Lumia 930</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261204-martini" data-goatcounter-click="download-rom-930">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-11-26
+              Download build 2026-12-04
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Get the installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP for the Lumia 930</a>
@@ -81,7 +81,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>26 November 2026</dd></div>
+        <div><dt>Latest build</dt><dd>4 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -106,13 +106,12 @@
       </div>
 
       <section class="news" aria-labelledby="martini-news">
-        <h2 id="martini-news">New in build 2026-11-26</h2>
+        <h2 id="martini-news">New in build 2026-12-04</h2>
         <ul>
-          <li>Updates without a PC, from Settings &gt; System &gt; Updater: it finds the next builds, downloads them and installs them through the recovery. If the recovery partition is empty, the ROM writes the LineageOS recovery there. A TWRP you installed there stays, and it installs the update too. Google apps and Magisk are kept the same way as with a sideload. If the Wi-Fi drops during the download, it resumes by itself. On the test phone, with Google apps, a full update took 2 minutes 32 seconds from the tap to Android.</li>
-          <li>The fix for the hang at boot found on the <a href="../lumia-1520/">Lumia 1520</a>: the video firmware could start while the modem was still loading, and the phone froze until a forced restart. The 930 loads its firmware the same way, so it gets the same fix: one at a time.</li>
-          <li>Less drain with the screen off: the main clock of the chip now turns off while the screen is off. Overnight on the test phone, with no cable: 81.5 mA before, 61.7 mA now. It is still not deep sleep.</li>
-          <li>Wi-Fi no longer jumps between 2.4 and 5 GHz. With a weak 5 GHz signal the phone changed band every 20 seconds while idle, with a short drop each time. On the test phone: 12 to 15 changes in 5 minutes before, none in 8 minutes now.</li>
-          <li>All the camera and thermal changes of build 2026-11-25 are in this build.</li>
+          <li>From build 2026-11-26 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
+          <li>The Nokia UEFI and Android no longer overwrite each other’s battery data. They were using the same register of the power chip for two different things: it is the reason for the empty battery icon on a restart with the cable in, and on the <a href="../lumia-1520/">Lumia 1520</a> it made the phone stop there. Android now writes the real charge in that register.</li>
+          <li>The percentage no longer runs for the first minutes after a boot. Android read the UEFI estimate back as a current of 2.4 A and counted 32% of the charge as unusable until that faded.</li>
+          <li>Everything of builds 2026-11-26 and 2026-11-25 is in this build: the Updater, the fix for the hang at boot, less drain with the screen off, no more Wi-Fi band jumps, and the camera and thermal changes.</li>
         </ul>
       </section>
 
@@ -267,7 +266,7 @@
         <h3>Updating</h3>
         <p class="prose">From build 2026-11-26 on, open Settings &gt; System &gt; Updater: it shows a new build when there is one, downloads it and installs it through the recovery, with no PC. If the Wi-Fi drops, the download goes on by itself once it is back. Build 2026-11-26 itself has to be installed the old way: run the installer in Update mode, or get to lk1st with <code>adb reboot bootloader</code>, boot the TWRP and sideload the new zip from Advanced &gt; ADB Sideload, without wiping data. The transfer stopping around 47% is normal.</p>
         <pre><code>fastboot boot twrp-3.7.0_9-0-martini.img
-adb sideload lineage-18.1-20261126-UNOFFICIAL-martini.zip</code></pre>
+adb sideload lineage-18.1-20261204-UNOFFICIAL-martini.zip</code></pre>
 
         <h3>If it bootloops</h3>
         <p class="prose">If adb still sees the phone, run the installer in Update or Clean mode: it stops the loop with <code>adb reboot bootloader</code>. Otherwise get to lk1st, boot the TWRP with <code>fastboot boot</code> and sideload the ROM again. Volume up at power-on always opens the flash mode, the way back with WPinternals.</p>
@@ -278,8 +277,8 @@ adb sideload lineage-18.1-20261126-UNOFFICIAL-martini.zip</code></pre>
       <section class="block" id="martini-downloads" aria-labelledby="martini-downloads-title">
         <h2 id="martini-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930">ROM, build 2026-11-26</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware; the phone’s own calibration and modem data are copied from the phone by the installer</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261125-martini" data-goatcounter-click="download-rom-930-prev">ROM, build 2026-11-25</a><span>The previous build, to go back: sideload it without a wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261204-martini" data-goatcounter-click="download-rom-930">ROM, build 2026-12-04</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware; the phone’s own calibration and modem data are copied from the phone by the installer</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930-prev">ROM, build 2026-11-26</a><span>The previous build, to go back: sideload it without a wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Installer 0.3.4</a><span>For Windows and Linux, shared with the Lumia 1520</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP for the Lumia 930</a><span><code>twrp-3.7.0_9-0-martini.img</code>, downloaded by the installer when it’s missing</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Bootloader unlock and mass storage mode, Windows only</span></li>
