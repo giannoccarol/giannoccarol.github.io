@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=9a02eb2">
-  <script src="../../../assets/js/theme.js?v=9a02eb2" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=9a02eb2" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=2dc0b01">
+  <script src="../../../assets/js/theme.js?v=2dc0b01" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=2dc0b01" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -73,8 +73,8 @@
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build del 04/12/2026
             </a>
-            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Scarica l’installer</a>
-            <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a>
+            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Scarica l’installer</a>
+            <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a>
           </div>
         </div>
         <img class="device-hero__photo" data-phone="lumia-930" src="../../../assets/img/phones/lumia-930.webp" width="544" height="1050" alt="Il retro di un Lumia 930 arancione">
@@ -213,7 +213,7 @@
 
         <h3>Con l’installer</h3>
         <div class="prose">
-          <p>L’installer del Lumia 1520 supporta anche il 930, su Windows e Linux. Ogni passo è stato eseguito su un vero RM-1045 con Windows Phone 8.1, uno alla volta. L’installer avvia la TWRP del Lumia 930 in RAM e non la scrive mai sul telefono. La sua <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.2/docs/GUIDE.md">guida</a> descrive ogni passo.</p>
+          <p>L’installer del Lumia 1520 supporta anche il 930, su Windows e Linux. Ogni passo è stato eseguito su un vero RM-1045 con Windows Phone 8.1, uno alla volta. L’installer avvia la TWRP del Lumia 930 in RAM e non la scrive mai sul telefono. La sua <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.5/docs/GUIDE.md">guida</a> descrive ogni passo.</p>
           <p>Ti servono:</p>
           <ul>
             <li>Un Lumia 930 (RM-1045). L’installer controlla il modello e rifiuta il Lumia Icon e il 929 (RM-927), che hanno un firmware loro</li>
@@ -264,11 +264,12 @@
 
         <h3>Aggiornamento</h3>
         <p class="prose">Dalla build del 26/11/2026 in poi, apri Impostazioni &gt; Sistema &gt; Aggiornamenti: quando c’è una nuova build la mostra, la scarica e la installa attraverso la recovery, senza PC. Se il Wi-Fi cade, il download riprende da solo appena torna. La build del 26/11/2026 va installata come prima: avvia l’installer in modalità Aggiornamento, oppure arriva a lk1st con <code>adb reboot bootloader</code>, avvia la TWRP e fai il sideload del nuovo zip da Advanced &gt; ADB Sideload, senza cancellare i dati. È normale che il trasferimento si fermi intorno al 47%.</p>
-        <pre><code>fastboot boot twrp-3.7.0_9-0-martini.img
+        <pre><code>fastboot boot twrp-3.7.0_9-2-martini.img
 adb sideload lineage-18.1-20261204-UNOFFICIAL-martini.zip</code></pre>
 
         <h3>Se resta in bootloop</h3>
         <p class="prose">Se adb vede ancora il telefono, avvia l’installer in modalità Aggiornamento o Pulita: ferma il ciclo con <code>adb reboot bootloader</code>. Altrimenti arriva a lk1st, avvia la TWRP con <code>fastboot boot</code> e rifai il sideload della ROM. Volume su all’accensione apre sempre la modalità flash, la via del ritorno con WPinternals.</p>
+        <p class="prose">Se dopo un riavvio col cavo collegato il telefono resta sulla schermata della batteria, scollega il cavo e premi solo il tasto di accensione: parte normalmente. Succedeva a batteria quasi piena con le build precedenti al 4/12/2026 e con le TWRP precedenti alla 3.7.0_9-2: aggiorna entrambe.</p>
       </section>
 
       <!-- ---------- downloads ---------- -->
@@ -278,8 +279,8 @@ adb sideload lineage-18.1-20261204-UNOFFICIAL-martini.zip</code></pre>
         <ul class="links">
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261204-martini" data-goatcounter-click="download-rom-930">ROM, build del 04/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono; calibrazione e dati del modem del telefono li copia l'installer dal telefono stesso</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261126-martini" data-goatcounter-click="download-rom-930-prev">ROM, build del 26/11/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
-          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-930">Installer 0.3.4</a><span>Per Windows e Linux, in comune con il Lumia 1520</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261113" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a><span><code>twrp-3.7.0_9-0-martini.img</code>, la scarica l’installer quando manca</span></li>
+          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Installer 0.3.5</a><span>Per Windows e Linux, in comune con il Lumia 1520</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a><span><code>twrp-3.7.0_9-2-martini.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>
         </ul>
       </section>

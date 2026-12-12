@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=9a02eb2">
-  <script src="../../assets/js/theme.js?v=9a02eb2" defer></script>
-  <script src="../../assets/js/phone3d.js?v=9a02eb2" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=2dc0b01">
+  <script src="../../assets/js/theme.js?v=2dc0b01" defer></script>
+  <script src="../../assets/js/phone3d.js?v=2dc0b01" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -73,8 +73,8 @@
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Download build 2026-12-04
             </a>
-            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-1520">Get the installer</a>
-            <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261102" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a>
+            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Get the installer</a>
+            <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a>
           </div>
         </div>
         <img class="device-hero__photo" data-phone="lumia-1520" src="../../assets/img/phones/lumia-1520.webp" width="524" height="1013" alt="The back of a yellow Lumia 1520">
@@ -220,7 +220,7 @@
 
         <h3>With the installer (recommended)</h3>
         <div class="prose">
-          <p>The installer for Windows and Linux backs up the phone, copies the stock firmware, installs BootShim and lk1st on EFIESP, creates the Android partitions and then installs the ROM. It starts the Lumia 1520 TWRP in RAM and never writes it to the phone. Its <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.2/docs/GUIDE.md">guide</a> describes every step.</p>
+          <p>The installer for Windows and Linux backs up the phone, copies the stock firmware, installs BootShim and lk1st on EFIESP, creates the Android partitions and then installs the ROM. It starts the Lumia 1520 TWRP in RAM and never writes it to the phone. Its <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.5/docs/GUIDE.md">guide</a> describes every step.</p>
           <p>You need:</p>
           <ul>
             <li>A Lumia 1520 (RM-937, RM-938, RM-939 or RM-940)</li>
@@ -272,7 +272,7 @@
         <ol class="steps">
           <li>Get to lk1st in fastboot: from Android run <code>adb reboot bootloader</code>, from TWRP choose Reboot &gt; Bootloader.</li>
           <li>Boot the Lumia 1520 TWRP without flashing it:
-            <pre><code>fastboot boot twrp-3.7.0_9-1-bandit.img</code></pre></li>
+            <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>First install only: Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload. The transfer stopping around 47% is normal.
             <pre><code>adb sideload lineage-18.1-20261204-UNOFFICIAL-bandit.zip</code></pre></li>
@@ -287,6 +287,7 @@
 
         <h3>If it bootloops</h3>
         <p class="prose">If adb still sees the phone, run the installer in Update or Clean mode: it stops the loop with <code>adb reboot bootloader</code>. Otherwise get to lk1st, boot the TWRP with <code>fastboot boot</code> and sideload the ROM again. Volume up at power-on always opens the flash mode, the way back with WPinternals.</p>
+        <p class="prose">If the phone stays on the battery screen after a restart with the cable connected, unplug the cable and press only the power key: it starts normally. Builds before 2026-12-04 and TWRP images before 3.7.0_9-2 could cause it with a nearly full battery, so update both.</p>
       </section>
 
       <!-- ---------- downloads ---------- -->
@@ -296,8 +297,8 @@
         <ul class="links">
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-04</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261126-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build 2026-11-26</a><span>The previous build, to go back: sideload it without a wipe</span></li>
-          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.4" data-goatcounter-click="installer-1520">Installer 0.3.4</a><span>For Windows and Linux, with Full, Clean and Update modes</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261102" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a><span><code>twrp-3.7.0_9-1-bandit.img</code>, downloaded by the installer when it’s missing</span></li>
+          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>For Windows and Linux, with Full, Clean and Update modes</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, downloaded by the installer when it’s missing</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Bootloader unlock and mass storage mode, Windows only</span></li>
         </ul>
       </section>
