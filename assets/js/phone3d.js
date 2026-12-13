@@ -60,21 +60,23 @@
       // volume, power, camera
       keys: [[0.209, 0.360], [0.442, 0.500], [0.686, 0.756]], keyColor: [0.85, 0.85, 0.86], keyBand: [3.1, 2.2]
     },
-    // The BlackBerry Classic has a photo of its front only (Wikimedia Commons, straightened): the page photo is
-    // that front and the model starts facing it (faceFront); the back is a plain soft black (backColor), with no
-    // logo or camera drawn on it. Corner measured on the straightened photo (9.3 mm); the edge profile is a plain
-    // rounding, not measured from a side view; frame: the stainless steel band below the front glass.
+    // BlackBerry Classic: back photo (the page photo), front render (3d/) and side render. Measured on the side render
+    // (12.3 px/mm, depths scaled to the 10.2 mm of the spec sheet): the back curves in over 8.3 mm, the flat end of
+    // the outline sits 3.9 mm from front and back, the stainless steel band runs 4.4 mm below the front (frame), the
+    // front glass is flat 2.7 mm in. Keys: volume up, mute and volume down on the right side.
     "blackberry-classic": {
       body: [72.4, 131, 10.2], corner: 9.3,
       edge: {
-        back: [[3.0, 0], [2.0, 0.35], [1.2, 0.75], [0.6, 1.2], [0.2, 1.7], [0, 2.2]],
-        front: [[0, 0.6], [0.3, 0.32], [0.7, 0.12], [1.0, 0]],
-        glass: 1.0,
-        frame: 6.0
+        back: [[8.3, 0], [7.5, 0.23], [6.56, 0.47], [5.6, 0.7], [4.62, 0.92], [3.65, 1.32], [2.67, 1.7], [2.19, 2.0],
+          [1.7, 2.32], [1.22, 2.71], [0.73, 3.14], [0.24, 3.86], [0, 3.9]],
+        front: [[0, 3.9], [0.24, 3.86], [0.73, 1.16], [1.22, 0.54], [1.7, 0.47], [2.19, 0.23], [2.7, 0.1]],
+        glass: 2.7,
+        frame: 4.4
       },
-      screen: [15.6, 49.4, 3.0], side: [0.66, 0.66, 0.68], metal: true, gloss: 0.35, iris: false,
-      cover: [0.06, 0.06, 0.07], backColor: "#121214", faceFront: true,
-      front: "blackberry-classic-front.webp"
+      screen: [17.0, 50.0, 4.0], side: [0.82, 0.82, 0.83], metal: true, gloss: 0.45, iris: false,
+      cover: [0.07, 0.07, 0.08],
+      front: "blackberry-classic-front.webp",
+      keys: [[0.129, 0.213], [0.226, 0.278], [0.291, 0.375]], keyColor: [0.86, 0.86, 0.87], keyBand: [3.0, 1.8]
     }
   };
 
@@ -340,16 +342,8 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
-  function backCanvas(photo, cfg) {
+  function backCanvas(photo) {
     const c = document.createElement("canvas");
-    if (cfg.backColor) {
-      // no photo of the back: a plain colour over the whole back face
-      c.width = c.height = 4;
-      const g = c.getContext("2d");
-      g.fillStyle = cfg.backColor;
-      g.fillRect(0, 0, 4, 4);
-      return c;
-    }
     c.width = pot(photo.naturalWidth * 2);
     c.height = pot(photo.naturalHeight * 2);
     c.getContext("2d").drawImage(photo, 0, 0, c.width, c.height);
@@ -461,7 +455,7 @@
       ["uModel", "uViewProj", "uBack", "uFront", "uSide", "uKey", "uEye", "uAccent", "uMetal", "uGloss", "uTone", "uCover"].forEach(function (n) {
         u[n] = gl.getUniformLocation(prog, n);
       });
-      texture(gl, backCanvas(photo, cfg), 0);
+      texture(gl, backCanvas(photo), 0);
       texture(gl, frontCanvas(cfg, picture), 1);
       gl.uniform1i(u.uBack, 0);
       gl.uniform1i(u.uFront, 1);
@@ -494,8 +488,8 @@
       function draw() {
         if (!ready) return;
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        // face the back first: yaw 0 shows the front, so turn half a circle (faceFront: the page photo is the front)
-        gl.uniformMatrix4fv(u.uModel, false, multiply(rotateX(pitch), rotateY(yaw + (cfg.faceFront ? 0 : Math.PI))));
+        // face the back first: yaw 0 shows the front, so turn half a circle
+        gl.uniformMatrix4fv(u.uModel, false, multiply(rotateX(pitch), rotateY(yaw + Math.PI)));
         gl.uniformMatrix4fv(u.uViewProj, false, viewProj);
         gl.drawElements(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0);
       }
