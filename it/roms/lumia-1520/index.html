@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=001dc28">
-  <script src="../../../assets/js/theme.js?v=001dc28" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=001dc28" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=8d87858">
+  <script src="../../../assets/js/theme.js?v=8d87858" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=8d87858" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="bandit-title">Lumia 1520</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 04/12/2026
+              Scarica la build del 13/12/2026
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Scarica l’installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>4 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>13 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -107,15 +107,13 @@
       </div>
 
       <section class="news" aria-labelledby="bandit-news">
-        <h2 id="bandit-news">Novità della build del 04/12/2026</h2>
+        <h2 id="bandit-news">Novità della build del 13/12/2026</h2>
         <ul>
           <li>Dalla build del 25/11/2026 questa build si installa da Impostazioni &gt; Sistema &gt; Aggiornamenti, senza PC.</li>
-          <li>Il telefono non si ferma più sul simbolo della batteria quando si riavvia con un caricatore collegato. La UEFI di Nokia e Android usavano lo stesso registro del chip di alimentazione per due cose diverse, e dopo un riavvio ravvicinato a batteria quasi piena la UEFI credeva la batteria scarica. Ora Android ci scrive la carica vera.</li>
-          <li>L’indicatore della batteria usa i dati Nokia della BV-4BW. Contava circa 2590 mAh invece di 3400, quindi la percentuale scendeva circa il 30% più in fretta della carica vera. Una scarica completa con i dati nuovi non è ancora stata misurata.</li>
-          <li>La percentuale non corre più nei primi 20 minuti dopo l’avvio, e su una porta USB debole non sale più mentre la batteria si scarica.</li>
-          <li>Chiudere un’app costa meno lavoro. Android tiene un’anteprima di ogni app chiusa per la schermata delle app recenti: salvarla costava 160 ms di CPU sul 1520, ora 71 ms. Le anteprime sono un po’ meno nitide e l’animazione di chiusura è la stessa.</li>
-          <li>Fluidità misurata su un 1520 nelle app vere: Telegram X con le chat aperte, il cambio app dai recenti, Impostazioni, Chrome e Google Maps hanno dal 97 al 100% dei fotogrammi in tempo. Le app pesanti possono ancora perdere fotogrammi mentre si aprono.</li>
-          <li>In questa build c’è tutto quello delle build del 26/11/2026 e del 25/11/2026: meno consumo a schermo spento, niente più salti del Wi-Fi tra le bande, il download dell’Updater che riprende da solo, la correzione del blocco all’avvio, le modifiche alla fotocamera arrivate dal 930 e i nuovi limiti termici.</li>
+          <li>La taratura audio di Windows viene usata per la prima volta. Android non la caricava mai, perché i file di Windows la indicizzano in modo diverso da come la chiede la libreria audio di Android: altoparlante e microfoni lavoravano senza la taratura Nokia. La stessa correzione ha reso nettamente migliore l'altoparlante del <a href="../lumia-930/">Lumia 930</a>.</li>
+          <li>Microfono più forte: il microfono principale e quello del vivavoce lavoravano senza alcun guadagno, ora sono a +30 dB.</li>
+          <li>L'altoparlante riceve la taratura che Windows usa per il suo amplificatore.</li>
+          <li>Tutto quello della build del 04/12/2026 è anche in questa: le correzioni della batteria con la UEFI Nokia, i dati del contatore della BV-4BW, le anteprime delle app più leggere e le novità delle build del 26/11 e del 25/11.</li>
         </ul>
       </section>
 
@@ -160,7 +158,7 @@
           <div>
             <h4>Chiamate e audio</h4>
             <ul class="mark is-works">
-              <li>Chiamate con capsula e microfono. L’altra persona sente la voce un po’ bassa</li>
+              <li>Chiamate con capsula e microfono</li>
               <li>Altoparlante (amplificatore TI TAS2552) e capsula</li>
               <li>Rilevamento del jack delle cuffie</li>
             </ul>
@@ -196,6 +194,7 @@
               <li>I limiti termici alle temperature vere</li>
               <li>Aggiornamenti senza PC con le app Google installate: il telefono di prova non le ha</li>
               <li>Chiamate in entrata</li>
+              <li>Livello del microfono in chiamata, nelle registrazioni e nei video con la taratura audio della build del 13/12/2026</li>
               <li>L’orologio dopo uno spegnimento completo con questa build</li>
               <li>Display sempre attivo: presente ma spento di default, mai provato su un 1520</li>
               <li>Durata della batteria su lunghi periodi</li>
@@ -206,7 +205,6 @@
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
               <li>Niente sospensione profonda con questo firmware: ora la CPU si spegne tra un risveglio e l’altro, ma in standby la batteria scende ancora più in fretta che con Windows</li>
-              <li>La voce nei video si sente, ma bassa e con un po’ di rumore: i microfoni arrivano molto più deboli del dovuto</li>
               <li>SELinux è permissive</li>
             </ul>
           </div>
@@ -276,7 +274,7 @@
             <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>Solo alla prima installazione: Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
           <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload. È normale che il trasferimento si fermi intorno al 47%.
-            <pre><code>adb sideload lineage-18.1-20261204-UNOFFICIAL-bandit.zip</code></pre></li>
+            <pre><code>adb sideload lineage-18.1-20261213-UNOFFICIAL-bandit.zip</code></pre></li>
           <li>Riavvia.</li>
         </ol>
 
@@ -296,8 +294,8 @@
       <section class="block" id="bandit-downloads" aria-labelledby="bandit-downloads-title">
         <h2 id="bandit-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520">ROM, build del 04/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono, quindi si installa da solo</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261126-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build del 26/11/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">ROM, build del 13/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono, quindi si installa da solo</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build del 04/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>Per Windows e Linux, con le modalità Completa, Pulita e Aggiornamento</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>
