@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ROM Android per telefoni Lumia | Lorenzo Giannoccaro</title>
-  <meta name="description" content="LineageOS per i telefoni Lumia nati con Windows: Lumia 950 XL con Android 16, Lumia 1520 e 930 in lavorazione.">
+  <title>ROM Android per i telefoni Lumia e il BlackBerry Classic | Lorenzo Giannoccaro</title>
+  <meta name="description" content="LineageOS per i telefoni Lumia nati con Windows, i Lumia 950 XL, 1520 e 930, e per il BlackBerry Classic accanto a BlackBerry 10.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="ROM Android per telefoni Lumia">
-  <meta property="og:description" content="LineageOS per i telefoni Lumia nati con Windows: Lumia 950 XL con Android 16, Lumia 1520 e 930 in lavorazione.">
+  <meta property="og:title" content="ROM Android per i telefoni Lumia e il BlackBerry Classic">
+  <meta property="og:description" content="LineageOS per i telefoni Lumia nati con Windows, i Lumia 950 XL, 1520 e 930, e per il BlackBerry Classic accanto a BlackBerry 10.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
   <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-roms.png">
@@ -25,8 +25,8 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=2dc0b01">
-  <script src="../../assets/js/theme.js?v=2dc0b01" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=5c00607">
+  <script src="../../assets/js/theme.js?v=5c00607" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -52,13 +52,14 @@
 
   <main id="main" class="page">
     <h1 class="page-title">ROM Android</h1>
-    <p class="lede">LineageOS per i telefoni Microsoft e Nokia Lumia, nati con Windows e mai supportati da un produttore Android.</p>
+    <p class="lede">LineageOS per telefoni che non hanno mai avuto un produttore Android: i Lumia di Microsoft e Nokia, nati con Windows, e il BlackBerry Classic, dove Android gira accanto a BlackBerry 10.</p>
 
     <nav class="rom-nav" aria-label="ROM Android">
       <a href="./" aria-current="page">Panoramica</a>
       <a href="lumia-950-xl/">Lumia 950 XL</a>
       <a href="lumia-1520/">Lumia 1520</a>
       <a href="lumia-930/">Lumia 930</a>
+      <a href="blackberry-classic/">BlackBerry Classic</a>
       <a href="apps-and-tools/">App e strumenti</a>
     </nav>
 
@@ -95,6 +96,16 @@
             <a class="button" href="lumia-930/">Stato e guida all’installazione</a>
           </div>
         </li>
+        <li class="phone-card">
+          <div class="app-head app-head--phone"><img src="../../assets/img/phones/blackberry-classic-small.webp" alt="" width="420" height="420"><h3 class="phone-card__name"><a href="blackberry-classic/">BlackBerry Classic</a></h3></div>
+          <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
+          <p>Un fork di bb2droid: Android 11 sulla memoria interna accanto a BlackBerry 10, avviato da un boot chooser su BB10. Quick Settings disegnati come tasti e Mora 10 Launcher come home, fatti per lo schermo quadrato e la tastiera. Wi-Fi, Bluetooth, audio e GPU funzionano; chiamate, dati e fotocamera non ancora.</p>
+          <p class="phone-card__date">Ultima release: 13 dicembre 2026</p>
+          <div class="actions">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg> Scarica</a>
+            <a class="button" href="blackberry-classic/">Stato e guida all’installazione</a>
+          </div>
+        </li>
       </ul>
     </section>
 
@@ -105,14 +116,14 @@
 
     <section class="block" aria-labelledby="overview-tools">
       <h2 id="overview-tools">App e strumenti</h2>
-      <p class="prose">Arco, un’app fotocamera per il 950 XL; ROM Bench, per provare una nuova build sul telefono; lo sblocco con l’iride; gli installer di ciascun telefono; le app delle impostazioni del dispositivo. <a href="apps-and-tools/">Tutte le app e gli strumenti</a></p>
+      <p class="prose">Mora 10 Launcher, la home in stile BlackBerry 10 del Classic; Arco, un’app fotocamera per il 950 XL; ROM Bench, per provare una nuova build sul telefono; Iris Unlock; gli installer di ogni telefono; e le app di impostazioni del dispositivo. <a href="apps-and-tools/">Tutte le app e gli strumenti</a></p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Build non ufficiali, non affiliate né approvate da LineageOS, Microsoft o Nokia.</p>
+    <p>Sono build non ufficiali, non affiliate né approvate da LineageOS, Microsoft, Nokia o BlackBerry.</p>
     <p>Testi in Fira Sans di Erik Spiekermann, Ralph du Carrois e del team Carrois, con licenza SIL Open Font License. Niente cookie: le visite sono contate in forma anonima con <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
-    <p>Immagine del Lumia 950 XL: render promozionale Microsoft; immagini di Lumia 1520 e Lumia 930: render promozionali Nokia.</p>
+    <p>Immagine del Lumia 950 XL: render di prodotto Microsoft; immagini del Lumia 1520 e del Lumia 930: render stampa Nokia; BlackBerry Classic: una schermata di Android sul telefono.</p>
   </footer>
 </body>
 </html>

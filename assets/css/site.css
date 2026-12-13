@@ -1138,6 +1138,29 @@ img.is-replaced {
   cursor: grabbing;
 }
 
+/* a screenshot in place of a phone photo (the BlackBerry Classic): square and framed like a screen */
+.device-hero__photo--screen {
+  width: clamp(12rem, 26vw, 20rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tile__glyph--screen {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0.8rem;
+}
+
+.tile .tile__glyph--screen img {
+  width: auto;
+  max-width: none;
+  height: calc(100% - 0.8rem - 2.3rem);
+  border-radius: 6px;
+}
+
 @media (max-width: 44rem) {
   .device-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -1148,6 +1171,11 @@ img.is-replaced {
     height: 13rem;
   }
 
+  .device-hero__photo--screen {
+    width: 13rem;
+    height: auto;
+  }
+
   .device-hero__3d {
     grid-row: 1;
     height: 15rem;
@@ -1156,6 +1184,18 @@ img.is-replaced {
 
 .shot {
   margin: 2.5rem 0 0;
+}
+
+/* two screenshots side by side (the BlackBerry Classic's square screen), the caption under both */
+.shot--pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.shot--pair figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
 }
 
 .shot img {

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Android ROMs for Lumia phones | Lorenzo Giannoccaro</title>
-  <meta name="description" content="LineageOS for Lumia phones that shipped with Windows: Lumia 950 XL on Android 16, Lumia 1520 and 930 in progress.">
+  <title>Android ROMs for Lumia phones and the BlackBerry Classic | Lorenzo Giannoccaro</title>
+  <meta name="description" content="LineageOS for Lumia phones that shipped with Windows, the Lumia 950 XL, 1520 and 930, and for the BlackBerry Classic next to BlackBerry 10.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Android ROMs for Lumia phones">
-  <meta property="og:description" content="LineageOS for Lumia phones that shipped with Windows: Lumia 950 XL on Android 16, Lumia 1520 and 930 in progress.">
+  <meta property="og:title" content="Android ROMs for Lumia phones and the BlackBerry Classic">
+  <meta property="og:description" content="LineageOS for Lumia phones that shipped with Windows, the Lumia 950 XL, 1520 and 930, and for the BlackBerry Classic next to BlackBerry 10.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
   <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-roms.png">
@@ -25,8 +25,8 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=2dc0b01">
-  <script src="../assets/js/theme.js?v=2dc0b01" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=5c00607">
+  <script src="../assets/js/theme.js?v=5c00607" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -52,13 +52,14 @@
 
   <main id="main" class="page">
     <h1 class="page-title">Android ROMs</h1>
-    <p class="lede">LineageOS for Microsoft and Nokia Lumia phones, which shipped with Windows and never had an Android vendor of their own.</p>
+    <p class="lede">LineageOS for phones that never had an Android vendor of their own: Microsoft and Nokia Lumia phones, which shipped with Windows, and the BlackBerry Classic, where Android runs next to BlackBerry 10.</p>
 
     <nav class="rom-nav" aria-label="Android ROMs">
       <a href="./" aria-current="page">Overview</a>
       <a href="lumia-950-xl/">Lumia 950 XL</a>
       <a href="lumia-1520/">Lumia 1520</a>
       <a href="lumia-930/">Lumia 930</a>
+      <a href="blackberry-classic/">BlackBerry Classic</a>
       <a href="apps-and-tools/">Apps and tools</a>
     </nav>
 
@@ -95,6 +96,16 @@
             <a class="button" href="lumia-930/">Status and install guide</a>
           </div>
         </li>
+        <li class="phone-card">
+          <div class="app-head app-head--phone"><img src="../assets/img/phones/blackberry-classic-small.webp" alt="" width="420" height="420"><h3 class="phone-card__name"><a href="blackberry-classic/">BlackBerry Classic</a></h3></div>
+          <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
+          <p>A fork of bb2droid: Android 11 on the internal storage next to BlackBerry 10, started by a boot chooser on BB10. Quick Settings drawn as keys and Mora 10 Launcher as the home, made for the square screen and the keyboard. Wi-Fi, Bluetooth, sound and the GPU work; calls, data and the camera do not yet.</p>
+          <p class="phone-card__date">Latest release: 13 December 2026</p>
+          <div class="actions">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg> Download</a>
+            <a class="button" href="blackberry-classic/">Status and install guide</a>
+          </div>
+        </li>
       </ul>
     </section>
 
@@ -105,14 +116,14 @@
 
     <section class="block" aria-labelledby="overview-tools">
       <h2 id="overview-tools">Apps and tools</h2>
-      <p class="prose">Arco, a camera app for the 950 XL; ROM Bench, to test a new build on the phone; Iris Unlock; the installers for each phone; and the device settings apps. <a href="apps-and-tools/">All apps and tools</a></p>
+      <p class="prose">Mora 10 Launcher, the BlackBerry 10 style home of the Classic; Arco, a camera app for the 950 XL; ROM Bench, to test a new build on the phone; Iris Unlock; the installers for each phone; and the device settings apps. <a href="apps-and-tools/">All apps and tools</a></p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>These are unofficial builds, not affiliated with or endorsed by LineageOS, Microsoft or Nokia.</p>
+    <p>These are unofficial builds, not affiliated with or endorsed by LineageOS, Microsoft, Nokia or BlackBerry.</p>
     <p>Set in Fira Sans by Erik Spiekermann, Ralph du Carrois and the Carrois team, under the SIL Open Font License. No cookies: visits are counted anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
-    <p>Lumia 950 XL image: Microsoft product render; Lumia 1520 and Lumia 930 images: Nokia press renders.</p>
+    <p>Lumia 950 XL image: Microsoft product render; Lumia 1520 and Lumia 930 images: Nokia press renders; BlackBerry Classic: a screenshot of Android on the phone.</p>
   </footer>
 </body>
 </html>

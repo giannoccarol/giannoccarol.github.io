@@ -5,7 +5,7 @@
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lorenzo Giannoccaro</title>
-  <meta name="description" content="Lorenzo Giannoccaro (giannoccarol), software engineer di professione. Le app che scrivo per le mie esigenze, pubblicate open source, e le ROM Android per i telefoni Lumia.">
+  <meta name="description" content="Lorenzo Giannoccaro (giannoccarol), ingegnere del software di professione. Le app che scrivo per le mie esigenze, pubblicate come open source, e le ROM Android per i telefoni Lumia e il BlackBerry Classic.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Lorenzo Giannoccaro">
   <meta property="og:description" content="Software engineer di professione. Scrivo open source le app che mi servono, e mi piace il mondo delle ROM Android.">
@@ -25,11 +25,11 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=2dc0b01">
-  <script src="../assets/js/theme.js?v=2dc0b01" defer></script>
-  <script src="../assets/js/phone3d.js?v=2dc0b01" defer></script>
-  <script src="../assets/js/dots.js?v=2dc0b01" defer></script>
-  <script src="../assets/js/motion.js?v=2dc0b01" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=5c00607">
+  <script src="../assets/js/theme.js?v=5c00607" defer></script>
+  <script src="../assets/js/phone3d.js?v=5c00607" defer></script>
+  <script src="../assets/js/dots.js?v=5c00607" defer></script>
+  <script src="../assets/js/motion.js?v=5c00607" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
       <article class="work" aria-labelledby="work-roms">
         <a class="work__title" id="work-roms" href="roms/">ROM Android<span class="work__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <div class="work__intro">
-          <p>LineageOS per i telefoni Microsoft e Nokia Lumia, nati con Windows e mai supportati da un produttore Android: kernel, device tree, driver, installer e le app per provarli.</p>
+          <p>LineageOS per telefoni che non hanno mai avuto un produttore Android: i Lumia di Microsoft e Nokia, nati con Windows, e il BlackBerry Classic, accanto a BlackBerry 10. Kernel, device tree, driver, installer e le app che li accompagnano.</p>
           <a class="button" href="roms/">Build, guide all’installazione e sorgenti</a>
         </div>
 
@@ -109,6 +109,27 @@
               <span class="tile__label">Lumia 930<span class="visually-hidden">: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-04</span></span>
             </a>
           </li>
+          <li class="tile c-dark2 live" style="--live-delay: 3s">
+            <a href="roms/blackberry-classic/">
+              <span class="live__faces" aria-hidden="true">
+                <span class="live__face"><span class="tile__glyph tile__glyph--screen"><img src="../assets/img/phones/blackberry-classic-small.webp" alt="" width="420" height="420"></span></span>
+                <span class="live__face live__face--back">
+                  <span class="live__big">Android 11</span>
+                  <span class="live__small">0.2.2: accanto a BlackBerry 10</span>
+                </span>
+              </span>
+              <span class="tile__label">BlackBerry Classic<span class="visually-hidden">: LineageOS 18.1, Android 11, disponibile, release 0.2.2 del 2026-12-13</span></span>
+            </a>
+          </li>
+          <li class="tile c-dark live" style="--live-delay: 6s">
+            <a href="roms/mora-10-launcher/" data-goatcounter-click="mora">
+              <span class="live__faces" aria-hidden="true">
+                <span class="live__face"><span class="tile__glyph"><img src="../assets/img/apps/mora-icon.svg" alt="" width="96" height="96"></span></span>
+                <span class="live__face live__face--back"><span class="live__big">Hub</span><span class="live__small">Home in stile BlackBerry 10</span></span>
+              </span>
+              <span class="tile__label">Mora 10 Launcher</span>
+            </a>
+          </li>
           <li class="tile c-dark live" style="--live-delay: 4s">
             <a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">
               <span class="live__faces" aria-hidden="true">
@@ -140,7 +161,7 @@
           </li>
           <li class="tile tile--bar c-dark">
             <a href="roms/apps-and-tools/">
-              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg#grid"/></svg><span><strong>App e strumenti</strong><span>Sblocco con l’iride, installer, impostazioni</span></span></span>
+              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg#grid"/></svg><span><strong>App e strumenti</strong><span>Mora 10, Iris Unlock, installer</span></span></span>
             </a>
           </li>
         </ul>
@@ -196,7 +217,7 @@
 
     <section class="home-section prose" id="about" aria-labelledby="about-title">
       <h2 class="section-title" id="about-title">Chi sono</h2>
-      <p>Sono Lorenzo Giannoccaro, giannoccarol su GitHub. Sviluppo soprattutto web app. Nel tempo libero scrivo gli strumenti che mi servono, da un client Git a un editor di codice, e porto Android sui vecchi telefoni Lumia. Quasi tutto quello che faccio è open source.</p>
+      <p>Sono Lorenzo Giannoccaro, giannoccarol su GitHub. Sviluppo soprattutto web app. Nel tempo libero scrivo gli strumenti che mi servono, da un client Git a un editor di codice, e porto Android sui vecchi Lumia e sul BlackBerry Classic. Quasi tutto quello che faccio è open source.</p>
       <ul class="contact">
         <li><a href="https://github.com/giannoccarol">GitHub</a></li>
       </ul>
@@ -205,7 +226,7 @@
 
   <footer class="footer">
     <p>Testi in Fira Sans di Erik Spiekermann, Ralph du Carrois e del team Carrois, con licenza SIL Open Font License. Niente cookie: le visite sono contate in forma anonima con <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
-    <p>Immagine del Lumia 950 XL: render promozionale Microsoft; immagini di Lumia 1520 e Lumia 930: render promozionali Nokia.</p>
+    <p>Immagine del Lumia 950 XL: render di prodotto Microsoft; immagini del Lumia 1520 e del Lumia 930: render stampa Nokia; BlackBerry Classic: una schermata di Android sul telefono.</p>
   </footer>
 </body>
 </html>

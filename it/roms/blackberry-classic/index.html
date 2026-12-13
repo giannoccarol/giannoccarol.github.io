@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlackBerry Classic: LineageOS 18.1 (Android 11) | Lorenzo Giannoccaro</title>
+  <meta name="description" content="LineageOS 18.1 (Android 11) per il BlackBerry Classic (Q20), accanto a BlackBerry 10: stato, guida all’installazione, download, sorgenti e crediti.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="BlackBerry Classic: LineageOS 18.1 (Android 11)">
+  <meta property="og:description" content="LineageOS 18.1 (Android 11) per il BlackBerry Classic (Q20), accanto a BlackBerry 10: stato, guida all’installazione, download, sorgenti e crediti.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lorenzo Giannoccaro">
+  <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-classic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://giannoccarol.github.io/it/roms/blackberry-classic/">
+  <link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/blackberry-classic/">
+  <link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/blackberry-classic/">
+  <link rel="alternate" hreflang="x-default" href="https://giannoccarol.github.io/roms/blackberry-classic/">
+  <meta property="og:url" content="https://giannoccarol.github.io/it/roms/blackberry-classic/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=5c00607">
+  <script src="../../../assets/js/theme.js?v=5c00607" defer></script>
+  <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+  <header class="masthead">
+    <a class="brand" href="../../">Lorenzo Giannoccaro</a>
+    <nav class="sitenav" aria-label="Sito">
+      <a href="../../roms/" aria-current="page">ROM</a>
+      <a href="../../apps/">App desktop</a>
+      <a href="../../#about">Chi sono</a>
+      <a href="../../contact/">Contatti</a>
+      <a href="https://github.com/giannoccarol">GitHub</a>
+      <a class="lang" href="../../../roms/blackberry-classic/" hreflang="en" lang="en">English</a>
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <span class="visually-hidden theme-label--light">Usa il tema chiaro</span>
+        <span class="visually-hidden theme-label--dark">Usa il tema scuro</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="rom-head">
+      <a class="rom-head__title" href="../">ROM Android</a>
+      <nav class="rom-nav" aria-label="ROM Android">
+        <a href="../">Panoramica</a>
+        <a href="../lumia-950-xl/">Lumia 950 XL</a>
+        <a href="../lumia-1520/">Lumia 1520</a>
+        <a href="../lumia-930/">Lumia 930</a>
+        <a href="../blackberry-classic/" aria-current="page">BlackBerry Classic</a>
+        <a href="../apps-and-tools/">App e strumenti</a>
+      </nav>
+    </div>
+
+    <article class="device" id="blackberry-classic" aria-labelledby="q20-title">
+      <header class="device-hero">
+        <div>
+          <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
+          <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
+          <div class="actions">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+              Scarica la 0.2.2
+            </a>
+            <a class="button" href="#q20-install">Guida all’installazione</a>
+            <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Progetto originale: bb2droid</a>
+          </div>
+        </div>
+        <img class="device-hero__photo device-hero__photo--screen" src="../../../assets/img/phones/blackberry-classic.webp" width="720" height="720" alt="Android 11 sullo schermo quadrato del BlackBerry Classic: Mora 10 Launcher con una pagina di app, le scorciatoie di telefono e fotocamera negli angoli">
+      </header>
+
+      <dl class="facts">
+        <div><dt>Ultima versione</dt><dd>0.2.2, 13 dicembre 2026</dd></div>
+        <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
+        <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test AOSP</dd></div>
+        <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
+        <div><dt>Kernel</dt><dd>3.4.113, LineageOS msm8x60</dd></div>
+        <div><dt>Chip</dt><dd>Snapdragon S4 Plus (MSM8960)</dd></div>
+        <div><dt>Nome in codice</dt><dd>Q20 (classic in Android)</dd></div>
+        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+      </dl>
+
+      <ul class="onthispage" aria-label="In questa pagina">
+        <li><a href="#q20-look">Quick Settings e Mora 10</a></li>
+        <li><a href="#q20-status">Stato</a></li>
+        <li><a href="#q20-install">Installazione</a></li>
+        <li><a href="#q20-downloads">Download</a></li>
+        <li><a href="#q20-hardware">Hardware</a></li>
+        <li><a href="#q20-sources">Sorgenti</a></li>
+        <li><a href="#q20-credits">Crediti</a></li>
+      </ul>
+
+      <div class="intro prose">
+        <p>Android 11 sul BlackBerry Classic, installato nella memoria interna del telefono accanto a BlackBerry 10. Non si flasha niente: BB10 parte per primo, poi un boot chooser su BB10 lo ferma e passa il telefono a un kernel Linux e ad Android, e un riavvio riporta BB10. System, vendor e dati utente di Android sono file immagine nella partizione dati di BB10.</p>
+        <p>È il mio fork di <a href="https://github.com/meowingwhitey/bb2droid">bb2droid</a> di meowingwhitey, che ha fatto la parte difficile: il passaggio da BB10, l’avvio del kernel, l’audio, il boot chooser e l’installer. Il fork sposta Android dalla microSD alla memoria interna, da Android 12L ad Android 11 (LineageOS 18.1), e gli dà una home e dei Quick Settings suoi. Funziona senza le app Google. Consideralo sperimentale.</p>
+      </div>
+
+      <section class="news" aria-labelledby="q20-news">
+        <h2 id="q20-news">Novità della 0.2.2</h2>
+        <ul>
+          <li>Correzioni del kernel dal progetto originale sulle patch del fork: la registrazione non legge più oltre la fine del buffer del DSP audio, il gadget USB prende il lock giusto quando adb si chiude, e un tocco accende la tastiera fin dall’avvio.</li>
+          <li>Una volta su tre avvii, mentre si provava questa release, la GPU non è partita e il kernel è andato in panic tornando a BB10. Il driver della GPU non lo trasforma più in un panic; perché quella volta la GPU non sia partita non si sa.</li>
+          <li>Il boot chooser aspetta di più il controllo dei file di Android subito dopo l’avvio di BB10. Una volta aveva rifiutato Android con i file in ordine.</li>
+          <li>Il driver del LED di notifica del progetto originale è nel kernel, ancora spento.</li>
+          <li>Dalla 0.2.1 e dalla 0.2.0: i nuovi Quick Settings, e memoria interna e Wi-Fi che spostano i dati via DMA. Leggere 64 MB dalla memoria interna richiede da 1,6 a 4,9 s invece di 13-20 s.</li>
+        </ul>
+      </section>
+
+      <!-- ---------- the look ---------- -->
+
+      <section class="block" id="q20-look" aria-labelledby="q20-look-title">
+        <h2 id="q20-look-title">Quick Settings e Mora 10</h2>
+        <div class="prose">
+          <p>Un telefono con uno schermo quadrato 720 × 720 e una tastiera ha bisogno di una home e di una tendina fatte per lui. Sono scritte entrambe per questo telefono e disegnate allo stesso modo: pannelli che galleggiano staccati dai bordi con angoli ampi, comandi a forma di tasto e un solo accento, un azzurro.</p>
+          <h3>Quick Settings</h3>
+          <ul>
+            <li>Un pannello che galleggia subito sotto la barra di stato, con la data e i tasti tondi di modifica e impostazioni in alto.</li>
+            <li>Riquadri disegnati come tasti con il nome dentro. Wi-Fi e Bluetooth sono tasti larghi che mostrano la rete o il dispositivo.</li>
+            <li>Anche la barra della luminosità è un tasto, e può stare sotto, sopra, a sinistra o a destra dei riquadri.</li>
+            <li>La prossima sveglia e le tre modalità della suoneria sotto i riquadri; da chiusa, una fila di sei tasti sopra il tasto della luminosità.</li>
+            <li>Le notifiche come schede arrotondate separate, senza i titoli delle sezioni e il pulsante Gestisci.</li>
+            <li>I tasti accesi prendono il colore d’accento del sistema. Chiaro e scuro seguono il tema di sistema.</li>
+            <li>Più leggera della tendina originale su questo telefono, che disegna in software: su cinque aperture il fotogramma mediano ha richiesto 22-23 ms, contro 36 ms con la tendina originale.</li>
+          </ul>
+        </div>
+        <figure class="shot shot--pair">
+          <img src="../../../assets/img/apps/classic-qs-light-open.webp" width="720" height="720" loading="lazy" alt="Quick Settings aperti nel tema chiaro: Wi-Fi e Bluetooth come tasti larghi, quattro tasti più piccoli, il tasto della luminosità, la sveglia e le modalità della suoneria">
+          <img src="../../../assets/img/apps/classic-qs-dark-open.webp" width="720" height="720" loading="lazy" alt="Gli stessi Quick Settings nel tema scuro">
+          <figcaption>Quick Settings aperti, tema chiaro e scuro, sul Classic.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>Mora 10 Launcher</h3>
+          <p>La home predefinita di questa ROM, un’app a sé in stile BlackBerry 10: Active Frames, l’Hub con le risposte dirette, la ricerca digitando sulla tastiera e le scorciatoie da tastiera. È open source e gira anche su altri telefoni come app normale. <a href="../mora-10-launcher/">Altro su Mora 10 Launcher</a></p>
+        </div>
+        <figure class="shot shot--pair">
+          <img src="../../../assets/img/apps/mora-frames.webp" width="720" height="720" loading="lazy" alt="Mora 10 Launcher: le app aperte come Active Frames, su due colonne">
+          <img src="../../../assets/img/apps/mora-hub.webp" width="720" height="720" loading="lazy" alt="Mora 10 Launcher: l’Hub con i messaggi raggruppati per giorno">
+          <figcaption>Active Frames e l’Hub.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ---------- status ---------- -->
+
+      <section class="block" id="q20-status" aria-labelledby="q20-status-title">
+        <h2 id="q20-status-title">Stato</h2>
+        <ul class="legend" aria-label="Legenda">
+          <li class="is-works">Funziona</li>
+          <li class="is-experimental">Sperimentale</li>
+          <li class="is-testing">In attesa delle vostre prove</li>
+          <li class="is-broken">Non funziona ancora</li>
+        </ul>
+
+        <h3 class="status-title">Cosa funziona</h3>
+        <div class="board">
+          <div>
+            <h4>Avvio e sistema</h4>
+            <ul class="mark is-works">
+              <li>Il passaggio da BB10 a Linux, su entrambi i core, con i tre watchdog serviti</li>
+              <li>Android 11 fino al launcher, da 99 a 143 s dopo il passaggio</li>
+              <li>Avvio di Android dall’app Boot Chooser, e da solo all’accensione</li>
+              <li>Ritorno a BB10 riavviando Android; “Restart to BB10” nel sottomenu di riavvio tiene su BB10 il prossimo avvio</li>
+              <li>Installazione nella memoria interna con l’installer, BB10 lasciato com’è</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Schermo e comandi</h4>
+            <ul class="mark is-works">
+              <li>Schermo 720 × 720 con accelerazione GPU (Adreno 225, 60 Hz) e retroilluminazione</li>
+              <li>Touch screen, tastiera, trackpad e tutti i tasti fisici. Il tasto di fine chiamata porta alla home, come su BB10</li>
+              <li>Luce della tastiera</li>
+              <li>Quick Settings e notifiche nello stile del launcher; Mora 10 Launcher come home predefinita</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Rete e audio</h4>
+            <ul class="mark is-works">
+              <li>Wi-Fi, con i dati spostati via DMA</li>
+              <li>Bluetooth: accensione, spegnimento e abbinamento</li>
+              <li>Altoparlante e microfono</li>
+              <li>Codec multimediali per i lettori, il browser e WebView</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Memoria, batteria e USB</h4>
+            <ul class="mark is-works">
+              <li>Memoria interna via DMA; Linux può scrivere solo nei file immagine di Android</li>
+              <li>Livello, tensione e temperatura della batteria</li>
+              <li>La torcia, dai Quick Settings</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callouts">
+          <div class="callout">
+            <h3 class="status-title">Sperimentale</h3>
+            <ul class="mark is-experimental">
+              <li>Il browser di serie apre le pagine ma le disegna male</li>
+              <li>USB: adb funziona, il trasferimento file no</li>
+              <li>La ricarica parte e si ferma come fa BB10, solo con i valori di BB10</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <h3 class="status-title">In attesa delle vostre prove</h3>
+            <ul class="mark is-testing">
+              <li>Una prima installazione con i dati utente vuoti: le release sono state installate sopra un’installazione precedente</li>
+              <li>Vibrazione e sensori, che il progetto originale ha visto funzionare su Android 12L</li>
+              <li>Audio via Bluetooth, e lo spegnimento da Android</li>
+              <li>La registrazione con la nuova correzione della cattura, e la luce della tastiera al tocco subito dopo l’avvio</li>
+              <li>App Google, da un pacchetto che fornisci tu</li>
+              <li>Modelli diversi dall’SQC100-1, e versioni di BB10 diverse dalla 10.3.3.3216</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <h3 class="status-title">Non funziona ancora</h3>
+            <ul class="mark is-broken">
+              <li>Chiamate, SMS, dati mobili e GPS. Il progetto originale ha chiamate, SMS e dati funzionanti sul suo telefono con un kernel di test; niente di questo è in questa release</li>
+              <li>La fotocamera: ancora nessuna immagine</li>
+              <li>Capsula e auricolari</li>
+              <li>Sospensione: il kernel resta sveglio, quindi la batteria si scarica più in fretta che su BB10</li>
+              <li>Il LED di notifica, NFC, radio FM e uscita video</li>
+              <li>SELinux è permissivo e i dati utente non sono cifrati</li>
+              <li>Una volta la GPU non è partita alla prima apertura; il telefono torna allora a BB10 e l’avvio successivo funziona</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- install ---------- -->
+
+      <section class="block" id="q20-install" aria-labelledby="q20-install-title">
+        <h2 id="q20-install-title">Installazione</h2>
+        <p class="warning">Prima il telefono va reso root con AutoRoot, e il root lo cancella. Qui gira codice privilegiato su hardware per cui non è stato fatto, ed è stato provato su un solo telefono: lo installi a tuo rischio. BB10 resta sul telefono; <code>installer/bb2droid uninstall</code> toglie tutto quello che l’installer ha messo.</p>
+
+        <h3>Con l’installer</h3>
+        <div class="prose">
+          <p>La release è un unico zip con dentro l’installer. Controlla il telefono, copia i file immagine di Android e gli strumenti per BB10, scarica il driver della GPU da una fonte fissata e lo verifica, e installa l’app Boot Chooser. Il <a href="https://github.com/giannoccarol/bb2droid#installing-step-by-step">README</a> ha tutti i passi in ordine.</p>
+          <p>Ti servono:</p>
+          <ul>
+            <li>Un BlackBerry Classic SQC100-1 con BB10 10.3.3.3216, reso root con l’autoloader di AutoRoot che i suoi autori pubblicano nel loro canale Telegram</li>
+            <li>Un computer con Linux o macOS, Python 3.8 o più recente e <code>ssh</code></li>
+            <li>Un cavo USB dati</li>
+            <li>Un modo per entrare nel telefono: la Modalità sviluppo con <code>blackberry-connect</code> del BlackBerry 10 Native SDK e l’helper root di AutoRoot, oppure la chiave SSH di root</li>
+            <li>Circa 5,5 GiB liberi sul telefono</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table class="modes">
+            <caption class="visually-hidden">Comandi dell’installer</caption>
+            <thead>
+              <tr><th scope="col">Comando</th><th scope="col">Si parte da</th><th scope="col">Cosa fa</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>status</code></th>
+                <td>Qualsiasi telefono</td>
+                <td>Legge soltanto: shell root, AutoRoot, spazio libero, cosa è installato.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>install</code></th>
+                <td>Un telefono BB10 con root</td>
+                <td>Installa Android nella memoria interna, in circa dieci minuti. Sopra un’installazione precedente tiene i dati utente di Android e sostituisce system, vendor e il boot bundle.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>uninstall</code></th>
+                <td>Questa ROM</td>
+                <td>Toglie tutto quello che ha messo; BB10 riprende il suo spazio. Il root non viene annullato.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="steps">
+          <li>Rendi root il telefono con AutoRoot e aspetta la sua catena di root, circa due minuti e mezzo dopo ogni avvio di BB10.</li>
+          <li>Collega il telefono via USB e prepara il modo per entrarci, come spiega il README.</li>
+          <li>Scarica lo zip e il suo <code>.sha256</code>, controllalo e scompattalo:
+            <pre><code>sha256sum -c bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip
+cd bb2droid-0.2.2-testkeys-standard-test-keys</code></pre></li>
+          <li>Con il telefono sbloccato e lo schermo acceso, controllalo, poi installa:
+            <pre><code>installer/bb2droid status
+installer/bb2droid install --release release --storage emmc</code></pre></li>
+          <li>Una nuova installazione è in modalità di prova. Apri Boot Chooser su BB10 e scegli Start Android: fa tutti i passi fino al passaggio e li annulla. Quando la prova è passata, armalo da una shell root sul telefono:
+            <pre><code>sh /var/addons/bb2droid/data/boot-chooser.sh set armed 1</code></pre></li>
+          <li>Avvia Android dall’app Boot Chooser. BB10 si chiude e Android è pronto due o tre minuti dopo. Per avere Android a ogni accensione, imposta <code>auto 1</code> allo stesso modo.</li>
+        </ol>
+
+        <h3>Aggiornamento</h3>
+        <p class="prose">Lancia lo stesso comando <code>install</code> con la nuova release: i dati utente di Android restano, e il chooser torna in modalità di prova, quindi fai una prova e riarmalo.</p>
+
+        <h3>Se Android non parte</h3>
+        <p class="prose">Il boot chooser controlla tutto prima di fermare BB10, e quando un controllo fallisce resta su BB10 e dice perché. Dopo due avvii falliti di fila smette di avviare Android da solo e chiede soltanto. Se il telefono torna a BB10 circa un minuto dopo il passaggio, avvia di nuovo Android dall’app Boot Chooser. Per tenere il telefono su BB10, lancia <code>sh /var/addons/bb2droid/data/boot-chooser.sh disable</code> come root.</p>
+      </section>
+
+      <!-- ---------- downloads ---------- -->
+
+      <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
+        <h2 id="q20-downloads-title">Download</h2>
+        <ul class="links">
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">Release 0.2.2</a><span>Release su GitHub con lo zip (543 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.1-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.2.1</a><span>La release precedente</span></li>
+          <li><a href="https://t.me/bb10root">AutoRoot</a><span>Il root per BB10, dal canale Telegram dei suoi autori; è lavoro loro, non di questo progetto</span></li>
+        </ul>
+      </section>
+
+      <!-- ---------- hardware ---------- -->
+
+      <section class="block" id="q20-hardware" aria-labelledby="q20-hardware-title">
+        <h2 id="q20-hardware-title">Hardware</h2>
+        <dl class="specs">
+          <dt>Chip</dt><dd>Qualcomm Snapdragon S4 Plus (MSM8960), due core Krait a 1,5 GHz</dd>
+          <dt>Grafica</dt><dd>Adreno 225</dd>
+          <dt>Memoria</dt><dd>2 GB di RAM</dd>
+          <dt>Archiviazione</dt><dd>16 GB, slot microSD</dd>
+          <dt>Display</dt><dd>IPS LCD quadrato da 3,5 pollici, 720 × 720, 294 ppi</dd>
+          <dt>Tastiera</dt><dd>Tastiera fisica, trackpad ottico, tasti menu, indietro, chiamata e fine chiamata</dd>
+          <dt>Fotocamera posteriore</dt><dd>8 MP, flash LED</dd>
+          <dt>Fotocamera frontale</dt><dd>2 MP</dd>
+          <dt>Batteria</dt><dd>2515 mAh, non removibile</dd>
+          <dt>Connessioni</dt><dd>LTE, Wi-Fi 802.11n, Bluetooth 4.0, NFC, micro USB</dd>
+          <dt>Dimensioni</dt><dd>131 × 72,4 × 10,2 mm, 178 g</dd>
+          <dt>Modello</dt><dd>SQC100-1, quello su cui girano le release</dd>
+        </dl>
+        <p class="specs-source">Dalle <a href="https://web.archive.org/web/20150929003410/http://us.blackberry.com:80/smartphones/blackberry-classic.html">la pagina di BlackBerry sul Classic</a> (copia archiviata) e da <a href="https://en.wikipedia.org/wiki/BlackBerry_Classic">Wikipedia</a>.</p>
+      </section>
+
+      <!-- ---------- sources ---------- -->
+
+      <section class="block" id="q20-sources" aria-labelledby="q20-sources-title">
+        <h2 id="q20-sources-title">Sorgenti</h2>
+        <ul class="links">
+          <li><a href="https://github.com/giannoccarol/bb2droid">bb2droid, questo fork</a><span>Tutto in un solo repository, ramo main: gli strumenti per BB10, le patch del kernel, il device tree, l’installer e gli strumenti di release</span></li>
+          <li><a href="https://github.com/meowingwhitey/bb2droid">bb2droid, progetto originale</a><span>Il progetto originale di meowingwhitey, Android 12L da microSD</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/tree/main/kernel/msm8960">Kernel</a><span>La serie di patch sul kernel msm8x60 di LineageOS, con la build e i controlli dell’immagine</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/tree/main/devices/classic/android-11/device">Device tree</a><span>Android 11, LineageOS 18.1</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/tree/main/android/lineage-18.1">Build di LineageOS 18.1</a><span>I manifest locali e la serie di patch per frameworks/base e l’HAL audio, tra cui i Quick Settings</span></li>
+          <li><a href="https://github.com/giannoccarol/mora-10-launcher">Mora 10 Launcher</a><span>La home</span></li>
+        </ul>
+      </section>
+
+      <!-- ---------- credits ---------- -->
+
+      <section class="block" id="q20-credits" aria-labelledby="q20-credits-title">
+        <h2 id="q20-credits-title">Crediti</h2>
+        <p class="prose">Questo port si regge sul lavoro di molte persone. Grazie a tutti.</p>
+        <ul class="credits">
+          <li><strong>meowingwhitey</strong> e gli autori di bb2droid: il passaggio da BB10, l’avvio del kernel e l’audio, il boot chooser, l’installer, il device tree Android da cui viene quello del fork, e la ricerca dietro a tutto questo; la torcia, la ricarica come fa BB10, il driver del LED di notifica e le correzioni del kernel di questa release.</li>
+          <li><strong>AutoRoot</strong> (bb10.root.sx): l’accesso root su BB10, da cui parte tutto, e il meccanismo di avvio degli add-on che usa il boot chooser; <strong>bb10mt</strong>: lo strumento di flash usato per il root del telefono.</li>
+          <li>Chi ha conservato il <strong>BlackBerry 10 Native SDK</strong> dopo che il produttore ha smesso di distribuirlo.</li>
+          <li><strong>LineageOS</strong>: LineageOS 18.1 e il kernel msm8x60 di partenza; <strong>l’Android Open Source Project</strong>.</li>
+          <li><strong>La comunità del kernel Linux, Qualcomm / Code Aurora Forum e Sony</strong>: Linux 3.4 e i driver MSM8960 su cui si basa il supporto della scheda.</li>
+          <li><strong>followmsi</strong>: i tree del Nexus 7 (flo), il riferimento per molte impostazioni del device tree di Android 11.</li>
+          <li><strong>AdrianDC</strong>: il repository vendor Sony da cui l’installer scarica il driver dell’Adreno 225; <strong>AuroraOSS</strong>: Aurora Store, nell’immagine.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>Schermate: Android 11 su un BlackBerry Classic.</p>
+    <p>Sono build non ufficiali, non affiliate né approvate da LineageOS o BlackBerry.</p>
+    <p>Testi in Fira Sans di Erik Spiekermann, Ralph du Carrois e del team Carrois, con licenza SIL Open Font License. Niente cookie: le visite sono contate in forma anonima con <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
+  </footer>
+</body>
+</html>
