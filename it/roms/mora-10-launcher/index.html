@@ -25,8 +25,8 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=10edd05">
-  <script src="../../../assets/js/theme.js?v=10edd05" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=347519b">
+  <script src="../../../assets/js/theme.js?v=347519b" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -69,7 +69,7 @@
           <img src="../../../assets/img/apps/mora-icon.svg" alt="" width="96" height="96">
           <h1 class="device__name" id="mora-title">Mora 10 Launcher</h1>
         </div>
-        <p class="device__meta"><span>Home per Android in stile BlackBerry 10</span><span class="status is-works">Versione 0.1.0</span></p>
+        <p class="device__meta"><span>Home per Android in stile BlackBerry 10</span><span class="status is-works">Versione 0.3.0</span></p>
       </header>
 
       <div class="actions">
@@ -91,10 +91,20 @@
         <p>Non ha bisogno dei servizi Google e non chiede nessun account. È un progetto indipendente, non fatto né approvato da BlackBerry: ogni icona, lo sfondo e il codice sono lavoro originale.</p>
       </div>
 
+      <section class="news" aria-labelledby="mora-news">
+        <h2 id="mora-news">Novità della 0.3.0</h2>
+        <ul>
+          <li>Le impostazioni sono un indice con una pagina per ogni parte, e le scelte si fanno in pannelli del launcher invece che nelle finestre di sistema.</li>
+          <li>Tutto si muove con le stesse regole: icone e tasti cedono sotto il dito, un’icona trascinata viene portata e atterra al suo posto, una cartella si apre dalla sua icona, e la ricerca si chiude in una pallina che torna tra i segni delle pagine.</li>
+          <li>Icone piene negli angoli della riga in basso e nell’Hub. Ogni Active Frame porta l’icona e il nome della sua app, e i riquadri possono stare tre per riga.</li>
+          <li>Dalla 0.2: un’icona nell’elenco delle app, una guida al primo avvio e una build per Google Play, ora in test chiuso.</li>
+        </ul>
+      </section>
+
       <figure class="shot shot--pair">
-        <img src="../../../assets/img/apps/mora-frames.webp" width="720" height="720" loading="lazy" alt="Le app aperte come Active Frames, su due colonne, con le scorciatoie di telefono e fotocamera negli angoli">
-        <img src="../../../assets/img/apps/mora-hub.webp" width="720" height="720" loading="lazy" alt="L’Hub: messaggi e notifiche raggruppati per giorno, con i tasti Unread, Compose e Search">
-        <figcaption>Active Frames e l’Hub sullo schermo quadrato del BlackBerry Classic.</figcaption>
+        <img src="../../../assets/img/apps/mora-home.webp" width="720" height="720" loading="lazy" alt="La home su uno schermo quadrato: tre righe di cinque icone con il conto dei non letti, e le scorciatoie di telefono e fotocamera negli angoli">
+        <img src="../../../assets/img/apps/mora-hub.webp" width="720" height="720" loading="lazy" alt="L’Hub nel tema chiaro: messaggi raggruppati per giorno, con i tasti Unread, Compose e Search">
+        <figcaption>La home e l’Hub su uno schermo quadrato da 720 × 720, come quello del BlackBerry Classic.</figcaption>
       </figure>
 
       <section class="block" aria-labelledby="mora-features">
@@ -112,7 +122,8 @@
           <div>
             <h3>Active Frames</h3>
             <ul>
-              <li>Le app aperte come grandi riquadri, prima le più recenti, su due colonne, fino a otto</li>
+              <li>Le app aperte come grandi riquadri, prima le più recenti, fino a otto, ognuno con l’icona e il nome della sua app</li>
+              <li>Due per riga, o tre con un’impostazione, con tutti e otto in una pagina</li>
               <li>Tornare alla home da un’app porta sul suo riquadro; aprirne una è lo stesso percorso al contrario</li>
               <li>Come app di sistema, la finestra dell’app si rimpicciolisce nel suo riquadro e ne riesce</li>
             </ul>
@@ -144,6 +155,16 @@
         <figcaption>La ricerca dalla tastiera, e una risposta dall’Hub.</figcaption>
       </figure>
 
+      <section class="block" aria-labelledby="mora-look">
+        <h2 id="mora-look">Aspetto</h2>
+        <p class="prose">Tutto quello che si apre sopra la home ha lo stesso aspetto, che viene dall’icona: i pannelli stanno staccati dai bordi dello schermo con angoli ampi, le cose da premere hanno la forma dei tasti della mora, e un solo accento, l’azzurro delle sue foglie, segna ciò che è nuovo o principale. Chiaro o scuro segue il tema di sistema, oppure si fissa nelle impostazioni.</p>
+        <figure class="shot shot--pair">
+          <img src="../../../assets/img/apps/mora-settings.webp" width="720" height="720" loading="lazy" alt="Le impostazioni del launcher nel tema scuro: una scheda con l’icona e la versione, e un riquadro per ogni parte">
+          <img src="../../../assets/img/apps/mora-hub-accounts.webp" width="720" height="720" loading="lazy" alt="Gli account dell’Hub nel tema scuro: Hub, Unread, Notifications, Text Messages, Calls e uno per ogni app">
+          <figcaption>Le impostazioni e gli account dell’Hub, nel tema scuro.</figcaption>
+        </figure>
+      </section>
+
       <section class="block" aria-labelledby="mora-modes">
         <h2 id="mora-modes">Come app o in una ROM</h2>
         <p class="prose">Android non lascia a un’app normale vedere o controllare le finestre delle altre app, quindi lo stesso APK funziona in due modi e sceglie in base ai permessi che ha.</p>
@@ -160,12 +181,17 @@
             </tbody>
           </table>
         </div>
+        <figure class="shot shot--pair">
+          <img src="../../../assets/img/apps/mora-frames.webp" width="720" height="720" loading="lazy" alt="Active Frames installato come app: ogni riquadro mostra l’icona dell’app su un colore preso da essa, e il suo ultimo messaggio">
+          <img src="../../../assets/img/apps/classic-mora-frames.webp" width="720" height="720" loading="lazy" alt="Active Frames integrato in una ROM: ogni riquadro mostra l’ultima schermata dell’app">
+          <figcaption>Active Frames installato come app, su Android 16, e integrato in una ROM, su Android 11.</figcaption>
+        </figure>
       </section>
 
       <section class="block" aria-labelledby="mora-install">
         <h2 id="mora-install">Installazione</h2>
         <div class="prose">
-          <p>Sul BlackBerry Classic arriva con la <a href="../blackberry-classic/">ROM Android 11</a> come home predefinita, con tutti i permessi che chiede. Su un altro telefono con Android 11 o successivo, compilala dai sorgenti con Gradle e installa l’APK; il <a href="https://github.com/giannoccarol/mora-10-launcher#build-and-try">README</a> spiega come. Non c’è ancora un download già compilato.</p>
+          <p>Sul BlackBerry Classic arriva con la <a href="../blackberry-classic/">ROM Android 11</a> come home predefinita, con tutti i permessi che chiede. Su un altro telefono con Android 11 o successivo è in test chiuso su Google Play: entra nel <a href="https://groups.google.com/g/mora-10-launcher-testers" data-goatcounter-click="mora-testers">gruppo dei tester</a>, poi <a href="https://play.google.com/apps/testing/io.github.giannoccarol.mora10" data-goatcounter-click="mora-optin">aderisci al test</a> con lo stesso account Google e installala dal Play Store. Si può anche compilare dai sorgenti con Gradle; il <a href="https://github.com/giannoccarol/mora-10-launcher#build-and-try">README</a> spiega come.</p>
           <pre><code>./gradlew :app:assembleDebug</code></pre>
         </div>
       </section>
