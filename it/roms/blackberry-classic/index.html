@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=08b2217">
-  <script src="../../../assets/js/theme.js?v=08b2217" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=08b2217" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=b9cf662">
+  <script src="../../../assets/js/theme.js?v=b9cf662" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=b9cf662" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.0-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la 0.2.2
+              Scarica la 0.3.0
             </a>
             <a class="button" href="#q20-install">Guida all’installazione</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Progetto originale: bb2droid</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima versione</dt><dd>0.2.2, 13 dicembre 2026</dd></div>
+        <div><dt>Ultima versione</dt><dd>0.3.0, 18 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test AOSP</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -108,13 +108,13 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">Novità della 0.2.2</h2>
+        <h2 id="q20-news">Novità della 0.3.0</h2>
         <ul>
-          <li>Correzioni del kernel dal progetto originale sulle patch del fork: la registrazione non legge più oltre la fine del buffer del DSP audio, il gadget USB prende il lock giusto quando adb si chiude, e un tocco accende la tastiera fin dall’avvio.</li>
-          <li>Una volta su tre avvii, mentre si provava questa release, la GPU non è partita e il kernel è andato in panic tornando a BB10. Il driver della GPU non lo trasforma più in un panic; perché quella volta la GPU non sia partita non si sa.</li>
-          <li>Il boot chooser aspetta di più il controllo dei file di Android subito dopo l’avvio di BB10. Una volta aveva rifiutato Android con i file in ordine.</li>
-          <li>Il driver del LED di notifica del progetto originale è nel kernel, ancora spento.</li>
-          <li>Dalla 0.2.1 e dalla 0.2.0: i nuovi Quick Settings, e memoria interna e Wi-Fi che spostano i dati via DMA. Leggere 64 MB dalla memoria interna richiede da 1,6 a 4,9 s invece di 13-20 s.</li>
+          <li>Meno lavoro per la GPU. La tendina è opaca mentre la tiri giù, così sotto non si disegna niente, lo sfondo non viene mai ingrandito, e la home, le Impostazioni e le app più usate arrivano già compilate per intero. Sul telefono, in dieci aperture della tendina il fotogramma mediano ha richiesto 7 ms; le Impostazioni si aprono a freddo in 1,0-1,3 s.</li>
+          <li>Una GPU che BB10 lascia ancora occupata: ora il kernel chiude l’accesso che BB10 ha lasciato bloccato e reimposta la GPU un’altra volta, e se resta comunque occupata la prima apertura fallisce subito invece di bloccarsi. Da upstream.</li>
+          <li>Con il tema Nero puro di LineageOS diventa nera anche la tendina, e con lei l’Hub, i menu e la ricerca di Mora 10 Launcher.</li>
+          <li>Una nuova installazione avvia BB10 senza la finestra di scelta, e Android si avvia dall’app Boot Chooser. Un telefono installato prima mantiene le sue impostazioni.</li>
+          <li>Dalla 0.2.2 e precedenti: le correzioni al kernel di upstream, i nuovi Quick Settings, e la memoria interna e il Wi-Fi che spostano i dati in DMA.</li>
         </ul>
       </section>
 
@@ -169,7 +169,7 @@
             <ul class="mark is-works">
               <li>Il passaggio da BB10 a Linux, su entrambi i core, con i tre watchdog serviti</li>
               <li>Android 11 fino al launcher, da 99 a 143 s dopo il passaggio</li>
-              <li>Avvio di Android dall’app Boot Chooser, e da solo all’accensione</li>
+              <li>Avvio di Android dall’app Boot Chooser, e da solo all’accensione con la scelta all’avvio attivata</li>
               <li>Ritorno a BB10 riavviando Android; “Restart to BB10” nel sottomenu di riavvio tiene su BB10 il prossimo avvio</li>
               <li>Installazione nella memoria interna con l’installer, BB10 lasciato com’è</li>
             </ul>
@@ -216,7 +216,8 @@
             <ul class="mark is-testing">
               <li>Una prima installazione con i dati utente vuoti: le release sono state installate sopra un’installazione precedente</li>
               <li>Vibrazione e sensori, che il progetto originale ha visto funzionare su Android 12L</li>
-              <li>Audio via Bluetooth, e lo spegnimento da Android</li>
+              <li>Audio via Bluetooth</li>
+              <li>La correzione per la GPU lasciata occupata: nell’unico avvio di questa release la GPU è partita senza problemi</li>
               <li>La registrazione con la nuova correzione della cattura, e la luce della tastiera al tocco subito dopo l’avvio</li>
               <li>App Google, da un pacchetto che fornisci tu</li>
               <li>Modelli diversi dall’SQC100-1, e versioni di BB10 diverse dalla 10.3.3.3216</li>
@@ -231,7 +232,8 @@
               <li>Sospensione: il kernel resta sveglio, quindi la batteria si scarica più in fretta che su BB10</li>
               <li>Il LED di notifica, NFC, radio FM e uscita video</li>
               <li>SELinux è permissivo e i dati utente non sono cifrati</li>
-              <li>Una volta la GPU non è partita alla prima apertura; il telefono torna allora a BB10 e l’avvio successivo funziona</li>
+              <li>Lo spegnimento da Android riavvia il telefono in BB10: il kernel non sa ancora spegnerlo. Spegni il telefono da BB10</li>
+              <li>Con la 0.2.2 la GPU a volte non partiva dopo il passaggio: il telefono tornava a BB10, o restava sull’immagine di avvio. Riavvia Android per riprovare</li>
             </ul>
           </div>
         </div>
@@ -286,15 +288,15 @@
           <li>Rendi root il telefono con AutoRoot e aspetta la sua catena di root, circa due minuti e mezzo dopo ogni avvio di BB10.</li>
           <li>Collega il telefono via USB e prepara il modo per entrarci, come spiega il README.</li>
           <li>Scarica lo zip e il suo <code>.sha256</code>, controllalo e scompattalo:
-            <pre><code>sha256sum -c bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip
-cd bb2droid-0.2.2-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.0-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.0-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.0-testkeys-standard-test-keys</code></pre></li>
           <li>Con il telefono sbloccato e lo schermo acceso, controllalo, poi installa:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
           <li>Una nuova installazione è in modalità di prova. Apri Boot Chooser su BB10 e scegli Start Android: fa tutti i passi fino al passaggio e li annulla. Quando la prova è passata, armalo da una shell root sul telefono:
             <pre><code>sh /var/addons/bb2droid/data/boot-chooser.sh set armed 1</code></pre></li>
-          <li>Avvia Android dall’app Boot Chooser. BB10 si chiude e Android è pronto due o tre minuti dopo. Per avere Android a ogni accensione, imposta <code>auto 1</code> allo stesso modo.</li>
+          <li>Avvia Android dall’app Boot Chooser. BB10 si chiude e Android è pronto due o tre minuti dopo. Per avere Android a ogni accensione, imposta <code>boot_dialog 1</code> e <code>auto 1</code> allo stesso modo.</li>
         </ol>
 
         <h3>Aggiornamento</h3>
@@ -309,8 +311,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">Release 0.2.2</a><span>Release su GitHub con lo zip (543 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.1-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.2.1</a><span>La release precedente</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.0-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.0</a><span>Release su GitHub con lo zip (577 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.2.2</a><span>La release precedente</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Il root per BB10, dal canale Telegram dei suoi autori; è lavoro loro, non di questo progetto</span></li>
         </ul>
       </section>

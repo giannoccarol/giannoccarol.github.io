@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=08b2217">
-  <script src="../../assets/js/theme.js?v=08b2217" defer></script>
-  <script src="../../assets/js/phone3d.js?v=08b2217" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=b9cf662">
+  <script src="../../assets/js/theme.js?v=b9cf662" defer></script>
+  <script src="../../assets/js/phone3d.js?v=b9cf662" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.0-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.2.2
+              Download 0.3.0
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.2.2, 13 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.0, 18 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -108,13 +108,13 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.2.2</h2>
+        <h2 id="q20-news">New in 0.3.0</h2>
         <ul>
-          <li>Kernel fixes from upstream on the fork’s own patches: recording no longer reads past the end of the audio DSP’s buffer, the USB gadget takes the right lock when adb goes away, and a touch lights the keyboard from boot.</li>
-          <li>Once in three starts while this release was tried, the GPU did not start and the kernel panicked back to BB10. The GPU driver no longer turns that into a panic; why the GPU did not start that time is not known.</li>
-          <li>The boot chooser waits longer for its check of Android’s files right after BB10 starts. It had once refused Android with files that were fine.</li>
-          <li>Upstream’s driver for the notification LED is in the kernel, still off.</li>
-          <li>From 0.2.1 and 0.2.0: the new Quick Settings, and the internal storage and the Wi-Fi moving their data by DMA. Reading 64 MB from the internal storage takes 1.6 to 4.9 s instead of 13 to 20 s.</li>
+          <li>Less for the GPU to draw. The shade is opaque while you pull it, so nothing under it is drawn, the wallpaper is never scaled, and the home, Settings and the apps used most come compiled in full. On the phone ten pulls of the shade drew a frame in 7 ms at the median; Settings opens cold in 1.0 to 1.3 s.</li>
+          <li>A GPU that BB10 hands over still busy: the kernel now ends the access BB10 left stalled and resets the GPU once more, and when it still stays busy the first open fails at once instead of hanging. From upstream.</li>
+          <li>With LineageOS’s Pure black theme the shade turns black too, and so do Mora 10 Launcher’s Hub, menus and search.</li>
+          <li>A new installation boots BB10 without the chooser dialog, and Android is started from the Boot Chooser app. A phone installed before keeps its settings.</li>
+          <li>From 0.2.2 and earlier: upstream’s kernel fixes, the new Quick Settings, and the internal storage and the Wi-Fi moving their data by DMA.</li>
         </ul>
       </section>
 
@@ -169,7 +169,7 @@
             <ul class="mark is-works">
               <li>The handoff from BB10 to Linux, on both CPU cores, with the three watchdogs serviced</li>
               <li>Android 11 up to the launcher, 99 to 143 s after the switch</li>
-              <li>Starting Android from the Boot Chooser app, and automatically at power-on</li>
+              <li>Starting Android from the Boot Chooser app, and automatically at power-on with the chooser at boot turned on</li>
               <li>Back to BB10 by restarting Android; “Restart to BB10” in the restart submenu keeps the next start on BB10</li>
               <li>Installation on the internal storage with the installer, BB10 left as it is</li>
             </ul>
@@ -216,7 +216,8 @@
             <ul class="mark is-testing">
               <li>A first installation with an empty user data: the releases were installed over an earlier installation</li>
               <li>Vibration and the sensors, which upstream saw working on Android 12L</li>
-              <li>Audio over Bluetooth, and power-off from Android</li>
+              <li>Audio over Bluetooth</li>
+              <li>The fix for a GPU handed over busy: in the one start of this release the GPU started cleanly</li>
               <li>Recording with the new capture fix, and the keyboard light on a touch right after boot</li>
               <li>Google apps, from a package you supply</li>
               <li>Models other than the SQC100-1, and BB10 versions other than 10.3.3.3216</li>
@@ -231,7 +232,8 @@
               <li>Suspend: the kernel stays awake, so the battery drains faster than on BB10</li>
               <li>The notification LED, NFC, FM radio and video out</li>
               <li>SELinux is permissive and the user data is not encrypted</li>
-              <li>The GPU did not start once at the first open; the phone then goes back to BB10 and the next start works</li>
+              <li>Power-off from Android restarts the phone into BB10: the kernel has no power-off path yet. Turn the phone off from BB10</li>
+              <li>With 0.2.2 the GPU sometimes did not start after the handoff: the phone went back to BB10, or stayed on the boot picture. Restart Android to try again</li>
             </ul>
           </div>
         </div>
@@ -286,15 +288,15 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.2.2-testkeys-standard-test-keys.zip
-cd bb2droid-0.2.2-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.0-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.0-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.0-testkeys-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
           <li>A new installation is in rehearsal mode. Open Boot Chooser on BB10 and choose Start Android: it does every step up to the handoff and undoes it. When the rehearsal passed, arm it from a root shell on the phone:
             <pre><code>sh /var/addons/bb2droid/data/boot-chooser.sh set armed 1</code></pre></li>
-          <li>Start Android from the Boot Chooser app. BB10 closes and Android is up two to three minutes later. For Android at every power-on, set <code>auto 1</code> the same way.</li>
+          <li>Start Android from the Boot Chooser app. BB10 closes and Android is up two to three minutes later. For Android at every power-on, set <code>boot_dialog 1</code> and <code>auto 1</code> the same way.</li>
         </ol>
 
         <h3>Updating</h3>
@@ -309,8 +311,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic">Release 0.2.2</a><span>GitHub release with the zip (543 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.1-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.2.1</a><span>The previous release</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.0-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.0</a><span>GitHub release with the zip (577 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.2.2-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.2.2</a><span>The previous release</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
       </section>
