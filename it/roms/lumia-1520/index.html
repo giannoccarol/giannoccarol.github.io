@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=8d87858">
-  <script src="../../../assets/js/theme.js?v=8d87858" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=8d87858" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=08b2217">
+  <script src="../../../assets/js/theme.js?v=08b2217" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=08b2217" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="bandit-title">Lumia 1520</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261218-bandit" data-goatcounter-click="download-rom-1520">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 13/12/2026
+              Scarica la build del 18/12/2026
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Scarica l’installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>13 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>18 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -107,13 +107,12 @@
       </div>
 
       <section class="news" aria-labelledby="bandit-news">
-        <h2 id="bandit-news">Novità della build del 13/12/2026</h2>
+        <h2 id="bandit-news">Novità della build del 18/12/2026</h2>
         <ul>
           <li>Dalla build del 25/11/2026 questa build si installa da Impostazioni &gt; Sistema &gt; Aggiornamenti, senza PC.</li>
-          <li>La taratura audio di Windows viene usata per la prima volta. Android non la caricava mai, perché i file di Windows la indicizzano in modo diverso da come la chiede la libreria audio di Android: altoparlante e microfoni lavoravano senza la taratura Nokia. La stessa correzione ha reso nettamente migliore l'altoparlante del <a href="../lumia-930/">Lumia 930</a>.</li>
-          <li>Microfono più forte: il microfono principale e quello del vivavoce lavoravano senza alcun guadagno, ora sono a +30 dB.</li>
-          <li>L'altoparlante riceve la taratura che Windows usa per il suo amplificatore.</li>
-          <li>Tutto quello della build del 04/12/2026 è anche in questa: le correzioni della batteria con la UEFI Nokia, i dati del contatore della BV-4BW, le anteprime delle app più leggere e le novità delle build del 26/11 e del 25/11.</li>
+          <li>Correzione per il telefono che si blocca a schermo spento. Dalla build del 26/11 la ROM spegneva a schermo spento anche il clock principale, la causa più probabile delle segnalazioni di un 1520 e di diversi 930: lo schermo non si riaccendeva con il Wi-Fi ancora collegato, poi il telefono si riavviava. La ROM torna all'impostazione delle build precedenti, quindi a schermo spento consuma un po' di più.</li>
+          <li>Tutto quello della build del 13/12/2026 è anche in questa: la taratura audio di Windows e i microfoni a +30 dB.</li>
+          <li>Anche tutto quello della build del 04/12/2026 è in questa: le correzioni della batteria con la UEFI Nokia, i dati del contatore della BV-4BW e le anteprime delle app più leggere.</li>
         </ul>
       </section>
 
@@ -188,8 +187,7 @@
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
             <ul class="mark is-testing">
-              <li>Meno consumo a schermo spento: misurato sul <a href="../lumia-930/">Lumia 930</a>, non ancora su un 1520</li>
-              <li>Riavvii a schermo spento: sul 930, in una notte di 15,9 ore con la nuova impostazione a schermo spento, il telefono si è riavviato da solo una volta, con un kernel di prova. Se succede anche a te, esegui <code>adb shell setprop persist.vendor.bandit.screenoff_groups 0x29</code>, riavvia e faccelo sapere</li>
+              <li>Blocchi e riavvii a schermo spento: la build del 18/12/2026 torna all'impostazione a schermo spento delle build precedenti al 26/11</li>
               <li>Le modifiche della fotocamera della build del 25/11/2026 (esposizione nei video, 1080p a 60 fps): misurate sul 930, non ancora provate su un 1520</li>
               <li>I limiti termici alle temperature vere</li>
               <li>Aggiornamenti senza PC con le app Google installate: il telefono di prova non le ha</li>
@@ -274,7 +272,7 @@
             <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>Solo alla prima installazione: Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
           <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload. È normale che il trasferimento si fermi intorno al 47%.
-            <pre><code>adb sideload lineage-18.1-20261213-UNOFFICIAL-bandit.zip</code></pre></li>
+            <pre><code>adb sideload lineage-18.1-20261218-UNOFFICIAL-bandit.zip</code></pre></li>
           <li>Riavvia.</li>
         </ol>
 
@@ -294,8 +292,8 @@
       <section class="block" id="bandit-downloads" aria-labelledby="bandit-downloads-title">
         <h2 id="bandit-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">ROM, build del 13/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono, quindi si installa da solo</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build del 04/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261218-bandit" data-goatcounter-click="download-rom-1520">ROM, build del 18/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono, quindi si installa da solo</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build del 13/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>Per Windows e Linux, con le modalità Completa, Pulita e Aggiornamento</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>

@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=8d87858">
-  <script src="../../assets/js/theme.js?v=8d87858" defer></script>
-  <script src="../../assets/js/phone3d.js?v=8d87858" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=08b2217">
+  <script src="../../assets/js/theme.js?v=08b2217" defer></script>
+  <script src="../../assets/js/phone3d.js?v=08b2217" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="bandit-title">Lumia 1520</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261218-bandit" data-goatcounter-click="download-rom-1520">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-13
+              Download build 2026-12-18
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Get the installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>13 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>18 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -107,13 +107,12 @@
       </div>
 
       <section class="news" aria-labelledby="bandit-news">
-        <h2 id="bandit-news">New in build 2026-12-13</h2>
+        <h2 id="bandit-news">New in build 2026-12-18</h2>
         <ul>
           <li>From build 2026-11-25 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
-          <li>The audio calibration from Windows is used for the first time. Android never loaded it, because the Windows files index it differently from what the Android audio library asks for: the loudspeaker and the microphones ran without their Nokia tuning. The same fix made the loudspeaker of the <a href="../lumia-930/">Lumia 930</a> clearly better.</li>
-          <li>Louder microphone: the handset and speakerphone microphones ran with no gain at all, now they run at +30 dB.</li>
-          <li>The loudspeaker gets the calibration Windows uses for its amplifier.</li>
-          <li>Everything of build 2026-12-04 is in this build: the battery fixes with the Nokia UEFI, the BV-4BW gauge data, the lighter app previews and the changes of builds 2026-11-26 and 2026-11-25.</li>
+          <li>Fix for the phone hanging with the screen off. Since build 2026-11-26 the ROM also shut down the main clock with the screen off, the most likely cause of the reports from a 1520 and several 930s: the screen did not come back with Wi-Fi still connected, and then the phone rebooted. The ROM goes back to the setting of the builds before, so standby drains a bit more.</li>
+          <li>Everything of build 2026-12-13 is in this build: the audio calibration from Windows and microphones at +30 dB.</li>
+          <li>Everything of build 2026-12-04 is in this build too: the battery fixes with the Nokia UEFI, the BV-4BW gauge data and the lighter app previews.</li>
         </ul>
       </section>
 
@@ -188,8 +187,7 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
-              <li>Less drain with the screen off: measured on the <a href="../lumia-930/">Lumia 930</a>, not on a 1520 yet</li>
-              <li>Restarts with the screen off: on the 930, in a 15.9-hour night with the new screen-off setting, the phone restarted once by itself, on a test kernel. If it happens to you, run <code>adb shell setprop persist.vendor.bandit.screenoff_groups 0x29</code>, restart and tell us</li>
+              <li>Hangs and restarts with the screen off: build 2026-12-18 goes back to the screen-off setting of the builds before 2026-11-26</li>
               <li>The camera changes of build 2026-11-25 (video exposure, 1080p at 60 fps): measured on the 930, not tried on a 1520 yet</li>
               <li>The thermal limits at their real temperatures</li>
               <li>Updates through the Updater with Google apps installed: the test phone has none</li>
@@ -274,7 +272,7 @@
             <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>First install only: Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload. The transfer stopping around 47% is normal.
-            <pre><code>adb sideload lineage-18.1-20261213-UNOFFICIAL-bandit.zip</code></pre></li>
+            <pre><code>adb sideload lineage-18.1-20261218-UNOFFICIAL-bandit.zip</code></pre></li>
           <li>Reboot.</li>
         </ol>
 
@@ -294,8 +292,8 @@
       <section class="block" id="bandit-downloads" aria-labelledby="bandit-downloads-title">
         <h2 id="bandit-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-13</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261204-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build 2026-12-04</a><span>The previous build, to go back: sideload it without a wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261218-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-18</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261213-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build 2026-12-13</a><span>The previous build, to go back: sideload it without a wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>For Windows and Linux, with Full, Clean and Update modes</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, downloaded by the installer when it’s missing</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Bootloader unlock and mass storage mode, Windows only</span></li>
