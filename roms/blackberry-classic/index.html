@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=34b5167">
-  <script src="../../assets/js/theme.js?v=34b5167" defer></script>
-  <script src="../../assets/js/phone3d.js?v=34b5167" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=10edd05">
+  <script src="../../assets/js/theme.js?v=10edd05" defer></script>
+  <script src="../../assets/js/phone3d.js?v=10edd05" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.1-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.2-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.3.1
+              Download 0.3.2
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.3.1, 18 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.2, 18 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -108,10 +108,11 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.3.1</h2>
+        <h2 id="q20-news">New in 0.3.2</h2>
         <ul>
-          <li>The notification LED works. Android drives it for notifications: with the screen off it blinks in the colour Android asks for. Before, it went on blinking as BB10 had left it.</li>
-          <li>From 0.3.0, the same day: less for the GPU to draw, so the shade pulls at 7 ms a frame at the median; upstream’s fix for a GPU that BB10 hands over still busy; the Pure black theme in the shade and in Mora 10 Launcher; and no chooser dialog at boot for new installations.</li>
+          <li>Mora 10 Launcher 0.3.0 is the home. Its settings are an index with a page for each part, and choices are asked in panels of its own. Icons, keys and frames give under the finger, a dragged icon lands in its place and folders open out of their icon. The corners of the bottom row and the Hub have filled icons drawn after BB10’s. Every Active Frame carries its app’s icon, and the frames can be three in a row.</li>
+          <li>This release has not been started on a phone yet. Its kernel and BB10-side tools are those of 0.3.1, and in the system image only the launcher changed. The launcher taken out of that image ran on the Classic, installed over 0.3.1. If Android does not start, BB10 is untouched: install 0.3.1 again.</li>
+          <li>From 0.3.1 and 0.3.0, the same day: the notification LED works for notifications; less for the GPU to draw, so the shade pulls at 7 ms a frame at the median; upstream’s fix for a GPU that BB10 hands over still busy; the Pure black theme in the shade and in Mora 10 Launcher; and no chooser dialog at boot for new installations.</li>
           <li>From 0.2.2 and earlier: upstream’s kernel fixes, the new Quick Settings, and the internal storage and the Wi-Fi moving their data by DMA.</li>
         </ul>
       </section>
@@ -213,10 +214,11 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
+              <li>Release 0.3.2 as a whole: it has not been started on a phone yet. What works above was seen with 0.3.1 and the releases before it</li>
               <li>A first installation with an empty user data: the releases were installed over an earlier installation</li>
               <li>Vibration and the sensors, which upstream saw working on Android 12L</li>
               <li>Audio over Bluetooth</li>
-              <li>The fix for a GPU handed over busy: in the one start of this release the GPU started cleanly</li>
+              <li>The fix for a GPU handed over busy: in the starts of 0.3.0 and 0.3.1 the GPU started cleanly</li>
               <li>Recording with the new capture fix, and the keyboard light on a touch right after boot</li>
               <li>Google apps, from a package you supply</li>
               <li>Models other than the SQC100-1, and BB10 versions other than 10.3.3.3216</li>
@@ -233,6 +235,7 @@
               <li>SELinux is permissive and the user data is not encrypted</li>
               <li>Power-off from Android restarts the phone into BB10: the kernel has no power-off path yet. Turn the phone off from BB10</li>
               <li>With 0.2.2 the GPU sometimes did not start after the handoff: the phone went back to BB10, or stayed on the boot picture. Restart Android to try again</li>
+              <li>Mora 10 Launcher’s settings show “Version 11”: the build gives the app Android’s version. It is 0.3.0</li>
               <li>Once, in the first boot of a test build, a few bits of a system library changed in memory: Android restarted its interface every 40 seconds and Wi-Fi went off. A restart of the phone fixed it; the cause is not known</li>
             </ul>
           </div>
@@ -288,9 +291,9 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.1-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.1-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.1-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.2-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.2-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.2-testkeys-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -311,8 +314,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.1-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.1</a><span>GitHub release with the zip (577 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.0-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.0</a><span>The previous release</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.2-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.2</a><span>GitHub release with the zip (577 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.1-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.1</a><span>The previous release, the last one started on a phone</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
       </section>
