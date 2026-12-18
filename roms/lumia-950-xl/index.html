@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=347519b">
-  <script src="../../assets/js/theme.js?v=347519b" defer></script>
-  <script src="../../assets/js/phone3d.js?v=347519b" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=ebba4d0">
+  <script src="../../assets/js/theme.js?v=ebba4d0" defer></script>
+  <script src="../../assets/js/phone3d.js?v=ebba4d0" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 23.2, Android 16</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261125-cityman" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-11-25
+              Download build 2026-12-13
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Get the installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP for Android 16</a>
@@ -82,10 +82,10 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>25 November 2026</dd></div>
+        <div><dt>Latest build</dt><dd>13 December 2026</dd></div>
         <div><dt>Android</dt><dd>16 (BP4A.251205.006)</dd></div>
         <div><dt>LineageOS</dt><dd>23.2, userdebug, test keys</dd></div>
-        <div><dt>Security patch</dt><dd>1 October 2026</dd></div>
+        <div><dt>Security patch</dt><dd>1 December 2026</dd></div>
         <div><dt>Kernel</dt><dd>3.10.108, MMO msm8994</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 810 (MSM8994)</dd></div>
         <div><dt>Codename</dt><dd>cityman</dd></div>
@@ -107,12 +107,12 @@
       </div>
 
       <section class="news" aria-labelledby="cityman-news">
-        <h2 id="cityman-news">New in build 2026-11-25</h2>
+        <h2 id="cityman-news">New in build 2026-12-13</h2>
         <ul>
-          <li>Updates without a PC, from Settings &gt; System &gt; System updates: it finds the next builds, downloads them and installs them through TWRP, and the phone comes back by itself. On the test phone, with Google apps, the install took 3 minutes after the download. Build 2026-11-25 itself is installed the old way.</li>
-          <li>For that the zip replaces the official LK with the installer’s LK, which starts the recovery when the phone reboots to it, and keeps the official one in <code>aboot</code> as <code>emmc_appsboot.mbn.official</code>. It also writes the Android 16 TWRP to the recovery partition when it is empty or holds the old installer TWRP. Any other LK or recovery is left as it is.</li>
-          <li>Google apps stay after an update: their backup was skipped on every install, so there is no need to sideload them again after the ROM.</li>
-          <li>Double tap to wake works right after the screen goes off. With the always-on display it did nothing for the first 4 seconds.</li>
+          <li>The Android security patches of November and December 2026, with the LineageOS 23.2 fixes since the end of October.</li>
+          <li>No changes to the phone’s own code since build 2026-11-25. Phones on build 2026-11-25 get it from Settings &gt; System &gt; System updates, without a wipe.</li>
+          <li>This is the last Android 16 build. Work now goes into Android 17.</li>
+          <li>The first Android 17 build (LineageOS 24.0, 2026-12-18) is out as a separate, experimental download. It needs a clean install and the updater does not offer it to Android 16 phones. It boots, and Wi-Fi, Bluetooth, the rear camera and the sensors work; the front camera has a magenta cast, and calls, audio and battery life are not tested yet. Arco comes preinstalled.</li>
         </ul>
       </section>
 
@@ -298,7 +298,8 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261125-cityman" data-goatcounter-click="download-rom-950xl">ROM, build 2026-11-25</a><span>GitHub release with the zip (about 1 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl">ROM, build 2026-12-13</a><span>GitHub release with the zip (about 1 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261218-cityman" data-goatcounter-click="download-rom-950xl-a17">Android 17, build 2026-12-18</a><span>Experimental, clean install only: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>For Windows, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP for Android 16</a><span><code>twrp-cityman-a16.img</code>, required by this ROM</span></li>
           <li><a href="https://github.com/Android4Lumia950/installer/tree/cityman-temp">Android4Lumia950 LK installer</a><span>The official one, cityman-temp branch, for manual installation</span></li>
@@ -311,7 +312,7 @@
         <h2 id="cityman-extras-title">Extras</h2>
         <div class="prose">
             <h3>Arco</h3>
-            <p>A camera app with a Lumia-style interface: arc dials for white balance, focus, ISO, shutter and exposure, and optional GCam-like multi-frame RAW processing on the GPU.</p>
+            <p>A camera app with a Lumia-style interface: arc dials for white balance, focus, ISO, shutter and exposure, and optional GCam-like multi-frame RAW processing on the GPU. It comes preinstalled in the Android 17 build.</p>
             <p><a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">Arco on GitHub</a>, and the other <a href="../apps-and-tools/">apps and tools</a> for these ports.</p>
           </div>
       </section>
@@ -346,6 +347,7 @@
           <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-23-cityman/lineageos-23">Local manifest and patches</a><span>Everything you need on top of LineageOS 23.2 to build it</span></li>
           <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts">CitymanParts</a><span>Performance profiles</span></li>
           <li><a href="https://github.com/giannoccarol/cityman-iris">cityman-iris</a><span>Iris recognition engine and Iris Unlock service</span></li>
+          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-24-cityman/lineageos-24">Android 17 sources</a><span>The lineage-24-cityman branches of the kernel, device tree and vendor, with the LineageOS 24.0 manifest and patches</span></li>
           <li><a href="https://github.com/krazey/ims">krazey/ims</a><span>IMS stack for VoLTE, with a patch in the local manifest</span></li>
           <li><a href="https://github.com/giannoccarol/lk2nd-cityman/tree/cityman">lk1st</a><span>lk2nd, cityman branch, with the 950 XL panel driver</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>For Windows, with the LK it installs</span></li>
@@ -368,7 +370,7 @@
           <li><strong>Yaroslav Zviezda</strong> (acroreiser): the LineageOS IRadio 1.4 wrapper and RadioConfig for legacy Qualcomm devices.</li>
           <li><strong>Pierre-Hugues Husson</strong> (phhusson): the open-source IMS stack used for VoLTE; <strong>krazey</strong>: its LineageOS 23 fork; <strong>amikhasenko</strong> (rnnoise) and <strong>ewan-xu</strong> (AEC3): its audio parts.</li>
           <li><strong>Ultra-Legacy-Hippeastrum</strong> (acroreiser, Lost-Entrepreneur439, and the authors of the patches they carry: phh, Adithya R, Roman Stratiienko, davigamer987): legacy_support_patches and the legacy QCOM sepolicy for Android 16 on old kernels.</li>
-          <li><strong>GuaiYiHu</strong> and <strong>xiaomi-classic-dev</strong>: BPF backports for 3.x kernels (leo, libra).</li>
+          <li><strong>GuaiYiHu</strong> and <strong>xiaomi-classic-dev</strong>: BPF backports for 3.x kernels (leo, libra), and their LineageOS 24.0 msm8994 trees, a reference for Android 17.</li>
           <li><strong>LineageOS-UL</strong>: the msm8992 audio HAL and the msm8994 GPS HAL.</li>
           <li><strong>LineageOS</strong> and <strong>TheMuppets</strong>: the base system and the reference vendor trees.</li>
           <li><strong>TeamWin</strong>: TWRP. The Android 16 TWRP is the Android4Lumia950 installer’s cityman TWRP with the Android 16 kernel.</li>
