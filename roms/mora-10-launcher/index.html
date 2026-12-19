@@ -5,10 +5,10 @@
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mora 10 Launcher: a BlackBerry 10 style home for Android | Lorenzo Giannoccaro</title>
-  <meta name="description" content="Mora 10 Launcher, an open-source home screen for Android 11 and newer in the style of BlackBerry 10: Active Frames, the Hub with direct replies, type-to-search.">
+  <meta name="description" content="Mora 10 Launcher, an open-source home screen for Android 11 and newer in the style of BlackBerry 10: Active Frames, the Hub with direct replies, type-to-search, widgets.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Mora 10 Launcher">
-  <meta property="og:description" content="Mora 10 Launcher, an open-source home screen for Android 11 and newer in the style of BlackBerry 10: Active Frames, the Hub with direct replies, type-to-search.">
+  <meta property="og:description" content="Mora 10 Launcher, an open-source home screen for Android 11 and newer in the style of BlackBerry 10: Active Frames, the Hub with direct replies, type-to-search, widgets.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
   <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-mora.png">
@@ -25,8 +25,8 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=eaa7d75">
-  <script src="../../assets/js/theme.js?v=eaa7d75" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=0d96587">
+  <script src="../../assets/js/theme.js?v=0d96587" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -69,7 +69,7 @@
           <img src="../../assets/img/apps/mora-icon.svg" alt="" width="96" height="96">
           <h1 class="device__name" id="mora-title">Mora 10 Launcher</h1>
         </div>
-        <p class="device__meta"><span>Home screen for Android in the style of BlackBerry 10</span><span class="status is-works">Version 0.3.0</span></p>
+        <p class="device__meta"><span>Home screen for Android in the style of BlackBerry 10</span><span class="status is-works">Version 0.7.2</span></p>
       </header>
 
       <div class="actions">
@@ -87,17 +87,18 @@
       </dl>
 
       <div class="intro prose">
-        <p>The way BlackBerry 10 worked, drawn for today: Active Frames, the Hub with direct replies, type-to-search, and a keyboard you can live on. Mora 10 is the home screen of my Android 11 ROM for the BlackBerry Classic, where it runs as a system app, and it also scales to other screens and runs as an ordinary app.</p>
+        <p>The way BlackBerry 10 worked, drawn for today: Active Frames, the Hub with direct replies, type-to-search, widgets, and a keyboard you can live on. Mora 10 is the home screen of my Android 11 ROM for the BlackBerry Classic, where it runs as a system app, and it also scales to other screens and runs as an ordinary app.</p>
         <p>It needs no Google services and asks for no account. It is an independent project, not made or endorsed by BlackBerry: every icon, the wallpaper and the code are original work.</p>
       </div>
 
       <section class="news" aria-labelledby="mora-news">
-        <h2 id="mora-news">New in 0.3.0</h2>
+        <h2 id="mora-news">New since 0.3</h2>
         <ul>
-          <li>The settings are an index with a page for each part, and what has to be chosen is asked in panels of the launcher’s own instead of system dialogs.</li>
-          <li>Everything moves by the same rules: icons and keys give under the finger, a dragged icon is carried and lands in its place, a folder opens out of its icon, and the search closes into a ball that drops back among the page marks.</li>
-          <li>Filled icons in the corners of the bottom row and in the Hub. Every Active Frame carries its app’s icon and name, and the frames can be three in a row.</li>
-          <li>Since 0.2: an icon in the app list, a first-launch guide, and a build for Google Play, now in closed testing.</li>
+          <li>The Hub sorts: a row dragged to the left is put off, flagged or deleted, several rows can be picked at once, and there are accounts for what has priority and what is flagged. Messages show their pictures, links and codes to copy, people have a card, and today’s agenda is pulled down from the top of the list.</li>
+          <li>The search answers: what you usually choose comes first, sums, measures and dates are worked out on the phone, and a held result offers more to do with it.</li>
+          <li>Widgets, on a page of their own after the apps that is turned on in the settings: eleven of the launcher’s own, and those of other apps.</li>
+          <li>From 0.7.2, asked for by the first people who tried it: the apps of a work profile are on the home and in the search, and an Active Frame can be pinned so its app stays at the top.</li>
+          <li>Everything is written in the phone’s own font, and the first-launch guide shows how the search opens on a phone without a keyboard.</li>
         </ul>
       </section>
 
@@ -113,9 +114,10 @@
           <div>
             <h3>Home</h3>
             <ul>
-              <li>From left to right: the Hub, the Active Frames, then pages of apps</li>
+              <li>From left to right: the Hub, the Active Frames, the pages of apps and, when it is turned on, a page of widgets</li>
               <li>Five columns and as many rows as the screen fits; columns, rows and icon size are settings</li>
               <li>Folders, a shortcut in each bottom corner (phone and camera out of the box) and unread counts on icons</li>
+              <li>The apps of a work profile beside your own, each with a mark on its icon</li>
               <li>A page indicator that works as a lens under the finger and turns into a search field</li>
             </ul>
           </div>
@@ -126,14 +128,18 @@
               <li>Two in a row, or three as a setting, with all eight on one page</li>
               <li>Going home from an app lands on its frame; opening one is the same journey backwards</li>
               <li>As a system app, the app’s own window shrinks into its frame and grows out of it</li>
+              <li>Hold a frame to pin its app: up to four stay at the top, open or not</li>
             </ul>
           </div>
           <div>
             <h3>Hub</h3>
             <ul>
               <li>One list for every message and notification, grouped by day, with read and unread state</li>
-              <li>Accounts that narrow the list: unread, notifications, messages, calls, each app</li>
+              <li>Accounts that narrow the list: priority, unread, notifications, messages, calls, each app</li>
+              <li>A row dragged to the left is put off, flagged or deleted</li>
+              <li>Pictures, links and codes to copy in a message; quick replies and drafts</li>
               <li>Reply without leaving the Hub, through the app’s own reply action</li>
+              <li>Today’s agenda, pulled down from the top of the list</li>
               <li>Peek: drag in from the left edge to see the unread counts</li>
             </ul>
           </div>
@@ -141,13 +147,29 @@
             <h3>Search and keyboard</h3>
             <ul>
               <li>Typing on the home searches apps, contacts, system settings and the Hub</li>
+              <li>Answers worked out on the phone: sums, measures, dates, the time in another city</li>
               <li>Instant actions: <code>call anna</code>, <code>text marco running late</code>, <code>timer 5</code>, <code>alarm 7:30</code>, in English and Italian</li>
               <li>Every letter can be bound to an app, an action or a number to dial</li>
               <li>Everything reachable with the trackpad and the keys</li>
             </ul>
           </div>
+          <div>
+            <h3>Widgets</h3>
+            <ul>
+              <li>A page of their own after the apps, turned on in the settings</li>
+              <li>Eleven of the launcher’s own: clock, Hub, agenda, now playing, people, quick actions, search, battery and storage, note, countdown, stopwatch</li>
+              <li>Other apps’ widgets on the same page, in the same frames</li>
+              <li>Hold a widget to move it, resize it or take it off</li>
+            </ul>
+          </div>
         </div>
       </section>
+
+      <figure class="shot shot--pair">
+        <img src="../../assets/img/apps/mora-widgets.webp" width="720" height="720" loading="lazy" alt="The page of widgets: a clock with the date and the time in a second city, and the Hub’s newest messages">
+        <img src="../../assets/img/apps/mora-widgets-more.webp" width="720" height="720" loading="lazy" alt="More of the launcher’s own widgets: two clock faces, a stopwatch, battery and storage, and a search field">
+        <figcaption>The page of widgets, with some of the launcher’s own.</figcaption>
+      </figure>
 
       <figure class="shot shot--pair">
         <img src="../../assets/img/apps/mora-search-action.webp" width="720" height="720" loading="lazy" alt="Search from the keyboard: the bar at the bottom and the results as floating cards over the home">
@@ -157,7 +179,7 @@
 
       <section class="block" aria-labelledby="mora-look">
         <h2 id="mora-look">Look</h2>
-        <p class="prose">Everything that opens over the home shares one look that comes from the icon: panels float clear of the screen edges with wide corners, things to press are shaped like the keys of the berry, and one accent, the blue of its leaves, marks what is new or primary. Light or dark follows the system theme, or can be fixed in the settings.</p>
+        <p class="prose">Everything that opens over the home shares one look that comes from the icon: panels float clear of the screen edges with wide corners, things to press are shaped like the keys of the berry, and one accent, the blue of its leaves, marks what is new or primary. Light or dark follows the system theme, or can be fixed in the settings. Everything is written in the phone’s own font; the launcher’s own, Source Sans 3, is a choice in the settings.</p>
         <figure class="shot shot--pair">
           <img src="../../assets/img/apps/mora-settings.webp" width="720" height="720" loading="lazy" alt="Launcher settings in the dark theme: a card with the icon and the version, and a tile for each part">
           <img src="../../assets/img/apps/mora-hub-accounts.webp" width="720" height="720" loading="lazy" alt="The Hub’s accounts in the dark theme: Hub, Unread, Notifications, Text Messages, Calls and one for each app">
@@ -191,7 +213,7 @@
       <section class="block" aria-labelledby="mora-install">
         <h2 id="mora-install">Install</h2>
         <div class="prose">
-          <p>On the BlackBerry Classic it comes with the <a href="../blackberry-classic/">Android 11 ROM</a> as the default home, with every permission it asks for. On another phone with Android 11 or newer it is in closed testing on Google Play: join the <a href="https://groups.google.com/g/mora-10-launcher-testers" data-goatcounter-click="mora-testers">testers’ group</a>, then <a href="https://play.google.com/apps/testing/io.github.giannoccarol.mora10" data-goatcounter-click="mora-optin">opt in</a> with the same Google account and install it from the Play Store. It can also be built from the source with Gradle; the <a href="https://github.com/giannoccarol/mora-10-launcher#build-and-try">README</a> says how.</p>
+          <p>On the BlackBerry Classic it comes with the <a href="../blackberry-classic/">Android 11 ROM</a> as the default home. The ROM’s latest release carries version 0.3.0; this page describes 0.7.2, which the ROM’s source pins for its next build. On another phone with Android 11 or newer it is in closed testing on Google Play: join the <a href="https://groups.google.com/g/mora-10-launcher-testers" data-goatcounter-click="mora-testers">testers’ group</a>, then <a href="https://play.google.com/apps/testing/io.github.giannoccarol.mora10" data-goatcounter-click="mora-optin">opt in</a> with the same Google account and install it from the Play Store. It can also be built from the source with Gradle; the <a href="https://github.com/giannoccarol/mora-10-launcher#build-and-try">README</a> says how.</p>
           <pre><code>./gradlew :app:assembleDebug</code></pre>
         </div>
       </section>
@@ -199,7 +221,7 @@
       <section class="block" aria-labelledby="mora-credits">
         <h2 id="mora-credits">Credits</h2>
         <ul class="credits">
-          <li><strong>Adobe</strong>: Source Sans 3, the typeface, under the SIL Open Font License.</li>
+          <li><strong>Adobe</strong>: Source Sans 3, the launcher’s own typeface, under the SIL Open Font License.</li>
           <li><strong>The Android Open Source Project</strong>: the remote app transitions that the system-mode window animations use, as AOSP’s own launcher uses them.</li>
           <li>The interaction model is that of BlackBerry 10 by BlackBerry Limited.</li>
         </ul>
@@ -208,7 +230,7 @@
   </main>
 
   <footer class="footer">
-    <p>Screenshots: Mora 10 Launcher on Android 11, 720 × 720.</p>
+    <p>Screenshots: Mora 10 Launcher on Android 11 and Android 16, 720 × 720.</p>
     <p>Mora 10 Launcher is not affiliated with or endorsed by BlackBerry Limited. BlackBerry and BlackBerry 10 are trademarks of BlackBerry Limited.</p>
     <p>Set in Fira Sans by Erik Spiekermann, Ralph du Carrois and the Carrois team, under the SIL Open Font License. No cookies: visits are counted anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
   </footer>
