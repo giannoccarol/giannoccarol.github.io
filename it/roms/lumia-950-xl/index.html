@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumia 950 XL: LineageOS 23.2 (Android 16) | Lorenzo Giannoccaro</title>
-  <meta name="description" content="LineageOS 23.2 (Android 16) per il Lumia 950 XL (cityman): stato, guida all’installazione, download, sorgenti e crediti.">
+  <title>Lumia 950 XL: LineageOS 24.0 (Android 17) | Lorenzo Giannoccaro</title>
+  <meta name="description" content="LineageOS 24.0 (Android 17) per il Lumia 950 XL (cityman): stato, guida all’installazione, download, sorgenti e crediti.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Lumia 950 XL: LineageOS 23.2 (Android 16)">
-  <meta property="og:description" content="LineageOS 23.2 (Android 16) per il Lumia 950 XL (cityman): stato, guida all’installazione, download, sorgenti e crediti.">
+  <meta property="og:title" content="Lumia 950 XL: LineageOS 24.0 (Android 17)">
+  <meta property="og:description" content="LineageOS 24.0 (Android 17) per il Lumia 950 XL (cityman): stato, guida all’installazione, download, sorgenti e crediti.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
   <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-950xl.png">
@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=f49117d">
-  <script src="../../../assets/js/theme.js?v=f49117d" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=f49117d" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=c63b196">
+  <script src="../../../assets/js/theme.js?v=c63b196" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=c63b196" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -68,11 +68,11 @@
       <header class="device-hero">
         <div>
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
-          <p class="device__meta"><span>LineageOS 23.2, Android 16</span><span class="status is-works">Disponibile</span></p>
+          <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 13/12/2026
+              Scarica la build del 20/12/2026
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Scarica l’installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a>
@@ -82,9 +82,9 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>13 dicembre 2026</dd></div>
-        <div><dt>Android</dt><dd>16 (BP4A.251205.006)</dd></div>
-        <div><dt>LineageOS</dt><dd>23.2, userdebug, chiavi di test</dd></div>
+        <div><dt>Ultima build</dt><dd>20 dicembre 2026</dd></div>
+        <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
+        <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
         <div><dt>Kernel</dt><dd>3.10.108, MMO msm8994</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 810 (MSM8994)</dd></div>
@@ -102,17 +102,18 @@
       </ul>
 
       <div class="intro prose">
-        <p>La prima build Android 16 per il Lumia 950 XL. Il telefono è uscito con Windows 10 Mobile e non ha mai avuto un produttore Android, per questo la build usa un kernel 3.10 con backport BPF, i blob Lumia di Android 13 adattati al linker Treble di Android 16 e wrapper HIDL per radio e Wi-Fi.</p>
-        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Considera questa build sperimentale.</p>
+        <p>Android 17 per il Lumia 950 XL. Il telefono è uscito con Windows 10 Mobile e non ha mai avuto un vendor Android suo, quindi questa build usa un kernel 3.10 con i backport BPF, i blob Lumia di Android 13 adattati al linker Treble e wrapper HIDL per radio e Wi-Fi. La build Android 16 resta disponibile tra i download.</p>
+        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Android 17 finora è stato provato su un solo telefono, quindi alcune parti aspettano ancora le vostre prove.</p>
       </div>
 
       <section class="news" aria-labelledby="cityman-news">
-        <h2 id="cityman-news">Novità della build del 13/12/2026</h2>
+        <h2 id="cityman-news">Novità della build del 20/12/2026</h2>
         <ul>
-          <li>Le patch di sicurezza Android di novembre e dicembre 2026, con le correzioni di LineageOS 23.2 dalla fine di ottobre.</li>
-          <li>Nessuna modifica al codice del telefono dalla build del 25/11/2026. Chi ha la build del 25/11/2026 la riceve da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</li>
-          <li>È l’ultima build Android 16. Il lavoro ora va su Android 17.</li>
-          <li>Le prime build Android 17 (LineageOS 24.0) sono uscite come download separato e sperimentale, l’ultima del 20/12/2026. Da Android 16 richiedono un’installazione pulita e l’app di aggiornamento non le propone ai telefoni con Android 16; tra una build Android 17 e l’altra invece sì. Si avviano, e chiamate, dati mobili, Wi-Fi, Bluetooth, altoparlante, fotocamera posteriore, tasto fotocamera, fotocamera dell’iride, doppio tocco per riattivare, schede microSD (anche exFAT dal 20/12/2026), ricarica wireless, un dock USB-C e sensori funzionano; la fotocamera anteriore ha una dominante magenta, e VoLTE, doppia SIM e autonomia non sono ancora provati. Arco è preinstallata.</li>
+          <li>Android 17 (LineageOS 24.0) ora è la build principale del 950 XL. Da Android 16 richiede un’installazione pulita, e l’app di aggiornamento non la propone ai telefoni con Android 16.</li>
+          <li>Le schede microSD exFAT funzionano: il kernel ora ha un driver exFAT, quindi le schede da 64 GB in su si montano senza riformattarle.</li>
+          <li>I telefoni con la build Android 17 del 18/12/2026 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</li>
+          <li>Arco è preinstallata come app fotocamera, accanto ad Aperture.</li>
+          <li>La build del 13/12/2026 è l’ultima di Android 16 e resta disponibile.</li>
         </ul>
       </section>
 
@@ -133,57 +134,51 @@
             <h4>Display e sistema</h4>
             <ul class="mark is-works">
               <li>Avvio (non A/B, la partizione cache è usata come /metadata)</li>
-              <li>Display AMOLED WQHD con accelerazione GPU, display sempre attivo</li>
+              <li>Display AMOLED WQHD con accelerazione GPU, luminosità</li>
               <li>Touch, doppio tocco per riattivare</li>
-              <li>Aggiornamenti da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, dalla build del 25/11/2026 in poi</li>
-              <li>Profili prestazioni (Risparmio, Bilanciato, Prestazioni) in Impostazioni &gt; Batteria e nelle Impostazioni rapide</li>
+              <li>Profili prestazioni (Risparmio energetico, Bilanciato, Prestazioni), con le stesse regolazioni di CPU e scheduler di Android 16</li>
               <li>Menu del bootloader sullo schermo: in fastboot compare il menu di lk2nd (Continue, Reboot, Recovery, Bootloader, Power off), con i tasti volume per spostarsi e il tasto di accensione per scegliere. Arriva con l’installer</li>
             </ul>
           </div>
           <div>
             <h4>Rete e connessioni</h4>
             <ul class="mark is-works">
-              <li>Wi-Fi (QCA6174), anche sui telefoni senza i MAC di Wi-Fi e Bluetooth impostati</li>
-              <li>SIM, dati LTE e SMS (wrapper IRadio 1.4 sopra rild)</li>
-              <li>Bluetooth, compreso lo streaming audio A2DP</li>
+              <li>Wi-Fi (QCA6174)</li>
+              <li>SIM, dati LTE e SMS (wrapper IRadio 1.4 sopra rild), provati con una SIM</li>
+              <li>Bluetooth</li>
               <li>NFC</li>
             </ul>
           </div>
           <div>
             <h4>Chiamate e audio</h4>
             <ul class="mark is-works">
-              <li>Chiamate vocali (CSFB, 2G e 3G) con capsula, microfono e vivavoce</li>
+              <li>Chiamate vocali con capsula e microfono</li>
               <li>Riproduzione dall’altoparlante</li>
             </ul>
           </div>
           <div>
             <h4>Fotocamera e video</h4>
             <ul class="mark is-works">
-              <li>Fotocamera posteriore: autofocus, stabilizzazione ottica, colori corretti, meno rumore ed esposizione più luminosa; video 1080p a 30 fps con una nuova modalità binned del sensore</li>
-              <li>Fotocamera frontale: foto e video a colori, anche con poca luce, con i colori della calibrazione della fotocamera di Windows</li>
-              <li>Flash LED posteriore e torcia</li>
-              <li>Tasto fotocamera a due livelli, con azioni a scelta</li>
-              <li>App fotocamera di terze parti: Open Camera (Camera1 e Camera2, ISO e tempo di scatto manuali) e <a href="#cityman-extras">Arco</a></li>
-              <li>Riproduzione video, YouTube con l’audio compreso, con decodifica e codifica in hardware (firmware Venus firmato per questo telefono)</li>
+              <li>Fotocamera posteriore</li>
+              <li>Tasto fotocamera a due livelli</li>
+              <li>Fotocamera IR dell’iride</li>
+              <li><a href="#cityman-extras">Arco</a> preinstallata come app fotocamera</li>
+              <li>Decodifica e codifica video hardware (firmware Venus firmato per questo telefono): H.264 1080p nella Galleria e in Firefox, registrazione dello schermo</li>
             </ul>
           </div>
           <div>
             <h4>USB-C e ricarica</h4>
             <ul class="mark is-works">
-              <li>ADB, USB OTG automatico</li>
-              <li>Ricarica fino a 3 A con un caricatore USB-C; corrente ridotta sotto i 15 °C e niente ricarica sotto 0 °C, come su Windows</li>
+              <li>ADB, ricarica USB</li>
               <li>Ricarica wireless Qi</li>
-              <li>Uscita video con semplici adattatori da USB-C a HDMI, fino a 1080p60</li>
-              <li>Dock con alimentazione propria: dispositivi USB, Ethernet, video e ricarica. Provati con il Microsoft Display Dock HD-500, il ThinkPad USB-C Dock Gen 2 e un dock compatibile con Switch</li>
+              <li>Un dock con alimentazione propria</li>
             </ul>
           </div>
           <div>
-            <h4>Sensori, memoria e batteria</h4>
+            <h4>Sensori e memoria</h4>
             <ul class="mark is-works">
-              <li>Prossimità (schermo spento durante le chiamate), accelerometro, giroscopio, magnetometro, luce, barometro</li>
-              <li>GPS: fix satellitare all’aperto, confermato da un tester. Al chiuso il fix può tardare molto o non arrivare; con le app Google, in Maps funziona la posizione di rete (Wi-Fi e celle)</li>
-              <li>MicroSD</li>
-              <li>Sospensione profonda a schermo spento; il display sempre attivo consuma circa 80-100 mA quando è acceso</li>
+              <li>Prossimità, accelerometro, giroscopio e luce mandano dati; magnetometro e barometro sono elencati</li>
+              <li>Schede microSD, FAT32 ed exFAT</li>
             </ul>
           </div>
         </div>
@@ -192,25 +187,26 @@
           <div class="callout">
             <h3 class="status-title">Sperimentale</h3>
             <ul class="mark is-experimental">
-              <li><strong>Dual SIM</strong> sull’RM-1116: entrambi gli slot SIM, chiamate e SMS su ogni SIM, dati mobili su una delle due SIM dalle Impostazioni. Le chiamate in entrata e in uscita con l’audio su entrambe le SIM sono confermate da un tester. Dopo aver cambiato la SIM dati, il 4G passa su quella SIM al riavvio successivo e nel frattempo le chiamate funzionano. Secondo un tester va meglio di prima, ma non è ancora perfetto.</li>
-              <li><strong>VoLTE</strong> (chiamate in 4G) con lo stack IMS open source di phh. Si registra sulla rete IMS dell’operatore con l’autenticazione della SIM e IPsec, e gestisce da sé l’audio della chiamata. Provato su Iliad (Italia): chiamate in uscita con audio nei due sensi e SMS con il VoLTE attivo. Altri operatori possono funzionare se la loro rete lo accetta: segnala il tuo operatore e il risultato. Se i dati mobili si fermano dopo una chiamata VoLTE caduta, riavvia.</li>
-              <li><strong>Sblocco con l’iride</strong> (Impostazioni &gt; Sicurezza e privacy &gt; Sblocco del dispositivo). La fotocamera IR dell’iride, il suo LED IR e la registrazione funzionano, con un’anteprima IR dal vivo, ma il riconoscimento non sblocca ancora il telefono. È una biometria debole, quindi le app bancarie e i pagamenti non la accettano mai. Il LED IR lampeggia in sincronia con i fotogrammi della fotocamera entro i limiti del driver Windows, e in ogni caso il kernel lo spegne 100 ms dopo l’ultima scrittura.</li>
+              <li><strong>Sblocco con l’iride</strong> (Impostazioni &gt; Sicurezza e privacy &gt; Sblocco del dispositivo). La fotocamera IR dell’iride funziona, ma il riconoscimento non sblocca ancora il telefono, come su Android 16. È una biometria debole, quindi le app delle banche e i pagamenti non la accettano mai.</li>
             </ul>
           </div>
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
             <ul class="mark is-testing">
-              <li>Chiamate con un auricolare Bluetooth (audio a banda stretta): corrette, in attesa di conferma</li>
-              <li>Durata della batteria su lunghi periodi</li>
-              <li>La sostituzione dell’LK da parte dello zip sui telefoni che hanno ancora l’LK ufficiale: provata solo su copie della partizione</li>
-              <li>VoLTE con operatori diversi da Iliad e chiamate VoLTE in entrata</li>
-              <li>Altri dock USB-C e lapdock: segnala il modello e cosa funziona</li>
-              <li>GPS: tempo del primo fix e precisione in posti diversi</li>
+              <li>VoLTE e doppia SIM sul RM-1116: funzionano su Android 16 con lo stesso codice, su Android 17 non sono ancora provati</li>
+              <li>Fix GPS</li>
+              <li>Sospensione e autonomia, display sempre acceso</li>
+              <li>Audio Bluetooth e chiamate con auricolare Bluetooth</li>
+              <li>Uscita video HDMI e altri dock USB-C</li>
+              <li>Aggiornamenti da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema: il primo è dalla build del 18/12 a quella del 20/12</li>
+              <li>La torcia: il riquadro delle Impostazioni rapide la accende per il sistema, il LED non è ancora stato controllato</li>
+              <li>App Google per Android 17</li>
             </ul>
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
+              <li>Fotocamera anteriore: una forte dominante magenta sul telefono di prova, perché nei dati del sensore manca il canale verde</li>
+              <li>Video H.264 nel browser integrato (Jelly): la WebView di sistema segnala il decoder come non supportato. YouTube va perché usa VP9 in software, e Firefox e le altre app usano il decoder hardware</li>
               <li>Riconoscimento per lo sblocco con l’iride</li>
-              <li>Dock USB-C: il primo collegamento può non riuscire o riavviare il telefono (ricollegalo); il dock ThinkPad non ricarica il telefono; l’HP Elite x3 Lapdock dà il video ma non l’USB</li>
               <li>SELinux è permissive</li>
             </ul>
           </div>
@@ -221,11 +217,11 @@
 
       <section class="block" id="cityman-install" aria-labelledby="cityman-install-title">
         <h2 id="cityman-install-title">Installazione</h2>
-        <p class="warning">Un’installazione completa cancella Windows 10 Mobile. Leggi tutta la guida prima di iniziare. Installi a tuo rischio: non c’è garanzia, e un errore può lasciare il telefono senza avvio finché non lo recuperi da fastboot.</p>
+        <p class="warning">Un’installazione completa cancella Windows 10 Mobile, e il passaggio da Android 16 ad Android 17 cancella app e file. Leggi tutta la guida prima di iniziare. Installi a tuo rischio: non c’è garanzia, e un errore può lasciare il telefono senza avvio finché non lo recuperi da fastboot.</p>
 
         <h3>Con l’installer (consigliato)</h3>
         <div class="prose">
-          <p>L’installer cityman per Windows segue passo per passo l’installer LK ufficiale di Android4Lumia950 (Developer Menu, boot shim, LK, partizioni Android, provisioning), poi installa questa ROM con la TWRP per Android 16. La ROM ha bisogno di quella TWRP: con la versione precedente il suo zip si ferma.</p>
+          <p>L’installer cityman per Windows segue passo per passo l’installer LK ufficiale di Android4Lumia950 (Developer Menu, boot shim, LK, partizioni Android, provisioning), poi installa la build Android 16 con la TWRP per Android 16. Non accetta ancora gli zip di Android 17: installa Android 16 con l’installer, poi passa ad Android 17 come spiegato sotto. La ROM ha bisogno di quella TWRP: con quella vecchia lo zip si ferma.</p>
           <p>L’installer porta anche un suo LK, compilato da lk2nd con un driver per il pannello del 950 XL: così in fastboot compare il menu del bootloader invece di uno schermo nero. Full lo installa al posto dell’LK ufficiale; Clean e Update sostituiscono un LK precedente, e <code>-KeepLk</code> lo lascia com’è.</p>
           <p>Ti servono:</p>
           <ul>
@@ -254,43 +250,48 @@
               <tr>
                 <th scope="row">Clean</th>
                 <td>LK e partizioni Android già presenti, per esempio LineageOS 18.1 di Android4Lumia950</td>
-                <td>Installa questa ROM e cancella tutti i dati. Sostituisce un LK precedente con quello che mostra il menu del bootloader.</td>
+                <td>Installa la build Android 16 e cancella tutti i dati. Sostituisce un LK vecchio con quello che mostra il menu del bootloader.</td>
               </tr>
               <tr>
                 <th scope="row">Update</th>
-                <td>Questa ROM</td>
-                <td>Installa la nuova build e conserva i tuoi dati. Sostituisce un LK precedente con quello che mostra il menu del bootloader.</td>
+                <td>La build Android 16</td>
+                <td>Installa una nuova build Android 16 e mantiene i dati. Sostituisce un LK vecchio con quello che mostra il menu del bootloader.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <ol class="steps">
-          <li>Scarica l’installer. Metti lo zip della ROM e il suo <code>SHA256SUMS</code> in <code>rom\</code>, e <code>twrp-cityman-a16.img</code> in <code>twrp\</code>.</li>
+          <li>Scarica l’installer. Metti lo zip di Android 16 e il suo <code>SHA256SUMS</code> in <code>rom\</code>, e <code>twrp-cityman-a16.img</code> in <code>twrp\</code>.</li>
           <li>Avvia <code>installer.bat</code> e scegli Full, Clean o Update.</li>
           <li>Segui le istruzioni. Ogni passo distruttivo ti chiede di scrivere una parola di conferma, ogni file viene controllato con il suo SHA-256 prima di essere scritto, e l’esecuzione viene registrata in <code>logs\</code>.</li>
           <li>Aspetta il primo avvio: richiede diversi minuti.</li>
         </ol>
         <p class="prose">L’installer corregge anche un bug dello script ufficiale <code>partition.sh</code>, che poteva formattare la partizione <code>aboot</code> (LK) mentre creava <code>boot</code>.</p>
 
+        <h3>Android 17</h3>
+        <p class="prose">Da Android 16 o da una ROM più vecchia. Serve il Format Data: se lo salti, lo zip si ferma con un messaggio e non scrive niente.</p>
+        <ol class="steps">
+          <li>Riavvia nel bootloader (fastboot) e avvia la TWRP per Android 16:
+            <pre><code>fastboot boot twrp-cityman-a16.img</code></pre></li>
+          <li>Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
+          <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload:
+            <pre><code>adb sideload lineage-24.0-20261220-UNOFFICIAL-cityman.zip</code></pre></li>
+          <li>Riavvia. Le app Google per Android 17 non sono ancora state provate.</li>
+        </ol>
+
         <h3>Installazione manuale</h3>
         <ol class="steps">
           <li>Segui la guida ufficiale di Android4Lumia950: il <a href="https://www.youtube.com/watch?v=U4K6ZLpKPPE">video di installazione</a> e <a href="https://github.com/Android4Lumia950/installer/tree/cityman-temp">l’installer LK, branch cityman-temp</a>.</li>
           <li>Quando l’installer si è riavviato nella sua TWRP e ti chiede di fare il sideload di una ROM, fermati lì. Non lasciargli installare il suo kernel di LineageOS 18.1.</li>
-          <li>Riavvia nel bootloader (fastboot) e avvia la TWRP per Android 16:
-            <pre><code>fastboot boot twrp-cityman-a16.img</code></pre></li>
-          <li>Solo alla prima installazione: Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
-          <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload. <code>SHA256SUMS</code> serve solo all’installer.
-            <pre><code>adb sideload lineage-23.2-20261125-UNOFFICIAL-cityman.zip</code></pre></li>
-          <li>Facoltativo: fai il sideload di un pacchetto GApps per Android 16 (MindTheGapps o NikGapps core) prima del primo avvio.</li>
-          <li>Riavvia.</li>
+          <li>Avvia la TWRP per Android 16 e installa Android 17 come nei passi sopra.</li>
         </ol>
 
         <h3>Aggiornamento</h3>
-        <p class="prose">Dalla build del 25/11/2026 in poi, apri Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema: quando c’è una nuova build la mostra, la scarica e la installa attraverso la TWRP, senza PC. La build del 25/11/2026 va installata come prima: avvia l’installer in modalità Update, oppure avvia di nuovo la TWRP per Android 16 (passo 3 qui sopra) e fai il sideload del nuovo zip senza cancellare i dati. Le app Google restano, non serve rifare il loro sideload.</p>
+        <p class="prose">Su Android 17 apri Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema: mostra le nuove build Android 17, le scarica e le installa con la TWRP, senza PC e senza wipe. Puoi anche avviare la TWRP per Android 16 e fare il sideload di uno zip Android 17 più recente senza cancellare i dati. Ai telefoni con Android 16 Android 17 non viene proposto, e anche il ritorno da 17 a 16 richiede il Format Data.</p>
 
         <h3>Se resta in bootloop</h3>
-        <p class="prose">Entra in fastboot, avvia la TWRP per Android 16 con <code>fastboot boot</code> e installa di nuovo la ROM, oppure avvia l’installer in modalità Clean o Update.</p>
+        <p class="prose">Entra in fastboot, avvia la TWRP per Android 16 con <code>fastboot boot</code> e installa di nuovo la ROM, oppure torna ad Android 16: Format Data, poi sideload dello zip di Android 16.</p>
       </section>
 
       <!-- ---------- downloads ---------- -->
@@ -298,10 +299,10 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl">ROM, build del 13/12/2026</a><span>Release su GitHub con lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl-a17">Android 17, build del 20/12/2026</a><span>Sperimentale, installazione pulita da Android 16: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build del 20/12/2026</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build del 13/12/2026</a><span>L’ultima build Android 16, quella che usa l’installer: lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a><span><code>twrp-cityman-a16.img</code>, richiesta da questa ROM</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a><span><code>twrp-cityman-a16.img</code>, necessaria per entrambe le build</span></li>
           <li><a href="https://github.com/Android4Lumia950/installer/tree/cityman-temp">Installer LK di Android4Lumia950</a><span>Quello ufficiale, branch cityman-temp, per l’installazione manuale</span></li>
         </ul>
       </section>
@@ -312,7 +313,7 @@
         <h2 id="cityman-extras-title">Extra</h2>
         <div class="prose">
             <h3>Arco</h3>
-            <p>Un’app fotocamera con un’interfaccia in stile Lumia: quadranti ad arco per bilanciamento del bianco, messa a fuoco, ISO, tempo di scatto ed esposizione, ed elaborazione RAW multi-frame facoltativa sulla GPU, simile alla GCam. È preinstallata nella build Android 17.</p>
+            <p>Un’app fotocamera con un’interfaccia in stile Lumia: ghiere ad arco per bilanciamento del bianco, messa a fuoco, ISO, otturatore ed esposizione, e un’elaborazione RAW multi-frame in stile GCam sulla GPU, a scelta. È preinstallata con Android 17.</p>
             <p><a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">Arco su GitHub</a>, e le altre <a href="../apps-and-tools/">app e strumenti</a> per questi port.</p>
           </div>
       </section>
@@ -341,13 +342,13 @@
       <section class="block" id="cityman-sources" aria-labelledby="cityman-sources-title">
         <h2 id="cityman-sources-title">Sorgenti</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_kernel_mmo_msm8994/tree/lineage-23-cityman">Kernel</a><span>Kernel MMO msm8994, branch lineage-23-cityman</span></li>
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/tree/lineage-23-cityman">Device tree</a><span>Branch lineage-23-cityman</span></li>
-          <li><a href="https://github.com/giannoccarol/android_vendor_msft_cityman/tree/lineage-23-cityman">Vendor</a><span>Branch lineage-23-cityman</span></li>
-          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-23-cityman/lineageos-23">Manifest locale e patch</a><span>Tutto quello che serve sopra LineageOS 23.2 per compilarla</span></li>
-          <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts">CitymanParts</a><span>Profili prestazioni</span></li>
+          <li><a href="https://github.com/giannoccarol/android_kernel_mmo_msm8994/tree/lineage-24-cityman">Kernel</a><span>Kernel MMO msm8994, branch lineage-24-cityman</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/tree/lineage-24-cityman">Device tree</a><span>Branch lineage-24-cityman</span></li>
+          <li><a href="https://github.com/giannoccarol/android_vendor_msft_cityman/tree/lineage-24-cityman">Vendor</a><span>Branch lineage-24-cityman</span></li>
+          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-24-cityman/lineageos-24">Manifest locale e patch</a><span>Tutto quello che serve sopra LineageOS 24.0 per compilarla</span></li>
+          <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts/tree/lineage-24-cityman">CitymanParts</a><span>Profili prestazioni, branch lineage-24-cityman</span></li>
           <li><a href="https://github.com/giannoccarol/cityman-iris">cityman-iris</a><span>Motore di riconoscimento dell’iride e servizio di sblocco</span></li>
-          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-24-cityman/lineageos-24">Sorgenti di Android 17</a><span>I branch lineage-24-cityman di kernel, device tree e vendor, con il manifest e le patch per LineageOS 24.0</span></li>
+          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-23-cityman/lineageos-23">Sorgenti di Android 16</a><span>I branch lineage-23-cityman di kernel, device tree e vendor, con il manifest e le patch di LineageOS 23.2</span></li>
           <li><a href="https://github.com/krazey/ims">krazey/ims</a><span>Stack IMS per il VoLTE, con una patch nel manifest locale</span></li>
           <li><a href="https://github.com/giannoccarol/lk2nd-cityman/tree/cityman">lk1st</a><span>lk2nd, branch cityman, con il driver del pannello del 950 XL</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con l’LK che installa</span></li>
@@ -367,11 +368,11 @@
           <li><strong>hraj9258</strong> (Himanshu Raj): la taratura della fotocamera posteriore dal suo port talkman, con la chromatix dell’IMX230 (livello del nero e matrice colore del modulo), la taratura dell’autofocus, il driver dell’attuatore della lente e il suo supporto nel kernel, il driver e la libreria del flash LED Hill e le ricerche sui clock della fotocamera; analisi e misure del rilevamento della microSD.</li>
           <li><strong>davigamer987</strong>: gli HAL display, audio e media MSM8994, l’albero Android 16 del OnePlus 2 usato come riferimento (integrazione del wrapper radio, configurazione dell’HAL Wi-Fi, metodo di patch dei blob) e i blob perfd del OnePlus 2.</li>
           <li><strong>mukul2259</strong> e <strong>LineageOS-OP2</strong>: ottimizzazione di prestazioni e scheduler del OnePlus 2.</li>
-          <li><strong>Yaroslav Zviezda</strong> (acroreiser): il wrapper IRadio 1.4 di LineageOS e RadioConfig per i vecchi dispositivi Qualcomm.</li>
+          <li><strong>Yaroslav Zviezda</strong> (acroreiser): il wrapper IRadio 1.4 di LineageOS e RadioConfig per i vecchi dispositivi Qualcomm, e la serie eBPF per i kernel 3.10.</li>
           <li><strong>Samsung</strong> (sdFAT) e <strong>Park Ju Hyung</strong> (arter97, exfat-linux): il driver exFAT nel kernel di Android 17.</li>
           <li><strong>Pierre-Hugues Husson</strong> (phhusson): lo stack IMS open source usato per il VoLTE; <strong>krazey</strong>: il suo fork per LineageOS 23; <strong>amikhasenko</strong> (rnnoise) e <strong>ewan-xu</strong> (AEC3): le sue parti audio.</li>
-          <li><strong>Ultra-Legacy-Hippeastrum</strong> (acroreiser, Lost-Entrepreneur439 e gli autori delle patch che raccolgono: phh, Adithya R, Roman Stratiienko, davigamer987): legacy_support_patches e la sepolicy QCOM legacy per Android 16 sui kernel vecchi.</li>
-          <li><strong>GuaiYiHu</strong> e <strong>xiaomi-classic-dev</strong>: backport BPF per i kernel 3.x (leo, libra) e i loro alberi msm8994 per LineageOS 24.0, un riferimento per Android 17.</li>
+          <li><strong>Ultra-Legacy-Hippeastrum</strong> (acroreiser, Lost-Entrepreneur439 e gli autori delle patch che raccolgono: phh, Adithya R, Roman Stratiienko, davigamer987): legacy_support_patches e la sepolicy QCOM legacy per Android 16 e 17 sui kernel vecchi.</li>
+          <li><strong>GuaiYiHu</strong> e <strong>xiaomi-classic-dev</strong>: backport BPF per i kernel 3.x (leo, libra), compresi gli oggetti di rete che Android 17 sceglie, e i loro alberi msm8994 per LineageOS 24.0, un riferimento per Android 17.</li>
           <li><strong>LineageOS-UL</strong>: l’HAL audio msm8992 e l’HAL GPS msm8994.</li>
           <li><strong>LineageOS</strong> e <strong>TheMuppets</strong>: il sistema di base e gli alberi vendor di riferimento.</li>
           <li><strong>TeamWin</strong>: TWRP. La TWRP per Android 16 è la TWRP cityman dell’installer Android4Lumia950 con il kernel Android 16.</li>
