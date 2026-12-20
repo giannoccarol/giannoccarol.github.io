@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=1afad87">
-  <script src="../../../assets/js/theme.js?v=1afad87" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=1afad87" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=2f74d09">
+  <script src="../../../assets/js/theme.js?v=2f74d09" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=2f74d09" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -200,14 +200,12 @@
               <li>Sospensione profonda e durata della batteria</li>
               <li>Audio Bluetooth e chiamate con auricolare Bluetooth</li>
               <li>Uscita video HDMI e altri dock USB-C</li>
-              <li>App Google per Android 17</li>
             </ul>
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
               <li>Fotocamera anteriore: una forte dominante magenta sul telefono di prova, perché nei dati del sensore manca il canale verde</li>
               <li>Video H.264 nel browser integrato (Jelly): la WebView di sistema segnala il decoder come non supportato. YouTube va perché usa VP9 in software, e Firefox e le altre app usano il decoder hardware</li>
               <li>Riconoscimento per lo sblocco con l’iride</li>
-              <li>Per ora l’installer per Windows accetta solo gli zip di Android 16: installa Android 16, poi si passa ad Android 17 dalla TWRP</li>
               <li>SELinux è permissive</li>
             </ul>
           </div>
@@ -278,7 +276,7 @@
           <li>Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
           <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload:
             <pre><code>adb sideload lineage-24.0-20261220-UNOFFICIAL-cityman.zip</code></pre></li>
-          <li>Riavvia. Le app Google per Android 17 non sono ancora state provate.</li>
+          <li>Se vuoi le app Google, installa con il sideload un pacchetto GApps per Android 17 (arm64), poi riavvia.</li>
         </ol>
 
         <h3>Installazione manuale</h3>
