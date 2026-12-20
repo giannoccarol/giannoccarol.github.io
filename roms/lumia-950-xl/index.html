@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=7098fc4">
-  <script src="../../assets/js/theme.js?v=7098fc4" defer></script>
-  <script src="../../assets/js/phone3d.js?v=7098fc4" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=f49117d">
+  <script src="../../assets/js/theme.js?v=f49117d" defer></script>
+  <script src="../../assets/js/phone3d.js?v=f49117d" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -112,7 +112,7 @@
           <li>The Android security patches of November and December 2026, with the LineageOS 23.2 fixes since the end of October.</li>
           <li>No changes to the phone’s own code since build 2026-11-25. Phones on build 2026-11-25 get it from Settings &gt; System &gt; System updates, without a wipe.</li>
           <li>This is the last Android 16 build. Work now goes into Android 17.</li>
-          <li>The first Android 17 build (LineageOS 24.0, 2026-12-18) is out as a separate, experimental download. It needs a clean install and the updater does not offer it to Android 16 phones. It boots, and calls, mobile data, Wi-Fi, Bluetooth, the loudspeaker, the rear camera, the camera key, the iris camera, double tap to wake, microSD, wireless charging, a USB-C dock and the sensors work; the front camera has a magenta cast, and VoLTE, dual SIM and battery life are not tested yet. Arco comes preinstalled.</li>
+          <li>The first Android 17 builds (LineageOS 24.0) are out as a separate, experimental download, the latest from 2026-12-20. Coming from Android 16 they need a clean install, and the updater does not offer them to Android 16 phones; between Android 17 builds it does. They boot, and calls, mobile data, Wi-Fi, Bluetooth, the loudspeaker, the rear camera, the camera key, the iris camera, double tap to wake, microSD cards (exFAT too since 2026-12-20), wireless charging, a USB-C dock and the sensors work; the front camera has a magenta cast, and VoLTE, dual SIM and battery life are not tested yet. Arco comes preinstalled.</li>
         </ul>
       </section>
 
@@ -299,7 +299,7 @@
         <h2 id="cityman-downloads-title">Downloads</h2>
         <ul class="links">
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl">ROM, build 2026-12-13</a><span>GitHub release with the zip (about 1 GB) and its SHA256SUMS</span></li>
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261218-cityman" data-goatcounter-click="download-rom-950xl-a17">Android 17, build 2026-12-18</a><span>Experimental, clean install only: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl-a17">Android 17, build 2026-12-20</a><span>Experimental, clean install from Android 16: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>For Windows, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP for Android 16</a><span><code>twrp-cityman-a16.img</code>, required by this ROM</span></li>
           <li><a href="https://github.com/Android4Lumia950/installer/tree/cityman-temp">Android4Lumia950 LK installer</a><span>The official one, cityman-temp branch, for manual installation</span></li>
@@ -368,6 +368,7 @@
           <li><strong>davigamer987</strong>: the MSM8994 display, audio and media HALs, the OnePlus 2 Android 16 tree used as a reference (radio wrapper integration, Wi-Fi HAL setup, blob patching approach), and the OnePlus 2 perfd blobs.</li>
           <li><strong>mukul2259</strong> and <strong>LineageOS-OP2</strong>: OnePlus 2 performance and scheduler tuning.</li>
           <li><strong>Yaroslav Zviezda</strong> (acroreiser): the LineageOS IRadio 1.4 wrapper and RadioConfig for legacy Qualcomm devices.</li>
+          <li><strong>Samsung</strong> (sdFAT) and <strong>Park Ju Hyung</strong> (arter97, exfat-linux): the exFAT driver in the Android 17 kernel.</li>
           <li><strong>Pierre-Hugues Husson</strong> (phhusson): the open-source IMS stack used for VoLTE; <strong>krazey</strong>: its LineageOS 23 fork; <strong>amikhasenko</strong> (rnnoise) and <strong>ewan-xu</strong> (AEC3): its audio parts.</li>
           <li><strong>Ultra-Legacy-Hippeastrum</strong> (acroreiser, Lost-Entrepreneur439, and the authors of the patches they carry: phh, Adithya R, Roman Stratiienko, davigamer987): legacy_support_patches and the legacy QCOM sepolicy for Android 16 on old kernels.</li>
           <li><strong>GuaiYiHu</strong> and <strong>xiaomi-classic-dev</strong>: BPF backports for 3.x kernels (leo, libra), and their LineageOS 24.0 msm8994 trees, a reference for Android 17.</li>
