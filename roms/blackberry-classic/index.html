@@ -25,9 +25,9 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=2f74d09">
-  <script src="../../assets/js/theme.js?v=2f74d09" defer></script>
-  <script src="../../assets/js/phone3d.js?v=2f74d09" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=c3f15e0">
+  <script src="../../assets/js/theme.js?v=c3f15e0" defer></script>
+  <script src="../../assets/js/phone3d.js?v=c3f15e0" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.3-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.4-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.3.3
+              Download 0.3.4
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -82,7 +82,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.3.3, 20 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.4, 20 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -108,13 +108,14 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.3.3</h2>
+        <h2 id="q20-news">New in 0.3.4</h2>
         <ul>
-          <li>Mora 10 Launcher 0.7.5 is the home. The Hub sorts its rows, shows pictures and people, has an agenda and can read the phone’s call log and text messages. The search works answers out, can hand what you type to apps you choose and can open on a swipe down. There is a page of widgets, off until you turn it on, and the launcher takes the shortcuts that a browser pins with “Add to Home screen”.</li>
-          <li>The launcher asks before it reads the calendar, the call log or text messages: the image does not grant them. Its settings now show its own version.</li>
-          <li>It ran on the Classic on 20 December, installed over 0.3.1 with the user data kept: the search handed the words to an app, and a page added from the built-in browser landed on the home and opened. Its kernel and BB10-side tools are those of 0.3.1, and in the system image only the launcher changed.</li>
-          <li>From 0.3.2, 0.3.1 and 0.3.0: Mora 10 Launcher 0.3.0 with settings in pages and movement everywhere; the notification LED works for notifications; less for the GPU to draw, so the shade pulls at 7 ms a frame at the median; upstream’s fix for a GPU that BB10 hands over still busy; the Pure black theme in the shade and in Mora 10 Launcher; and no chooser dialog at boot for new installations.</li>
-          <li>From 0.2.2 and earlier: upstream’s kernel fixes, the new Quick Settings, and the internal storage and the Wi-Fi moving their data by DMA.</li>
+          <li>The trackpad moves the focus one item per step, as arrow keys, the way the keyboard driver of the Zinwa Q25 does it. In Q20 keys you can turn it into a pointer with an arrow on the screen, or change how far a finger moves for one step.</li>
+          <li>The notification LED has upstream’s new driver: it runs on another clock and writes the colour while the LED runs, which lit it on every start of upstream’s phone. The colours at full are lower than before, so the LED looks different from 0.3.3.</li>
+          <li>Mora 10 Launcher 0.7.11 is the home: a first page of the apps you open most, the ways to reach a person right from the search, gestures of your choice and a double tap that can lock the screen.</li>
+          <li>Also from upstream: a start of Android that backs out before the switch is tried again, the release check compares the build fingerprints of the images, and the rear camera reports its real colour order.</li>
+          <li>It ran on the Classic on 20 December, installed over 0.3.3 with the user data kept: Android came up with the GPU and Wi-Fi, the trackpad’s new key device and its settings were there, and the LED blinked red for a notification. Steps of a finger on the trackpad were not tried yet.</li>
+          <li>From 0.3.3 and earlier: Mora 10 Launcher 0.7.5 with a Hub, an agenda and a search that hands words to apps; the notification LED for notifications; less for the GPU to draw; upstream’s fix for a GPU that BB10 hands over still busy; the internal storage and the Wi-Fi moving their data by DMA.</li>
         </ul>
       </section>
 
@@ -215,6 +216,7 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
+              <li>The trackpad as arrow keys and as a pointer, new in 0.3.4, and how the LED looks with its new driver</li>
               <li>A first installation with an empty user data: the releases were installed over an earlier installation</li>
               <li>Vibration and the sensors, which upstream saw working on Android 12L</li>
               <li>Audio over Bluetooth</li>
@@ -290,9 +292,9 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.3-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.3-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.3-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.4-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.4-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.4-testkeys-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -313,8 +315,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.3-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.3</a><span>GitHub release with the zip (578 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.1-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.1</a><span>An earlier release, started on a phone</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.4-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.4</a><span>GitHub release with the zip (579 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.3-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.3</a><span>The previous release, started on a phone</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
       </section>
