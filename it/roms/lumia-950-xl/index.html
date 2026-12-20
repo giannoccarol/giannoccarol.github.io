@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=c63b196">
-  <script src="../../../assets/js/theme.js?v=c63b196" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=c63b196" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=87b1f8f">
+  <script src="../../../assets/js/theme.js?v=87b1f8f" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=87b1f8f" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,7 +70,7 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-2-cityman" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build del 20/12/2026
             </a>
@@ -111,9 +111,9 @@
         <ul>
           <li>Android 17 (LineageOS 24.0) ora è la build principale del 950 XL. Da Android 16 richiede un’installazione pulita, e l’app di aggiornamento non la propone ai telefoni con Android 16.</li>
           <li>Le schede microSD exFAT funzionano: il kernel ora ha un driver exFAT, quindi le schede da 64 GB in su si montano senza riformattarle.</li>
-          <li>I telefoni con la build Android 17 del 18/12/2026 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</li>
-          <li>Arco è preinstallata come app fotocamera, accanto ad Aperture.</li>
-          <li>La build del 13/12/2026 è l’ultima di Android 16 e resta disponibile.</li>
+          <li>La seconda build del 20/12/2026 corregge le Impostazioni rapide che diventavano nere dopo lo spegnimento dello schermo: con il tema chiaro l’orologio e la data in alto non si leggevano.</li>
+          <li>Impostazioni &gt; Batteria ha un profilo di consumo per l’MSM8994, i suoi 4+4 core e la batteria da 3340 mAh, con i valori del Nexus 6P. Prima Android 17 ignorava la parte della CPU. I valori non sono stati misurati su questo telefono.</li>
+          <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</li>
         </ul>
       </section>
 
@@ -299,7 +299,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-cityman" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build del 20/12/2026</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-2-cityman" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build del 20/12/2026 (seconda build)</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build del 13/12/2026</a><span>L’ultima build Android 16, quella che usa l’installer: lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a><span><code>twrp-cityman-a16.img</code>, necessaria per entrambe le build</span></li>
@@ -375,6 +375,7 @@
           <li><strong>GuaiYiHu</strong> e <strong>xiaomi-classic-dev</strong>: backport BPF per i kernel 3.x (leo, libra), compresi gli oggetti di rete che Android 17 sceglie, e i loro alberi msm8994 per LineageOS 24.0, un riferimento per Android 17.</li>
           <li><strong>LineageOS-UL</strong>: l’HAL audio msm8992 e l’HAL GPS msm8994.</li>
           <li><strong>LineageOS</strong> e <strong>TheMuppets</strong>: il sistema di base e gli alberi vendor di riferimento.</li>
+          <li><strong>L’Android Open Source Project</strong>: i valori dei profili di consumo del Nexus 6P e del Nexus 5X, usati per le stime dei consumi della batteria.</li>
           <li><strong>TeamWin</strong>: TWRP. La TWRP per Android 16 è la TWRP cityman dell’installer Android4Lumia950 con il kernel Android 16.</li>
           <li><strong>sonic011gamer</strong> (snaccy): il branch cityman-temp dell’installer Android4Lumia950 e il video di installazione.</li>
           <li><strong>René Lergner</strong>: WPInternals.</li>
