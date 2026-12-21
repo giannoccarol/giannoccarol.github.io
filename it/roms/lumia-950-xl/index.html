@@ -25,9 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=b6c2d5c">
-  <script src="../../../assets/js/theme.js?v=b6c2d5c" defer></script>
-  <script src="../../../assets/js/phone3d.js?v=b6c2d5c" defer></script>
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=fe50fe2">
+  <script src="../../../assets/js/theme.js?v=fe50fe2" defer></script>
+  <script src="../../../assets/js/phone3d.js?v=fe50fe2" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -70,9 +70,9 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-3-cityman" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 20/12/2026
+              Scarica la build del 21/12/2026
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Scarica l’installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a>
@@ -82,14 +82,14 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>20 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>21 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
         <div><dt>Kernel</dt><dd>3.10.108, MMO msm8994</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 810 (MSM8994)</dd></div>
         <div><dt>Nome in codice</dt><dd>cityman</dd></div>
-        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+        <div><dt>SELinux</dt><dd>Enforcing</dd></div>
       </dl>
 
       <ul class="onthispage" aria-label="In questa pagina">
@@ -107,12 +107,12 @@
       </div>
 
       <section class="news" aria-labelledby="cityman-news">
-        <h2 id="cityman-news">Novità della build del 20/12/2026</h2>
+        <h2 id="cityman-news">Novità della build del 21/12/2026</h2>
         <ul>
           <li>Android 17 (LineageOS 24.0) ora è la build principale del 950 XL. Da Android 16 richiede un’installazione pulita, e l’app di aggiornamento non la propone ai telefoni con Android 16.</li>
-          <li>Le schede microSD exFAT funzionano: il kernel ora ha un driver exFAT, quindi le schede da 64 GB in su si montano senza riformattarle.</li>
-          <li>La seconda build del 20/12/2026 corregge le Impostazioni rapide che diventavano nere dopo lo spegnimento dello schermo: con il tema chiaro l’orologio e la data in alto non si leggevano.</li>
-          <li>Con la terza build del 20/12/2026 la CPU conta in Impostazioni &gt; Batteria: il kernel riporta il tempo di CPU di ogni app per cluster e su tutti e otto i core, e Android lo legge senza il programma BPF che il kernel 3.10 non riesce a caricare. Le statistiche della batteria usano un profilo di consumo per l’MSM8994 e la batteria da 3340 mAh, con i valori del Nexus 6P, non misurati su questo telefono.</li>
+          <li>SELinux è in modalità enforcing, come su un normale telefono Android. I servizi del vendor hanno ora le loro regole, e il servizio dei dati mobili imposta le regole del firewall attraverso il wrapper di Android.</li>
+          <li>L’animazione di avvio compare subito dopo il logo. Prima lo schermo restava nero per circa un minuto, finché Android non impostava la luminosità.</li>
+          <li>Il doppio tocco per riattivare risponde più spesso: il kernel abbassa la soglia di risveglio del controller del touch quando il gesto è attivo.</li>
           <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</li>
         </ul>
       </section>
@@ -200,13 +200,13 @@
               <li>Sospensione profonda e durata della batteria</li>
               <li>Audio Bluetooth e chiamate con auricolare Bluetooth</li>
               <li>Uscita video HDMI e altri dock USB-C</li>
+              <li>microSD, ricarica Qi, dock USB-C e display sempre attivo con SELinux in enforcing: funzionano sulla build precedente, non ancora provati in enforcing</li>
             </ul>
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
               <li>Fotocamera anteriore: una forte dominante magenta sul telefono di prova, perché nei dati del sensore manca il canale verde</li>
               <li>Video H.264 nel browser integrato (Jelly): la WebView di sistema segnala il decoder come non supportato. YouTube va perché usa VP9 in software, e Firefox e le altre app usano il decoder hardware</li>
               <li>Riconoscimento per lo sblocco con l’iride</li>
-              <li>SELinux è permissive</li>
             </ul>
           </div>
         </div>
@@ -275,7 +275,7 @@
             <pre><code>fastboot boot twrp-cityman-a16.img</code></pre></li>
           <li>Wipe &gt; Format Data, poi cancella Cache e Dalvik.</li>
           <li>Fai il sideload della ROM da Advanced &gt; ADB Sideload:
-            <pre><code>adb sideload lineage-24.0-20261220-UNOFFICIAL-cityman.zip</code></pre></li>
+            <pre><code>adb sideload lineage-24.0-20261221-UNOFFICIAL-cityman.zip</code></pre></li>
           <li>Se vuoi le app Google, installa con il sideload un pacchetto GApps per Android 17 (arm64), poi riavvia.</li>
         </ol>
 
@@ -298,7 +298,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261220-3-cityman" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build del 20/12/2026 (terza build)</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build del 21/12/2026</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build del 13/12/2026</a><span>L’ultima build Android 16, quella che usa l’installer: lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP per Android 16</a><span><code>twrp-cityman-a16.img</code>, necessaria per entrambe le build</span></li>
