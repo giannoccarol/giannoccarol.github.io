@@ -1013,8 +1013,7 @@ pre code {
   height: 134%;
 }
 
-.mosaic__back img,
-.mosaic__back svg {
+.mosaic__back img {
   width: 100%;
   height: 100%;
 }
@@ -1265,18 +1264,9 @@ pre code {
   .is-moving .is-front .mosaic__bar {
     animation: mosaic-fill 7s linear both;
   }
-  .is-moving .is-front .mosaic__back--drawn ~ .mosaic__bar {
-    animation-duration: 5.6s;
-  }
   .is-held .is-front .mosaic__bar,
   .is-away .mosaic__icon * {
     animation-play-state: paused;
-  }
-
-  /* the phone without a photo draws itself */
-  .is-moving .is-front .mosaic__back--drawn svg * {
-    stroke-dasharray: 1.02;
-    animation: mosaic-draw 2.4s 0.5s ease-in-out both;
   }
 
   .is-moving .mosaic__icon img,
@@ -1324,10 +1314,6 @@ pre code {
 @keyframes mosaic-fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-@keyframes mosaic-draw {
-  from { stroke-dashoffset: 1.02; }
-  to { stroke-dashoffset: 0; }
 }
 @keyframes mosaic-float {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }

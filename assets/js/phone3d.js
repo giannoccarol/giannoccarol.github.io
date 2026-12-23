@@ -2,29 +2,18 @@
 // header it turns slowly by itself and follows a drag. Hand-written WebGL, no library. The phone's
 // photo is the back of the model, a picture or a drawing is the front (screen off, glass, earpiece, front
 // camera), and the sides take the colour of the body. The sizes come from the phones' published dimensions.
-// Without WebGL the photo simply stays where it is.
+// A phone with a real model of its own (the Lumia 950 and 950 XL, the BlackBerry Classic) is drawn from that instead,
+// and its photo is a picture of the model. Without WebGL the photo simply stays where it is.
 (function () {
   // Millimetres: body width, height, depth; corner radius; rounding of the back and front edges; screen
   // borders (top, bottom, sides). Colours are 0-1 sRGB. "metal" sides reflect like aluminium; tone:
   // exposure, contrast and contrast pivot of the final colour.
   const PHONES = {
-    "lumia-950-xl": {
-      body: [78.4, 151.9, 8.1], corner: 4.4,
-      // measured on the side view of the sheet: a flatter back curve than the 1520, a thin front edge
-      edge: {
-        back: [[7.2, 0], [5.5, 0.29], [4.2, 0.5], [3.2, 0.75], [2.3, 0.95], [1.5, 1.16], [0.85, 1.45], [0.3, 1.74],
-          [0, 2.0]],
-        front: [[0, 0.9], [0.29, 0.58], [0.6, 0.35], [1.0, 0.2], [1.5, 0.07], [2.0, 0]],
-        glass: 2.0
-      },
-      screen: [15.0, 10.7, 3.7], side: [0.13, 0.135, 0.145], metal: false, gloss: 0.08, iris: true,
-      tone: [0.85, 1.3, 0.3], // a little darker and more contrast: deep black, brighter logo and camera ring
-      front: "lumia-950-xl-front.webp",
-      camera: { u: 0.5014, v: 0.1518, r: 0.1518, height: 1.7 },
-      // volume up, power, volume down, camera; keyBand: centre below the front face and height, in mm
-      keys: [[0.348, 0.386], [0.403, 0.478], [0.495, 0.533], [0.777, 0.836]], keyColor: [0.72, 0.73, 0.75],
-      keyBand: [3.6, 1.4]
-    },
+    // model: a real 3D model, packed by tools/phone-model.py: sizes, shapes, colours and materials are in the file.
+    // tone: a little darker and more contrast: deep black, brighter logo and camera ring
+    "lumia-950-xl": { model: "lumia-950-xl.bin", tone: [0.85, 1.3, 0.3] },
+    "lumia-950": { model: "lumia-950.bin", tone: [0.85, 1.3, 0.3] },
+    "blackberry-classic": { model: "blackberry-classic.bin", tone: [0.85, 1.3, 0.3] },
     // front: picture of the front in 3d/ (tools/phone-textures.py); camera: raised disc on the back, centre
     // and radius as fractions of the back photo, height in mm; keys: on the right side, top and bottom as
     // fractions of the height
@@ -38,7 +27,7 @@
         front: [[0, 2.2], [0.32, 1.2], [0.64, 0.92], [0.96, 0.52], [1.3, 0.3], [1.6, 0.1], [1.93, 0]],
         glass: 2.6
       },
-      screen: [16.6, 15.7, 5.9], side: [0.86, 0.84, 0.3], metal: false, gloss: 0.6, iris: false,
+      screen: [16.6, 15.7, 5.9], side: [0.86, 0.84, 0.3], metal: false, gloss: 0.6,
       front: "lumia-1520-front.webp",
       camera: { u: 0.4962, v: 0.2428, r: 0.103, height: 1.6 },
       keys: [[0.2428, 0.3840], [0.4679, 0.5390], [0.7532, 0.8243]], keyColor: [0.73, 0.71, 0.65]
@@ -54,29 +43,11 @@
         glass: 1.25,
         frame: 6.9
       },
-      screen: [8.9, 16.0, 5.2], side: [0.72, 0.72, 0.73], metal: true, gloss: 0.5, iris: false,
+      screen: [8.9, 16.0, 5.2], side: [0.72, 0.72, 0.73], metal: true, gloss: 0.5,
       cover: [0.93, 0.39, 0.18],
       front: "lumia-930-front.webp",
       // volume, power, camera
       keys: [[0.209, 0.360], [0.442, 0.500], [0.686, 0.756]], keyColor: [0.85, 0.85, 0.86], keyBand: [3.1, 2.2]
-    },
-    // BlackBerry Classic: back photo (the page photo), front render (3d/) and side render. Measured on the side render
-    // (12.3 px/mm, depths scaled to the 10.2 mm of the spec sheet): the back curves in over 8.3 mm, the flat end of
-    // the outline sits 3.9 mm from front and back, the stainless steel band runs 4.4 mm below the front (frame), the
-    // front glass is flat 2.7 mm in. Keys: volume up, mute and volume down on the right side.
-    "blackberry-classic": {
-      body: [72.4, 131, 10.2], corner: 9.3,
-      edge: {
-        back: [[8.3, 0], [7.5, 0.23], [6.56, 0.47], [5.6, 0.7], [4.62, 0.92], [3.65, 1.32], [2.67, 1.7], [2.19, 2.0],
-          [1.7, 2.32], [1.22, 2.71], [0.73, 3.14], [0.24, 3.86], [0, 3.9]],
-        front: [[0, 3.9], [0.24, 3.86], [0.73, 1.16], [1.22, 0.54], [1.7, 0.47], [2.19, 0.23], [2.7, 0.1]],
-        glass: 2.7,
-        frame: 4.4
-      },
-      screen: [17.0, 50.0, 4.0], side: [0.82, 0.82, 0.83], metal: true, gloss: 0.45, iris: false,
-      cover: [0.07, 0.07, 0.08],
-      front: "blackberry-classic-front.webp",
-      keys: [[0.129, 0.213], [0.226, 0.278], [0.291, 0.375]], keyColor: [0.86, 0.86, 0.87], keyBand: [3.0, 1.8]
     }
   };
 
@@ -320,6 +291,137 @@
     "}"
   ].join("\n");
 
+  // ---------- a phone with a model of its own ----------
+  // The same studio as above, on the real shapes: each part has its colour, and says how metallic and how rough it is.
+  const MODEL_VS = [
+    "attribute vec3 aPos; attribute vec3 aNor; attribute float aMat;",
+    "uniform mat4 uModel; uniform mat4 uViewProj; uniform float uUnit; uniform float uSize;",
+    "uniform vec3 uColor[MATERIALS]; uniform vec3 uSurface[MATERIALS];", // metal, roughness, kind
+    "varying vec3 vPos; varying vec3 vNor; varying vec3 vAt; varying vec3 vAcross; varying vec3 vUp; varying vec3 vColor; varying vec3 vSurface;",
+    "void main() {",
+    "  vAt = aPos * uUnit;", // millimetres
+    "  vec4 wp = uModel * vec4(vAt * uSize, 1.0);",
+    "  vPos = wp.xyz; vNor = (uModel * vec4(aNor, 0.0)).xyz;",
+    "  vAcross = uModel[0].xyz; vUp = uModel[1].xyz;", // where the width and the height of the phone point
+    "  int m = int(aMat + 0.5);",
+    "  vColor = uColor[m]; vSurface = uSurface[m];",
+    "  gl_Position = uViewProj * wp;",
+    "}"
+  ].join("\n");
+  const MODEL_FS = [
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH",
+    "precision highp float;",
+    "#else",
+    "precision mediump float;",
+    "#endif",
+    "varying vec3 vPos; varying vec3 vNor; varying vec3 vAt; varying vec3 vAcross; varying vec3 vUp; varying vec3 vColor; varying vec3 vSurface;",
+    "uniform vec3 uEye; uniform vec3 uAccent; uniform vec3 uTone; uniform vec4 uScreen; uniform vec4 uLens; uniform vec2 uLathe; uniform float uPixel;",
+    // the studio of the other phones; soft: a rough surface sees it blurred
+    "vec3 studio(vec3 r, float soft) {",
+    "  float up = r.y * 0.5 + 0.5;",
+    "  vec3 c = mix(vec3(0.015), vec3(0.12), smoothstep(0.25 - 0.25 * soft, 1.0, up));",
+    "  c += vec3(0.9) * smoothstep(0.78 - 0.4 * soft, 0.97 + 0.3 * soft, up);",
+    "  c += vec3(0.55) * smoothstep(0.6 - 0.5 * soft, 0.92 + 0.3 * soft, abs(r.x)) * smoothstep(0.35 - 0.3 * soft, 0.65 + 0.3 * soft, up);",
+    "  return c;",
+    "}",
+    "void main() {",
+    "  vec3 N = normalize(vNor);",
+    "  vec3 V = normalize(uEye - vPos);",
+    "  float metal = vSurface.x, rough = vSurface.y, kind = vSurface.z;",
+    "  float rubber = step(4.5, kind), pane = step(3.5, kind) - rubber, lathe = step(2.5, kind) - pane - rubber;",
+    "  float glass = step(0.5, kind) - lathe - rubber, polish = 1.0 - rough;",
+    "  vec3 base = pow(vColor, vec3(2.2));",
+    "  if (kind > 1.5 && kind < 2.5) {", // the screen is off: dark glass, a little darker towards the bottom
+    "    vec2 q = (vAt.xy - uScreen.xy) / uScreen.zw;",
+    "    float down = 0.5 - q.y * 0.5;",
+    "    base = pow(mix(vec3(0.040, 0.043, 0.063), vec3(0.012, 0.012, 0.016), down), vec3(2.2));",
+    "    float d = (q.x + 1.0) * 0.36 + down * 0.42;", // the soft diagonal sheen of the other fronts
+    "    base += 0.010 * smoothstep(0.12, 0.62, d) * (1.0 - smoothstep(0.62, 0.74, d));",
+    "  }",
+    "  if (pane > 0.5) {", // the flat glass over the camera mirrors a light panel, which slides as the phone turns
+    "    vec2 q = (vAt.xy - uLens.xy) / uLens.zw;",
+    "    float lit = smoothstep(-0.03, 0.03, q.x + 0.15 * q.y + 0.3 - 2.2 * N.x);",
+    "    base += mix(0.012, 0.05, q.y * 0.5 + 0.5) * lit;",
+    "  }",
+    "  if (rubber > 0.5) {", // rows of little dimples, a bit wider apart on the curved edges; too far away they blend
+    "    vec2 q = max(abs(vAt.xy) - vec2(30.0, 59.35), 0.0);",
+    "    q = (vAt.xy + sign(vAt.xy) * q * q * 0.041) / 1.3675;",
+    "    vec2 a = q - floor(q + 0.5), b = q - 0.5 - floor(q);",
+    "    if (dot(b, b) < dot(a, a)) a = b;",
+    "    float r = length(a), dimple = exp(-pow(r / 0.216, 3.0));",
+    "    float near = 1.0 - smoothstep(0.2, 0.42, uPixel / 1.3675 / max(dot(N, V), 0.05));",
+    "    base *= mix(0.75, pow(1.0 - 0.7 * dimple, 2.2), near);",
+    "    a *= 25.1 * r * dimple * near;",
+    "    N = normalize(N - normalize(vAcross) * a.x - normalize(vUp) * a.y);",
+    "  }",
+    "  float spec = mix(mix(polish * polish * polish * 0.5 + 0.02, 0.9, metal), 0.9, glass);",
+    "  float shine = mix(mix(mix(8.0, 70.0, polish * polish), 45.0, metal), 180.0, glass);",
+    "  float refl = mix(mix(polish * polish, 0.95, metal), 1.0, glass);",
+    "  spec *= 1.0 - 0.87 * pane; refl *= 1.0 - 0.5 * pane;", // that panel is its light: no flash over the whole disc
+    "  vec3 L1 = normalize(vec3(-0.55, 0.75, 0.9));",
+    "  vec3 L2 = normalize(vec3(0.9, 0.15, 0.45));",
+    "  vec3 L3 = normalize(vec3(0.35, 0.3, -1.0));",
+    "  float d1 = max(dot(N, L1), 0.0), d2 = max(dot(N, L2), 0.0), d3 = max(dot(N, L3), 0.0);",
+    "  float ndv = max(dot(N, V), 0.0);",
+    "  float seen = smoothstep(0.0, 0.16, ndv);", // no light on what is turning away: it would sparkle along thin edges
+    "  float s = pow(max(dot(N, normalize(L1 + V)), 0.0), shine) + 0.5 * pow(max(dot(N, normalize(L2 + V)), 0.0), shine);",
+    "  s *= seen;",
+    "  float fres = 0.04 + 0.96 * pow(1.0 - ndv, 5.0) * seen;",
+    "  vec3 env = studio(reflect(-V, N), rough);",
+    "  float d4 = max(dot(N, normalize(vec3(0.25, -0.9, 0.35))), 0.0);", // a little light from below, for the edge with the USB port
+    "  vec3 diffuse = base * (0.16 + 0.8 * d1 + 0.32 * d2 + 0.22 * d3 + 0.45 * d4);",
+    "  vec3 tint = mix(vec3(1.0), base, metal);",
+    "  float mirror = mix(mix(fres, 0.8, metal), 0.12 + 0.88 * fres, glass);",
+    "  vec3 col = diffuse * (1.0 - 0.45 * metal) + tint * s * spec + env * tint * refl * mirror;",
+    "  if (lathe > 0.5) {", // fine circular grooves: each point reflects a fan of the studio, away from the middle
+    "    vec3 out1 = normalize(vAcross * (vAt.x - uLathe.x) + vUp * (vAt.y - uLathe.y));", // away from the middle of the ring
+    "    vec3 fan = vec3(0.0);",
+    "    for (int i = 0; i < 13; i++) {",
+    "      float t = (float(i) - 6.0) / 6.0;",
+    "      vec3 n = normalize(N + out1 * t * 0.55);",
+    "      fan += (studio(reflect(-V, n), 0.05) + 2.2 * pow(max(dot(n, L3), 0.0), 70.0) + 1.6 * pow(max(dot(n, L1), 0.0), 70.0)) * (1.0 - 0.5 * t * t);",
+    "    }",
+    "    col = base * (0.1 + 0.9 * (1.0 - exp(-0.13 * fan)));",
+    "  }",
+    "  col += uAccent * pow(1.0 - ndv, 3.0) * d3 * seen * 0.1;",
+    "  vec3 c = pow(col * uTone.x, vec3(1.0 / 2.2));",
+    "  c = clamp((c - uTone.z) * uTone.y + uTone.z, 0.0, 1.0);",
+    "  gl_FragColor = vec4(c, 1.0);",
+    "}"
+  ].join("\n");
+
+  // the file of tools/phone-model.py: a header, then numbers written as differences, low bytes before high bytes
+  function unpack(buffer) {
+    const bytes = new Uint8Array(buffer), size = new DataView(buffer).getUint32(0, true);
+    const head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + size)));
+    const count = head.vertices, stride = 12; // 3 x 16-bit position, 3 x 8-bit normal, material
+    const data = new ArrayBuffer(count * stride), at = new Int16Array(data), rest = new Uint8Array(data);
+    let p = 4 + size;
+    for (let k = 0; k < 3; k++, p += count * 2)
+      for (let i = 0, value = 0; i < count; i++) {
+        const z = bytes[p + i] | bytes[p + count + i] << 8;
+        at[i * stride / 2 + k] = value += (z >> 1) ^ -(z & 1);
+      }
+    for (let k = 0; k < 3; k++, p += count)
+      for (let i = 0, value = 0; i < count; i++) rest[i * stride + 6 + k] = value += bytes[p + i];
+    for (let i = 0; i < count; i++) rest[i * stride + 9] = bytes[p + i];
+    p += count;
+    const index = new (count > 65535 ? Uint32Array : Uint16Array)(head.indices);
+    for (let i = 0, next = 0; i < index.length; i++) {
+      const back = bytes[p + i] | bytes[p + index.length + i] << 8;
+      index[i] = next - back;
+      if (!back) next++;
+    }
+    return { head: head, data: data, index: index };
+  }
+  function loadModel(url) {
+    if (!("DecompressionStream" in window)) return Promise.reject(new Error("no DecompressionStream"));
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    }).then(unpack);
+  }
+
   // wait for the file only: decode() can stay pending in a background tab
   function load(image) {
     return new Promise(function (resolve, reject) {
@@ -393,11 +495,6 @@
     dot(mid + 13, ear, 1.5, "#2a2b31");
     dot(mid + 13, ear, 0.75, "#0b1020");
     dot(mid + 12.75, ear - 0.25, 0.22, "#5a6a90");
-    if (cfg.iris) {
-      dot(mid - 13, ear, 1.5, "#2a2b31");
-      dot(mid - 13, ear, 0.75, "#1c0a0d");
-      dot(mid - 19, ear, 0.9, "#26262b");
-    }
     return c;
   }
 
@@ -445,8 +542,12 @@
     const gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
 
-    // the back is always the full-size photo, also where the page shows a smaller copy
     const base = img.currentSrc || img.src;
+    if (cfg.model) {
+      loadModel(new URL("3d/" + cfg.model, base).href).then(run, function () {});
+      return;
+    }
+    // the back is always the full-size photo, also where the page shows a smaller copy
     const photoSrc = new URL(img.dataset.phone + ".webp", base).href;
     let photo = img;
     if (photoSrc !== base) {
@@ -458,17 +559,22 @@
       picture = new Image();
       picture.src = new URL("3d/" + cfg.front, base).href;
     }
-    Promise.all([load(photo), picture ? load(picture).catch(function () { picture = null; }) : null]).then(run, function () {});
+    Promise.all([load(photo), picture ? load(picture).catch(function () { picture = null; }) : null])
+      .then(function () { run(null); }, function () {});
 
-    function run() {
-      const mesh = buildMesh(cfg, photo.naturalWidth / photo.naturalHeight);
+    // model: the unpacked file of a phone that has one, null when the body is built around the photo
+    function run(model) {
+      const wide = model && model.index.BYTES_PER_ELEMENT > 2; // more vertices than 16 bits can number
+      if (wide && !gl.getExtension("OES_element_index_uint")) return;
+      const mesh = model || buildMesh(cfg, photo.naturalWidth / photo.naturalHeight);
       function shader(type, src) {
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);
         gl.compileShader(sh);
         return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
       }
-      const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
+      const vs = shader(gl.VERTEX_SHADER, model ? MODEL_VS.replace(/MATERIALS/g, model.head.materials.length) : VS);
+      const fs = shader(gl.FRAGMENT_SHADER, model ? MODEL_FS : FS);
       if (!vs || !fs) return;
       const prog = gl.createProgram();
       gl.attachShader(prog, vs);
@@ -478,29 +584,45 @@
       gl.useProgram(prog);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.verts), gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, model ? model.data : new Float32Array(mesh.verts), gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mesh.index), gl.STATIC_DRAW);
-      [["aPos", 3, 0], ["aNor", 3, 3], ["aUv", 2, 6], ["aMat", 1, 8]].forEach(function (a) {
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, model ? model.index : new Uint16Array(mesh.index), gl.STATIC_DRAW);
+      (model
+        ? [["aPos", 3, gl.SHORT, 12, 0], ["aNor", 3, gl.BYTE, 12, 6], ["aMat", 1, gl.UNSIGNED_BYTE, 12, 9]]
+        : [["aPos", 3, gl.FLOAT, 36, 0], ["aNor", 3, gl.FLOAT, 36, 12], ["aUv", 2, gl.FLOAT, 36, 24], ["aMat", 1, gl.FLOAT, 36, 32]]
+      ).forEach(function (a) {
         const loc = gl.getAttribLocation(prog, a[0]);
         gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, 36, a[2] * 4);
+        gl.vertexAttribPointer(loc, a[1], a[2], false, a[3], a[4]);
       });
       const u = {};
-      ["uModel", "uViewProj", "uBack", "uFront", "uSide", "uKey", "uEye", "uAccent", "uMetal", "uGloss", "uTone", "uCover"].forEach(function (n) {
+      ["uModel", "uViewProj", "uEye", "uAccent", "uTone"].concat(model
+        ? ["uUnit", "uSize", "uLathe", "uColor", "uSurface", "uScreen", "uLens", "uPixel"]
+        : ["uBack", "uFront", "uSide", "uKey", "uMetal", "uGloss", "uCover"]).forEach(function (n) {
         u[n] = gl.getUniformLocation(prog, n);
       });
-      texture(gl, backCanvas(photo), 0);
-      texture(gl, frontCanvas(cfg, picture), 1);
-      gl.uniform1i(u.uBack, 0);
-      gl.uniform1i(u.uFront, 1);
-      gl.uniform3fv(u.uSide, cfg.side);
-      gl.uniform3fv(u.uKey, cfg.keyColor || cfg.side);
+      if (model) {
+        const list = function (from) { return [].concat.apply([], model.head.materials.map(function (m) { return m.slice(from, from + 3); })); };
+        gl.uniform1f(u.uUnit, model.head.unit);
+        gl.uniform1f(u.uSize, 2 / model.head.body[1]);
+        gl.uniform2fv(u.uLathe, model.head.lathe);
+        gl.uniform4fv(u.uScreen, model.head.screen);
+        gl.uniform4fv(u.uLens, model.head.lens);
+        gl.uniform3fv(u.uColor, list(0));
+        gl.uniform3fv(u.uSurface, list(3));
+      } else {
+        texture(gl, backCanvas(photo), 0);
+        texture(gl, frontCanvas(cfg, picture), 1);
+        gl.uniform1i(u.uBack, 0);
+        gl.uniform1i(u.uFront, 1);
+        gl.uniform3fv(u.uSide, cfg.side);
+        gl.uniform3fv(u.uKey, cfg.keyColor || cfg.side);
+        gl.uniform1f(u.uMetal, cfg.metal ? 1 : 0);
+        gl.uniform1f(u.uGloss, cfg.gloss);
+        gl.uniform3fv(u.uCover, cfg.cover || cfg.side);
+      }
       gl.uniform3fv(u.uAccent, [1.0, 0.35, 0.0]);
-      gl.uniform1f(u.uMetal, cfg.metal ? 1 : 0);
-      gl.uniform1f(u.uGloss, cfg.gloss);
       gl.uniform3fv(u.uTone, cfg.tone || [1, 1, 0.5]);
-      gl.uniform3fv(u.uCover, cfg.cover || cfg.side);
       gl.enable(gl.DEPTH_TEST);
       gl.clearColor(0, 0, 0, 0);
 
@@ -509,7 +631,8 @@
       let pitch = front ? 0 : 0.12;
       let viewProj = null, ready = false;
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // a real model has details thinner than a pixel: it is always drawn at twice the size
+        const dpr = model ? 2 : Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
         const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
         if (canvas.width !== w || canvas.height !== h) {
@@ -517,8 +640,10 @@
           canvas.height = h;
         }
         gl.viewport(0, 0, w, h);
-        viewProj = multiply(perspective(fov, w / h, 0.1, 20), translate(0, 0, -camDist));
+        // the planes close around the phone: the parts of a real model are a hundredth of a millimetre apart
+        viewProj = multiply(perspective(fov, w / h, camDist - 1.6, camDist + 1.6), translate(0, 0, -camDist));
         gl.uniform3fv(u.uEye, [0, 0, camDist]);
+        if (model) gl.uniform1f(u.uPixel, Math.tan(fov / 2) * camDist * model.head.body[1] / h); // millimetres in a pixel
       }
       let yaw = front ? 0 : reduced ? -0.6 : -0.35; // start showing the back, a little turned
       function draw() {
@@ -527,15 +652,16 @@
         // face the back first: yaw 0 shows the front, so turn half a circle
         gl.uniformMatrix4fv(u.uModel, false, multiply(rotateX(pitch), rotateY(yaw + Math.PI)));
         gl.uniformMatrix4fv(u.uViewProj, false, viewProj);
-        gl.drawElements(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0);
+        gl.drawElements(gl.TRIANGLES, mesh.index.length, wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
       }
 
       let raf = 0, last = 0, visible = true;
       if (front) {
         // the outline of the model, seen from the camera, is as tall as the photo: this is how much taller the canvas
         // is. The outline is not at the back face but where the rounded back edge ends.
-        const rim = cfg.edge.back[cfg.edge.back.length - 1][1];
-        const cover = Math.tan(fov / 2) * (camDist - (cfg.body[2] - 2 * rim) / cfg.body[1]);
+        const body = model ? model.head.body : cfg.body;
+        const rim = model ? model.head.rim : cfg.edge.back[cfg.edge.back.length - 1][1];
+        const cover = Math.tan(fov / 2) * (camDist - (body[2] - 2 * rim) / body[1]);
         canvas.className = "mosaic__3d";
         canvas.style.height = cover * 100 + "%";
         canvas.style.top = (1 - cover) * 50 + "%";
@@ -592,9 +718,11 @@
       draw();
       img.classList.add("is-replaced");
 
-      // ---------- motion: a slow turn; a drag spins it, and the spin settles back ----------
+      // ---------- motion: a slow turn; a drag spins it, and the spin settles back. A real model also tilts under the
+      // mouse, to show its ports, and comes back level ----------
       const cruise = reduced ? 0 : 0.42; // radians per second
-      let speed = cruise, dragging = false, lastX = 0, lastMove = 0;
+      const level = pitch;
+      let speed = cruise, dragging = false, lastX = 0, lastY = 0, lastMove = 0;
       function frame(now) {
         raf = 0;
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
@@ -602,9 +730,10 @@
         if (!dragging) {
           speed += (cruise - speed) * (1 - Math.exp(-dt * 1.6));
           yaw += speed * dt;
+          pitch += (level - pitch) * (1 - Math.exp(-dt * 2.2));
         }
         draw();
-        if (visible && (dragging || Math.abs(speed) > 0.002)) raf = requestAnimationFrame(frame);
+        if (visible && (dragging || Math.abs(speed) > 0.002 || Math.abs(pitch - level) > 0.002)) raf = requestAnimationFrame(frame);
         else last = 0;
       }
       function start() {
@@ -614,6 +743,7 @@
       canvas.addEventListener("pointerdown", function (e) {
         dragging = true;
         lastX = e.clientX;
+        lastY = e.clientY;
         lastMove = performance.now();
         speed = 0;
         canvas.setPointerCapture(e.pointerId);
@@ -625,6 +755,10 @@
         const now = performance.now(), dx = e.clientX - lastX;
         const step = dx * 0.011;
         yaw += step;
+        if (model && e.pointerType === "mouse") { // a finger that moves up or down scrolls the page
+          pitch = Math.max(-0.95, Math.min(0.95, pitch + (e.clientY - lastY) * 0.009));
+        }
+        lastY = e.clientY;
         speed = step / Math.max(0.008, (now - lastMove) / 1000);
         lastX = e.clientX;
         lastMove = now;
