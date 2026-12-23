@@ -25,8 +25,8 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=8a6291e">
-  <script src="../../assets/js/theme.js?v=8a6291e" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=7d6386c">
+  <script src="../../assets/js/theme.js?v=7d6386c" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -106,9 +106,9 @@
       <section class="news" aria-labelledby="talkman-news">
         <h2 id="talkman-news">First build, 2026-12-23</h2>
         <ul>
-          <li>The first Android 17 build for the Lumia 950, tried on a single SIM RM-1104: SIM, LTE data, Wi-Fi and the cameras work.</li>
-          <li>In the one call made so far the other side heard the phone, but no sound came out of the earpiece. The cause is not known yet.</li>
-          <li>If you try it, please say how it goes: your model, what works and what doesn’t, calls and the dual SIM RM-1118 above all.</li>
+          <li>The first Android 17 build for the Lumia 950, tried on a single SIM RM-1104: calls, LTE data, Wi-Fi and the cameras work.</li>
+          <li>Calls work with the earpiece and the microphone. They go over 3G, because Iliad refuses VoLTE on it.</li>
+          <li>If you try it, please say how it goes: your model, what works and what doesn’t, the dual SIM RM-1118 above all.</li>
         </ul>
       </section>
 
@@ -139,14 +139,14 @@
             <ul class="mark is-works">
               <li>Wi-Fi (QCA6174)</li>
               <li>SIM, LTE data and sending SMS, tested with one SIM</li>
-              <li>Outgoing calls over 3G: the other side hears you</li>
+              <li>Outgoing calls over 3G, with the earpiece and the microphone</li>
             </ul>
           </div>
           <div>
             <h4>Camera and sensors</h4>
             <ul class="mark is-works">
               <li>Rear and front camera</li>
-              <li>Accelerometer, light and proximity send data; gyroscope, magnetometer and barometer are listed</li>
+              <li>Proximity and light sensors, screen rotation. Gyroscope, magnetometer and barometer are listed, not tried yet</li>
             </ul>
           </div>
           <div>
@@ -178,7 +178,6 @@
           <div class="callout">
             <h3 class="status-title">Not working yet</h3>
             <ul class="mark is-broken">
-              <li>Calls: no sound from the earpiece in the one call made so far, cause not known yet</li>
               <li>VoLTE: Iliad refuses the registration, so calls go over 3G. No other carrier tried</li>
               <li>Iris Unlock recognition, as on the 950 XL</li>
             </ul>
