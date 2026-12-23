@@ -50,11 +50,11 @@
   document.querySelectorAll(".reveal, .work").forEach((el) => io.observe(el));
 
   // tiles: numbered per block so each block's turnstile starts from its first tile
-  document.querySelectorAll(".tiles").forEach((list) => {
+  document.querySelectorAll(".tiles, .mosaic").forEach((list) => {
     [...list.children].forEach((tile, k) => tile.style.setProperty("--i", k));
     const tio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
-      list.querySelectorAll(".tile").forEach((t) => t.classList.add("in"));
+      list.querySelectorAll(":scope > li").forEach((t) => t.classList.add("in"));
       tio.disconnect();
     }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
     tio.observe(list);
@@ -62,7 +62,7 @@
 
   // printing shows everything, whatever has scrolled into view
   window.addEventListener("beforeprint", () => {
-    document.querySelectorAll(".reveal, .work, .tile").forEach((el) => el.classList.add("in"));
+    document.querySelectorAll(".reveal, .work, .tile, .mosaic__tile").forEach((el) => el.classList.add("in"));
   });
 
   // ---------- progress bar, masthead, parallax ----------
@@ -110,13 +110,14 @@
   })();
 
   // ---------- tile tilt ----------
-  document.querySelectorAll(".tile").forEach((tile) => {
+  document.querySelectorAll(".tile, .mosaic__tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {
       const r = tile.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const most = 14 * Math.min(1, 190 / r.width); // a big tile leans less
       tile.classList.add("tilting");
-      tile.style.setProperty("--ry", `${((x - 0.5) * 14).toFixed(2)}deg`);
-      tile.style.setProperty("--rx", `${((0.5 - y) * 14).toFixed(2)}deg`);
+      tile.style.setProperty("--ry", `${((x - 0.5) * most).toFixed(2)}deg`);
+      tile.style.setProperty("--rx", `${((0.5 - y) * most).toFixed(2)}deg`);
       tile.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
       tile.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
     });

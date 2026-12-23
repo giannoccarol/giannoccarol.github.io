@@ -1,5 +1,5 @@
-// The phone in the header of each phone page, and in its tile on the home page, as a 3D model that turns
-// slowly by itself; in the page header it also follows a drag. Hand-written WebGL, no library. The phone's
+// The phone in the header of each phone page, and in the big tile of the home page mosaic, as a 3D model. In the
+// header it turns slowly by itself and follows a drag. Hand-written WebGL, no library. The phone's
 // photo is the back of the model, a picture or a drawing is the front (screen off, glass, earpiece, front
 // camera), and the sides take the colour of the body. The sizes come from the phones' published dimensions.
 // Without WebGL the photo simply stays where it is.
@@ -401,11 +401,46 @@
     return c;
   }
 
-  // ---------- one viewer per photo marked with data-phone (data-phone-mode="tile" on the home page) ----------
-  function viewer(img) {
+  // ---------- the big tile of the home page mosaic (data-phone-mode="front") ----------
+  // mosaic.js sends "phone-turn" to the photo when its tile is in front and "phone-rest" when it leaves. The model
+  // appears exactly over the photo, turns to show the screen, waits, and turns back. It is made at the first turn.
+  const TURN = { rest: 0.3, half: 1.7, look: 1.3, end: 2.6 }; // seconds; one round trip fits in the time of the bar
+  function pose(t) {
+    const ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; };
+    t %= TURN.rest + TURN.half * 2 + TURN.look + TURN.end;
+    t -= TURN.rest;
+    if (t < 0) return 0;
+    if (t < TURN.half) return ease(t / TURN.half) * Math.PI;
+    t -= TURN.half;
+    if (t < TURN.look) return Math.PI + 0.16 * Math.sin(t / TURN.look * 2 * Math.PI);
+    t -= TURN.look;
+    if (t < TURN.half) return Math.PI + ease(t / TURN.half) * Math.PI;
+    return 0;
+  }
+  function inFront(img) {
+    let asked = false, model = null, making = false;
+    img.addEventListener("phone-turn", function () {
+      asked = true;
+      if (model) model.turn();
+      else if (!making) {
+        making = true;
+        viewer(img, function (m) {
+          model = m;
+          if (asked) model.turn();
+        });
+      }
+    });
+    img.addEventListener("phone-rest", function () {
+      asked = false;
+      if (model) model.rest();
+    });
+  }
+
+  // ---------- one viewer per photo marked with data-phone ----------
+  function viewer(img, made) {
     const cfg = PHONES[img.dataset.phone];
     if (!cfg) return;
-    const tile = img.dataset.phoneMode === "tile";
+    const front = Boolean(made);
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
@@ -470,7 +505,8 @@
       gl.clearColor(0, 0, 0, 0);
 
       // ---------- view ----------
-      const camDist = tile ? 4.3 : 4.6, fov = 30 * Math.PI / 180, pitch = 0.12;
+      const camDist = 4.6, fov = 30 * Math.PI / 180;
+      let pitch = front ? 0 : 0.12;
       let viewProj = null, ready = false;
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -484,7 +520,7 @@
         viewProj = multiply(perspective(fov, w / h, 0.1, 20), translate(0, 0, -camDist));
         gl.uniform3fv(u.uEye, [0, 0, camDist]);
       }
-      let yaw = reduced ? -0.6 : -0.35; // start showing the back, a little turned
+      let yaw = front ? 0 : reduced ? -0.6 : -0.35; // start showing the back, a little turned
       function draw() {
         if (!ready) return;
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -494,23 +530,71 @@
         gl.drawElements(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0);
       }
 
-      canvas.className = tile ? "tile__3d" : "device-hero__3d";
-      if (tile) {
-        canvas.setAttribute("aria-hidden", "true"); // the tile's text already names the phone
-      } else {
-        canvas.setAttribute("role", "img");
-        canvas.setAttribute("aria-label", img.alt);
-        canvas.tabIndex = 0;
+      let raf = 0, last = 0, visible = true;
+      if (front) {
+        // the outline of the model, seen from the camera, is as tall as the photo: this is how much taller the canvas
+        // is. The outline is not at the back face but where the rounded back edge ends.
+        const rim = cfg.edge.back[cfg.edge.back.length - 1][1];
+        const cover = Math.tan(fov / 2) * (camDist - (cfg.body[2] - 2 * rim) / cfg.body[1]);
+        canvas.className = "mosaic__3d";
+        canvas.style.height = cover * 100 + "%";
+        canvas.style.top = (1 - cover) * 50 + "%";
+        img.after(canvas);
+        ready = true;
+        let on = false, clock = 0, gone = 0;
+        const step = function (now) {
+          raf = 0;
+          clock += Math.min(0.05, (now - (last || now)) / 1000);
+          last = now;
+          yaw = pose(clock);
+          pitch = 0.1 * (1 - Math.cos(yaw)) / 2;
+          draw();
+          if (visible && (on || now < gone)) raf = requestAnimationFrame(step);
+          else last = 0;
+        };
+        const go = function () { if (!raf && visible && on) raf = requestAnimationFrame(step); };
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; go(); }).observe(canvas);
+        }
+        if ("ResizeObserver" in window) new ResizeObserver(function () { if (on) { resize(); draw(); } }).observe(canvas);
+        canvas.addEventListener("webglcontextlost", function () {
+          ready = false;
+          img.parentNode.classList.remove("is-turning");
+          canvas.remove();
+        });
+        made({
+          turn: function () {
+            if (!ready) return;
+            on = true;
+            clock = 0;
+            yaw = pitch = 0;
+            resize();
+            draw();
+            img.parentNode.classList.add("is-turning");
+            go();
+          },
+          rest: function () {
+            on = false;
+            gone = performance.now() + 350; // it keeps moving while it fades
+            img.parentNode.classList.remove("is-turning");
+          }
+        });
+        return;
       }
+
+      canvas.className = "device-hero__3d";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", img.alt);
+      canvas.tabIndex = 0;
       img.after(canvas);
       resize();
       ready = true;
       draw();
       img.classList.add("is-replaced");
 
-      // ---------- motion: a slow turn; in the header a drag spins it, and the spin settles back ----------
-      const cruise = reduced ? 0 : tile ? 0.35 : 0.42; // radians per second
-      let speed = cruise, dragging = false, lastX = 0, lastMove = 0, raf = 0, last = 0, visible = true;
+      // ---------- motion: a slow turn; a drag spins it, and the spin settles back ----------
+      const cruise = reduced ? 0 : 0.42; // radians per second
+      let speed = cruise, dragging = false, lastX = 0, lastMove = 0;
       function frame(now) {
         raf = 0;
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
@@ -527,42 +611,40 @@
         if (!raf && visible) raf = requestAnimationFrame(frame);
       }
 
-      if (!tile) {
-        canvas.addEventListener("pointerdown", function (e) {
-          dragging = true;
-          lastX = e.clientX;
-          lastMove = performance.now();
-          speed = 0;
-          canvas.setPointerCapture(e.pointerId);
-          canvas.classList.add("is-dragging");
-          start();
-        });
-        canvas.addEventListener("pointermove", function (e) {
-          if (!dragging) return;
-          const now = performance.now(), dx = e.clientX - lastX;
-          const step = dx * 0.011;
-          yaw += step;
-          speed = step / Math.max(0.008, (now - lastMove) / 1000);
-          lastX = e.clientX;
-          lastMove = now;
-        });
-        const release = function () {
-          if (!dragging) return;
-          dragging = false;
-          if (performance.now() - lastMove > 80) speed = 0; // held still before letting go
-          speed = Math.max(-12, Math.min(12, speed));
-          canvas.classList.remove("is-dragging");
-          start();
-        };
-        canvas.addEventListener("pointerup", release);
-        canvas.addEventListener("pointercancel", release);
-        canvas.addEventListener("keydown", function (e) {
-          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          e.preventDefault();
-          speed += e.key === "ArrowLeft" ? -2.5 : 2.5;
-          start();
-        });
-      }
+      canvas.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        lastX = e.clientX;
+        lastMove = performance.now();
+        speed = 0;
+        canvas.setPointerCapture(e.pointerId);
+        canvas.classList.add("is-dragging");
+        start();
+      });
+      canvas.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        const now = performance.now(), dx = e.clientX - lastX;
+        const step = dx * 0.011;
+        yaw += step;
+        speed = step / Math.max(0.008, (now - lastMove) / 1000);
+        lastX = e.clientX;
+        lastMove = now;
+      });
+      const release = function () {
+        if (!dragging) return;
+        dragging = false;
+        if (performance.now() - lastMove > 80) speed = 0; // held still before letting go
+        speed = Math.max(-12, Math.min(12, speed));
+        canvas.classList.remove("is-dragging");
+        start();
+      };
+      canvas.addEventListener("pointerup", release);
+      canvas.addEventListener("pointercancel", release);
+      canvas.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        speed += e.key === "ArrowLeft" ? -2.5 : 2.5;
+        start();
+      });
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
@@ -584,5 +666,8 @@
     }
   }
 
-  document.querySelectorAll("img[data-phone]").forEach(viewer);
+  document.querySelectorAll("img[data-phone]").forEach(function (img) {
+    if (img.dataset.phoneMode !== "front") viewer(img);
+    else if (!reduced) inFront(img);
+  });
 })();

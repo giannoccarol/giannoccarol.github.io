@@ -536,6 +536,7 @@ pre code {
 
 .work__intro .button {
   flex: none;
+  max-width: 100%;
 }
 
 .work__body {
@@ -603,6 +604,8 @@ pre code {
 
 /* ---------- tiles (home) ---------- */
 
+/* twelve columns as wide as the text column, so every row of tiles is full */
+
 .work__intro {
   display: flex;
   flex-wrap: wrap;
@@ -618,13 +621,13 @@ pre code {
 }
 
 .tiles {
-  --cell: clamp(4.25rem, 9.6vw, 5.75rem);
   --gap: 0.5rem;
+  --cell: calc((min(var(--wide), 100vw - 2 * var(--gutter)) - 11 * var(--gap)) / 12);
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(8, var(--cell));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-auto-rows: var(--cell);
   grid-auto-flow: dense;
   gap: var(--gap);
@@ -637,12 +640,12 @@ pre code {
 @media (max-width: 47rem) {
   .tiles {
     --cell: calc((100vw - 2 * var(--gutter) - 3 * var(--gap)) / 4);
-    grid-template-columns: repeat(4, var(--cell));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .tile {
-  grid-column: span 2;
+  grid-column: span 4;
   grid-row: span 2;
   position: relative;
   overflow: hidden;
@@ -650,19 +653,15 @@ pre code {
   color: var(--tile-fg);
 }
 
-.tile--wide {
-  grid-column: span 4;
-}
-
-.tile--small {
-  grid-column: span 1;
-  grid-row: span 1;
-}
-
 /* low and wide, with words: for actions that need a name, like a download */
 .tile--bar {
-  grid-column: span 2;
   grid-row: span 1;
+}
+
+@media (max-width: 47rem) {
+  .tile:not(.tile--wide) {
+    grid-column: span 2;
+  }
 }
 
 .tile__bar {
@@ -741,44 +740,10 @@ pre code {
   max-width: 3.5rem;
 }
 
-.tile--small .tile__glyph svg {
-  width: 52%;
-  height: 52%;
-}
-
-.tile--wide .tile__glyph svg {
-  width: 21%;
-}
-
 .tile__glyph img {
-  width: 52%;
-  max-width: 5rem;
-}
-
-.tile--wide .tile__glyph img {
   width: 26%;
-}
-
-/* real phone photos: sized by the tile's height, since they are tall, and kept above the label so the
-   label never sits on the coloured back of a phone */
-.tile__glyph--photo {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 0.8rem;
-}
-
-.tile .tile__glyph--photo img {
-  width: auto;
-  max-width: none;
-  height: calc(100% - 0.8rem - 2.3rem);
-}
-
-/* the turning 3D phone in a tile: the tile stays a plain link, so the model takes no clicks */
-.tile .tile__3d {
-  height: calc(100% - 0.8rem - 2.3rem);
-  aspect-ratio: 3 / 4;
-  pointer-events: none;
+  min-width: 3.5rem;
+  max-width: 5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -867,6 +832,522 @@ pre code {
   .tile {
     transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
   }
+}
+
+/* ---------- mosaic (home): one phone in the big tile, everything else around it ----------
+   A 12 by 6 grid (4 by 15 on phones) that is always full. The tiles are placed by --x and --y (--a and --b on
+   phones), so a new arrangement is only new numbers and every tile glides to its place. assets/js/mosaic.js
+   writes the numbers; the first arrangement is in the page and works without it. */
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.picks[hidden] {
+  display: none;
+}
+
+.picks button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.picks button:hover,
+.picks button[aria-pressed="true"]:not(.picks__stop) {
+  color: var(--link);
+}
+
+.picks button[aria-pressed="true"]:not(.picks__stop) {
+  border-bottom-color: var(--accent);
+}
+
+.picks button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.picks__stop {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  margin-left: auto;
+}
+
+.picks__stop svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.picks__stop .when-still,
+.picks__stop[aria-pressed="true"] .when-moving {
+  display: none;
+}
+
+.picks__stop[aria-pressed="true"] .when-still {
+  display: inline;
+}
+
+.mosaic {
+  --gap: 0.5rem;
+  --cols: 12;
+  --rows: 6;
+  --page: min(var(--wide), 100vw - 2 * var(--gutter));
+  --name: calc(var(--page) * 0.178);
+  --small: 0.284; /* size of the name in a small tile, compared with the big one */
+  position: relative;
+  list-style: none;
+  margin: 0;
+  /* the padding gives square cells: percentages here are of the width */
+  padding: calc((100% + var(--gap)) * var(--rows) / var(--cols) - var(--gap)) 0 0;
+}
+
+.mosaic__tile {
+  --col: var(--x);
+  --row: var(--y);
+  --w: 2;
+  --h: 2;
+  --tile-bg: var(--raised);
+  --tile-fg: var(--ink);
+  position: absolute;
+  left: calc(var(--col) * (100% + var(--gap)) / var(--cols));
+  top: calc(var(--row) * (100% + var(--gap)) / var(--rows));
+  width: calc(var(--w) * (100% + var(--gap)) / var(--cols) - var(--gap));
+  height: calc(var(--h) * (100% + var(--gap)) / var(--rows) - var(--gap));
+  margin: 0;
+  overflow: hidden;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  z-index: 1;
+}
+
+.mosaic__tile--phone {
+  --h: 3;
+  --tile-bg: var(--raised-2);
+}
+
+.mosaic__tile:hover,
+.mosaic__tile:focus-within,
+.mosaic__tile.is-front {
+  --tile-bg: var(--accent);
+  --tile-fg: var(--on-accent);
+}
+
+.mosaic__tile.is-front {
+  --w: 6;
+  --h: 4;
+  z-index: 3;
+}
+
+/* an orange phone does not show on orange */
+.mosaic__tile.on-ink.is-front,
+.mosaic__tile.on-ink:hover,
+.mosaic__tile.on-ink:focus-within {
+  --tile-bg: var(--ink);
+  --tile-fg: var(--paper);
+}
+
+.mosaic__tile > a {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mosaic__tile > a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+}
+
+.mosaic__name {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.85rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--name);
+  line-height: 0.75;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: scale(var(--small));
+}
+
+.is-front .mosaic__name {
+  left: 1.5rem;
+  top: 1.5rem;
+  transform: none;
+}
+
+/* l and i stand taller than the digits of the other names */
+.has-ascender .mosaic__name {
+  padding-top: 0.06em;
+}
+
+.is-front.is-long .mosaic__name {
+  transform: scale(0.92);
+}
+
+/* the phone comes up from the lower edge, cut by the tile */
+.mosaic__back {
+  position: absolute;
+  left: 50%;
+  top: 35.5%;
+  height: 98%;
+  transform: translateX(-50%);
+}
+
+.is-front .mosaic__back {
+  left: 72.6%;
+  top: 50%;
+  height: 134%;
+}
+
+.mosaic__back img,
+.mosaic__back svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mosaic__3d {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mosaic__back.is-turning .mosaic__3d {
+  opacity: 1;
+}
+
+.mosaic__back.is-turning img {
+  opacity: 0;
+}
+
+.mosaic__android {
+  position: absolute;
+  left: 0.85rem;
+  top: calc(var(--name) * 0.75 * var(--small) + 1.4rem);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.is-front .mosaic__android {
+  opacity: 0;
+}
+
+.mosaic__facts {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.6rem;
+  width: 43%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(1.1rem);
+}
+
+.is-front .mosaic__facts {
+  opacity: 1;
+  transform: none;
+}
+
+.mosaic__facts strong {
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.mosaic__facts b {
+  font-weight: 600;
+}
+
+.mosaic__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.on-ink .mosaic__bar {
+  background: var(--accent);
+}
+
+.mosaic__icon {
+  position: absolute;
+  inset: 0 0 3.4rem;
+  display: grid;
+  place-items: center;
+}
+
+.mosaic__icon svg {
+  width: 3.6rem;
+  height: 3.6rem;
+  max-width: 45%;
+  max-height: 80%;
+}
+
+.mosaic__icon img {
+  width: auto;
+  height: 4.6rem;
+  max-height: 72%;
+}
+
+.mosaic__label {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.5rem;
+  bottom: 0.65rem;
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.mosaic__label strong,
+.mosaic__label span {
+  display: block;
+}
+
+.mosaic__label span {
+  opacity: 0.75;
+}
+
+@media (max-width: 62rem) {
+  .mosaic__facts strong {
+    font-size: var(--step-2);
+  }
+  .mosaic__facts {
+    font-size: 0.9375rem;
+  }
+}
+
+/* narrow windows and tablets held sideways: taller cells, so the words under the icons have room */
+@media (min-width: 47.01rem) and (max-width: 62rem) {
+  .mosaic {
+    padding-top: calc(((100% + var(--gap)) * var(--rows) / var(--cols) - var(--gap)) * 1.25);
+  }
+  .mosaic {
+    --small: 0.265;
+  }
+  .mosaic__back {
+    height: 84%;
+  }
+  .is-front .mosaic__back {
+    left: 74%;
+    top: 45%;
+    height: 112%;
+  }
+  .mosaic__label {
+    font-size: 0.75rem;
+  }
+  .mosaic__icon {
+    inset: 0 0 4.6rem;
+  }
+  .mosaic__icon img {
+    max-height: 64%;
+  }
+}
+
+@media (max-width: 47rem) {
+  .picks {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .picks__stop {
+    margin-left: 0;
+  }
+  .mosaic {
+    --cols: 4;
+    --rows: 15;
+    --name: calc(var(--page) * 0.33);
+    --small: 0.458;
+  }
+  .mosaic__tile {
+    --col: var(--a);
+    --row: var(--b);
+  }
+  .mosaic__tile.is-front {
+    --w: 4;
+    --h: 3;
+  }
+  .is-front .mosaic__name {
+    top: 1.1rem;
+  }
+  .is-front .mosaic__back {
+    left: 77%;
+    top: 45%;
+    height: 98%;
+  }
+  .mosaic__back {
+    top: 37%;
+  }
+  .mosaic__facts {
+    left: 1.5rem;
+    bottom: 1.35rem;
+    width: 48%;
+    font-size: var(--step--1);
+  }
+}
+
+/* tablets held upright: the same four columns, with lower rows */
+@media (min-width: 30rem) and (max-width: 47rem) {
+  .mosaic {
+    padding-top: calc(((100% + var(--gap)) * var(--rows) / var(--cols) - var(--gap)) * 0.72);
+  }
+  .mosaic__back {
+    top: 42%;
+  }
+  .is-front .mosaic__back {
+    top: 50%;
+  }
+  .is-front .mosaic__name {
+    transform: scale(0.8);
+  }
+  .is-front.is-long .mosaic__name {
+    transform: scale(0.74);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mosaic {
+    --glide: 0.9s cubic-bezier(0.65, 0, 0.15, 1);
+  }
+  .mosaic__tile {
+    transition: left var(--glide) var(--d, 0s), top var(--glide) var(--d, 0s), width var(--glide) var(--d, 0s),
+      height var(--glide) var(--d, 0s), background-color 0.3s ease-out, color 0.3s ease-out, transform 0.18s ease-out;
+  }
+  .mosaic__name {
+    transition: transform var(--glide) var(--d, 0s), left var(--glide) var(--d, 0s), top var(--glide) var(--d, 0s);
+  }
+  .mosaic__back {
+    transition: left var(--glide) var(--d, 0s), top var(--glide) var(--d, 0s), height var(--glide) var(--d, 0s);
+  }
+  .mosaic__back img {
+    transition: opacity 0.3s;
+  }
+  .mosaic__back.is-turning img {
+    transition-delay: 0.25s;
+  }
+  .mosaic__3d {
+    transition: opacity 0.3s;
+  }
+  .mosaic__android {
+    transition: opacity 0.35s 0.55s;
+  }
+  .is-front .mosaic__android {
+    transition-delay: 0s;
+  }
+  .mosaic__facts {
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .is-front .mosaic__facts {
+    transition: opacity 0.45s 0.55s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s;
+  }
+
+  /* the bar is also the clock: when it is full, mosaic.js brings the next phone to the front */
+  .is-moving .is-front .mosaic__bar {
+    animation: mosaic-fill 7s linear both;
+  }
+  .is-moving .is-front .mosaic__back--drawn ~ .mosaic__bar {
+    animation-duration: 5.6s;
+  }
+  .is-held .is-front .mosaic__bar,
+  .is-away .mosaic__icon * {
+    animation-play-state: paused;
+  }
+
+  /* the phone without a photo draws itself */
+  .is-moving .is-front .mosaic__back--drawn svg * {
+    stroke-dasharray: 1.02;
+    animation: mosaic-draw 2.4s 0.5s ease-in-out both;
+  }
+
+  .is-moving .mosaic__icon img,
+  .is-moving .mosaic__icon .plane {
+    animation: mosaic-float 3.6s ease-in-out infinite;
+  }
+  .is-moving .mosaic__icon .iris {
+    transform-origin: 24px 26px;
+    animation: mosaic-iris 4s ease-in-out infinite;
+  }
+  .mosaic__icon .needle {
+    transform-origin: 24px 36px;
+    transform: rotate(37deg);
+  }
+  .is-moving .mosaic__icon .needle {
+    animation: mosaic-needle 3.4s ease-in-out infinite;
+  }
+  .is-moving .mosaic__icon .arrow {
+    animation: mosaic-drop 2.6s ease-in-out infinite;
+  }
+  .is-moving .mosaic__icon--apps rect {
+    animation: mosaic-blink 3.2s infinite;
+  }
+  .is-moving .mosaic__icon--apps rect:nth-child(2) {
+    animation-delay: 0.8s;
+  }
+  .is-moving .mosaic__icon--apps rect:nth-child(3) {
+    animation-delay: 1.6s;
+  }
+  .is-moving .mosaic__icon--apps rect:nth-child(4) {
+    animation-delay: 2.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mosaic__icon .needle {
+    transform-origin: 24px 36px;
+    transform: rotate(37deg);
+  }
+  .picks__stop {
+    display: none;
+  }
+}
+
+@keyframes mosaic-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes mosaic-draw {
+  from { stroke-dashoffset: 1.02; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mosaic-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -4px) rotate(-6deg); }
+}
+@keyframes mosaic-iris {
+  0%, 84%, 100% { transform: scale(1); }
+  92% { transform: scale(0.2); }
+}
+@keyframes mosaic-needle {
+  0%, 100% { transform: rotate(-46deg); }
+  50% { transform: rotate(37deg); }
+}
+@keyframes mosaic-drop {
+  0%, 30%, 100% { transform: translateY(0); }
+  15% { transform: translateY(5px); }
+}
+@keyframes mosaic-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
 .contact {
@@ -1860,13 +2341,17 @@ button.button:disabled {
 }
 
 /* ---------- tiles: turnstile entry, then 3D tilt under the pointer ---------- */
-.anim .tile {
+.anim .tile,
+.anim .mosaic__tile {
   animation: turnstile 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards paused;
   animation-delay: calc(var(--i, 0) * 0.07s);
+}
+.anim .tile {
   transform-origin: left center;
   transition: transform 0.18s ease-out, background-color 0.16s ease-out, color 0.16s ease-out;
 }
-.anim .tile.in {
+.anim .tile.in,
+.anim .mosaic__tile.in {
   animation-play-state: running;
 }
 @keyframes turnstile {
@@ -1879,23 +2364,16 @@ button.button:disabled {
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03);
   z-index: 2;
 }
-.anim .tile.tilting::after {
+.anim .mosaic__tile.tilting {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.anim .tile.tilting::after,
+.anim .mosaic__tile.tilting::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.18), transparent 55%);
-}
-
-/* the Telegram plane floats */
-.anim .tile .tile__glyph svg use[href$="#plane"] {
-  animation: plane 3.2s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes plane {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(3px, -4px) rotate(-6deg); }
 }
 
 /* ---------- magnetic buttons ---------- */

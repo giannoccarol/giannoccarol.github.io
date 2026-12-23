@@ -25,11 +25,12 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=6c0d9e2">
-  <script src="../assets/js/theme.js?v=6c0d9e2" defer></script>
-  <script src="../assets/js/phone3d.js?v=6c0d9e2" defer></script>
-  <script src="../assets/js/dots.js?v=6c0d9e2" defer></script>
-  <script src="../assets/js/motion.js?v=6c0d9e2" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=336a633">
+  <script src="../assets/js/theme.js?v=336a633" defer></script>
+  <script src="../assets/js/phone3d.js?v=336a633" defer></script>
+  <script src="../assets/js/mosaic.js?v=336a633" defer></script>
+  <script src="../assets/js/dots.js?v=336a633" defer></script>
+  <script src="../assets/js/motion.js?v=336a633" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -72,108 +73,119 @@
           <a class="button" href="roms/">Build, guide all’installazione e sorgenti</a>
         </div>
 
-        <ul class="tiles" aria-label="ROM Android: telefoni, app e strumenti">
-          <li class="tile tile--wide c-accent live" style="--live-delay: 1.5s">
+        <!-- One phone stands in the big tile. assets/js/mosaic.js moves the next one there every few seconds: --x --y are the
+             column and row of a tile on wide screens, --a --b on phones. Without the script this arrangement stays. -->
+        <div class="picks" role="group" aria-label="Telefono nel riquadro grande" hidden>
+          <button type="button" data-pick="0" aria-pressed="true" aria-label="Lumia 950 XL">950 XL</button>
+          <button type="button" data-pick="1" aria-pressed="false" aria-label="Lumia 950">950</button>
+          <button type="button" data-pick="2" aria-pressed="false" aria-label="Lumia 1520">1520</button>
+          <button type="button" data-pick="3" aria-pressed="false" aria-label="Lumia 930">930</button>
+          <button type="button" data-pick="4" aria-pressed="false" aria-label="BlackBerry Classic">Classic</button>
+          <button type="button" class="picks__stop" aria-pressed="false" aria-label="Ferma i riquadri"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="when-still" d="M7 4.5v15l12-7.5z"/></svg></button>
+        </div>
+        <ul class="mosaic" id="mosaic" aria-label="ROM Android: telefoni, app e strumenti">
+          <li class="mosaic__tile mosaic__tile--phone is-front is-long" style="--x: 0; --y: 0; --a: 0; --b: 0">
             <a href="roms/lumia-950-xl/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph tile__glyph--photo"><img src="../assets/img/phones/lumia-950-xl-small.webp" alt="" width="217" height="420" data-phone="lumia-950-xl" data-phone-mode="tile"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Android 17</span>
-                  <span class="live__small">Build del 21/12/2026</span>
-                </span>
+              <span class="visually-hidden">Lumia 950 XL<span>: LineageOS 24.0, Android 17, disponibile, ultima build del 21/12/2026</span></span>
+              <span class="mosaic__art" aria-hidden="true">
+                <span class="mosaic__name">950 XL</span>
+                <span class="mosaic__back" style="aspect-ratio: 359 / 695"><img src="../assets/img/phones/lumia-950-xl.webp" alt="" width="359" height="695" decoding="async" data-phone="lumia-950-xl" data-phone-mode="front"></span>
+                <span class="mosaic__android">Android 17</span>
+                <span class="mosaic__facts"><strong>Android 17</strong><span>LineageOS 24.0</span><span>Build del 21/12/2026</span><b>Disponibile</b></span>
+                <span class="mosaic__bar"></span>
               </span>
-              <span class="tile__label">Lumia 950 XL<span class="visually-hidden">: LineageOS 24.0, Android 17, disponibile, ultima build del 21/12/2026</span></span>
             </a>
           </li>
-          <li class="tile c-dark2 live" style="--live-delay: 10s">
+          <li class="mosaic__tile mosaic__tile--phone" style="--x: 6; --y: 0; --a: 0; --b: 3">
             <a href="roms/lumia-950/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><svg><use href="../assets/img/glyphs.svg#phone"/></svg></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Android 17</span>
-                  <span class="live__small">Prima build, 23/12/2026</span>
+              <span class="visually-hidden">Lumia 950<span>: LineageOS 24.0, Android 17, prima build, 23/12/2026</span></span>
+              <span class="mosaic__art" aria-hidden="true">
+                <span class="mosaic__name">950</span>
+                <span class="mosaic__back mosaic__back--drawn" style="aspect-ratio: 150 / 294">
+                  <svg viewBox="0 0 150 294" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect pathLength="1" x="2" y="2" width="146" height="290" rx="15"/>
+                    <circle pathLength="1" cx="71" cy="38" r="22"/><circle pathLength="1" cx="71" cy="38" r="10"/><circle pathLength="1" cx="71" cy="38" r="4"/>
+                    <rect pathLength="1" x="31" y="27" width="9" height="21" rx="4.5"/>
+                    <path pathLength="1" d="M100 32h11M100 36h11M100 40h11M100 44h11"/>
+                    <path pathLength="1" d="M148 78v26M148 126v20M148 206v18"/>
+                  </svg>
                 </span>
+                <span class="mosaic__android">Android 17</span>
+                <span class="mosaic__facts"><strong>Android 17</strong><span>LineageOS 24.0</span><span>Build del 23/12/2026</span><b>Prima build</b></span>
+                <span class="mosaic__bar"></span>
               </span>
-              <span class="tile__label">Lumia 950<span class="visually-hidden">: LineageOS 24.0, Android 17, prima build, 23/12/2026</span></span>
             </a>
           </li>
-          <li class="tile c-dark2 live" style="--live-delay: 5s">
+          <li class="mosaic__tile mosaic__tile--phone" style="--x: 8; --y: 0; --a: 2; --b: 3">
             <a href="roms/lumia-1520/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph tile__glyph--photo"><img src="../assets/img/phones/lumia-1520-small.webp" alt="" width="217" height="420" data-phone="lumia-1520" data-phone-mode="tile"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Android 11</span>
-                  <span class="live__small">Build del 19/12/2026: probabile soluzione ai blocchi</span>
-                </span>
+              <span class="visually-hidden">Lumia 1520<span>: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-19</span></span>
+              <span class="mosaic__art" aria-hidden="true">
+                <span class="mosaic__name">1520</span>
+                <span class="mosaic__back" style="aspect-ratio: 524 / 1013"><img src="../assets/img/phones/lumia-1520.webp" alt="" width="524" height="1013" decoding="async" data-phone="lumia-1520" data-phone-mode="front"></span>
+                <span class="mosaic__android">Android 11</span>
+                <span class="mosaic__facts"><strong>Android 11</strong><span>LineageOS 18.1</span><span>Build del 19/12/2026</span><b>Disponibile</b></span>
+                <span class="mosaic__bar"></span>
               </span>
-              <span class="tile__label">Lumia 1520<span class="visually-hidden">: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-19</span></span>
             </a>
           </li>
-          <li class="tile c-dark2 live" style="--live-delay: 8.5s">
+          <li class="mosaic__tile mosaic__tile--phone on-ink" style="--x: 6; --y: 3; --a: 0; --b: 6">
             <a href="roms/lumia-930/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph tile__glyph--photo"><img src="../assets/img/phones/lumia-930-small.webp" alt="" width="218" height="420" data-phone="lumia-930" data-phone-mode="tile"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Android 11</span>
-                  <span class="live__small">Build del 19/12/2026: probabile soluzione ai blocchi</span>
-                </span>
+              <span class="visually-hidden">Lumia 930<span>: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-19</span></span>
+              <span class="mosaic__art" aria-hidden="true">
+                <span class="mosaic__name">930</span>
+                <span class="mosaic__back" style="aspect-ratio: 544 / 1050"><img src="../assets/img/phones/lumia-930.webp" alt="" width="544" height="1050" decoding="async" data-phone="lumia-930" data-phone-mode="front"></span>
+                <span class="mosaic__android">Android 11</span>
+                <span class="mosaic__facts"><strong>Android 11</strong><span>LineageOS 18.1</span><span>Build del 19/12/2026</span><b>Disponibile</b></span>
+                <span class="mosaic__bar"></span>
               </span>
-              <span class="tile__label">Lumia 930<span class="visually-hidden">: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-19</span></span>
             </a>
           </li>
-          <li class="tile c-dark2 live" style="--live-delay: 3s">
+          <li class="mosaic__tile mosaic__tile--phone is-long has-ascender" style="--x: 8; --y: 3; --a: 2; --b: 6">
             <a href="roms/blackberry-classic/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph tile__glyph--photo"><img src="../assets/img/phones/blackberry-classic-small.webp" alt="" width="232" height="420" data-phone="blackberry-classic" data-phone-mode="tile"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Android 11</span>
-                  <span class="live__small">0.3.5: Mora 10 Launcher 0.7.12</span>
-                </span>
+              <span class="visually-hidden">BlackBerry Classic<span>: LineageOS 18.1, Android 11, disponibile, release 0.3.5 del 2026-12-20</span></span>
+              <span class="mosaic__art" aria-hidden="true">
+                <span class="mosaic__name">Classic</span>
+                <span class="mosaic__back" style="aspect-ratio: 560 / 1013"><img src="../assets/img/phones/blackberry-classic.webp" alt="" width="560" height="1013" decoding="async" data-phone="blackberry-classic" data-phone-mode="front"></span>
+                <span class="mosaic__android">Android 11</span>
+                <span class="mosaic__facts"><strong>Android 11</strong><span>LineageOS 18.1</span><span>Release 0.3.5</span><b>Disponibile</b></span>
+                <span class="mosaic__bar"></span>
               </span>
-              <span class="tile__label">BlackBerry Classic<span class="visually-hidden">: LineageOS 18.1, Android 11, disponibile, release 0.3.5 del 2026-12-20</span></span>
             </a>
           </li>
-          <li class="tile c-dark live" style="--live-delay: 6s">
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 0; --y: 4; --a: 0; --b: 9">
             <a href="roms/mora-10-launcher/" data-goatcounter-click="mora">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><img src="../assets/img/apps/mora-icon.webp" alt="" width="96" height="96"></span></span>
-                <span class="live__face live__face--back"><span class="live__big">Hub</span><span class="live__small">Home in stile BlackBerry 10</span></span>
-              </span>
-              <span class="tile__label">Mora 10 Launcher</span>
+              <span class="mosaic__icon mosaic__icon--mora" aria-hidden="true"><img src="../assets/img/apps/mora-icon.webp" alt="" width="96" height="96"></span>
+              <span class="mosaic__label"><strong>Mora 10 Launcher</strong><span>Home in stile BlackBerry 10</span></span>
             </a>
           </li>
-          <li class="tile c-dark live" style="--live-delay: 4s">
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 2; --y: 4; --a: 2; --b: 9">
             <a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><svg><use href="../assets/img/glyphs.svg#camera"/></svg></span></span>
-                <span class="live__face live__face--back"><span class="live__big">RAW</span><span class="live__small">Multi-frame, sulla GPU</span></span>
-              </span>
-              <span class="tile__label">Fotocamera Arco</span>
+              <span class="mosaic__icon mosaic__icon--arco" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 14h10l3-5h12l3 5h10v25H5z"/><circle class="iris" cx="24" cy="26" r="8"/></svg></span>
+              <span class="mosaic__label"><strong>Fotocamera Arco</strong><span>Multi-frame, sulla GPU</span></span>
             </a>
           </li>
-          <li class="tile c-dark live" style="--live-delay: 7s">
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 4; --y: 4; --a: 0; --b: 11">
             <a href="https://github.com/giannoccarol/rom-bench">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><svg><use href="../assets/img/glyphs.svg#gauge"/></svg></span></span>
-                <span class="live__face live__face--back"><span class="live__big">17</span><span class="live__small">Aree provate, Android 11–17</span></span>
-              </span>
-              <span class="tile__label">ROM Bench</span>
+              <span class="mosaic__icon mosaic__icon--bench" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 36a18 18 0 1 1 36 0M10 22l3 2M24 14v4M38 22l-3 2"/><path class="needle" d="M24 36V20"/></svg></span>
+              <span class="mosaic__label"><strong>ROM Bench</strong><span>Prove dell’hardware</span></span>
             </a>
           </li>
-          <li class="tile c-dark">
-            <a href="https://t.me/Android_Port_Nokia_1520_930" data-goatcounter-click="telegram-1520-930">
-              <span class="tile__glyph" aria-hidden="true"><svg><use href="../assets/img/glyphs.svg#plane"/></svg></span>
-              <span class="tile__label">Telegram: 1520 e 930</span>
-            </a>
-          </li>
-          <li class="tile tile--bar c-dark">
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 0; --a: 2; --b: 11">
             <a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">
-              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg#install"/></svg><span><strong>Scarica l’installer</strong><span>Lumia 950 XL</span></span></span>
+              <span class="mosaic__icon mosaic__icon--installer" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path class="arrow" d="M24 5v25M14 20l10 10 10-10"/><path d="M7 32v10h34V32"/></svg></span>
+              <span class="mosaic__label"><strong>Scarica l’installer</strong><span>Lumia 950 XL</span></span>
             </a>
           </li>
-          <li class="tile tile--bar c-dark">
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 2; --a: 0; --b: 13">
+            <a href="https://t.me/Android_Port_Nokia_1520_930" data-goatcounter-click="telegram-1520-930">
+              <span class="mosaic__icon mosaic__icon--telegram" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><g class="plane"><path d="M43 7L4 22l12 5 4 12 6-8 10 7z"/><path d="M16 27L43 7"/></g></svg></span>
+              <span class="mosaic__label"><strong>Telegram</strong><span>Lumia 1520 e 930</span></span>
+            </a>
+          </li>
+          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 4; --a: 2; --b: 13">
             <a href="roms/apps-and-tools/">
-              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg#grid"/></svg><span><strong>App e strumenti</strong><span>Mora 10, Iris Unlock, installer</span></span></span>
+              <span class="mosaic__icon mosaic__icon--apps" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="7" y="7" width="14" height="14"/><rect x="27" y="7" width="14" height="14"/><rect x="27" y="27" width="14" height="14"/><rect x="7" y="27" width="14" height="14"/></svg></span>
+              <span class="mosaic__label"><strong>App e strumenti</strong><span>Iris Unlock, installer</span></span>
             </a>
           </li>
         </ul>
