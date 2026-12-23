@@ -1100,6 +1100,15 @@ pre code {
   height: 3.6rem;
 }
 
+/* a phone without a photo: the glyph of the sprite in its place */
+.app-head--phone svg {
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-inline: -0.9rem; /* the empty sides of the square glyph */
+  flex: none;
+  color: var(--accent);
+}
+
 .device-hero {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

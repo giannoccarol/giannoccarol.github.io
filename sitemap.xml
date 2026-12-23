@@ -31,6 +31,16 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/lumia-950-xl/"/>
   </url>
   <url>
+    <loc>https://giannoccarol.github.io/roms/lumia-950/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/lumia-950/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/lumia-950/"/>
+  </url>
+  <url>
+    <loc>https://giannoccarol.github.io/it/roms/lumia-950/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/lumia-950/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/lumia-950/"/>
+  </url>
+  <url>
     <loc>https://giannoccarol.github.io/roms/lumia-1520/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/lumia-1520/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/lumia-1520/"/>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumia 950: LineageOS 24.0 (Android 17) | Lorenzo Giannoccaro</title>
+  <meta name="description" content="LineageOS 24.0 (Android 17) for the Lumia 950 (talkman): status, install guide, downloads, sources and credits.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Lumia 950: LineageOS 24.0 (Android 17)">
+  <meta property="og:description" content="LineageOS 24.0 (Android 17) for the Lumia 950 (talkman): status, install guide, downloads, sources and credits.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lorenzo Giannoccaro">
+  <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-950.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://giannoccarol.github.io/roms/lumia-950/">
+  <link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/lumia-950/">
+  <link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/lumia-950/">
+  <link rel="alternate" hreflang="x-default" href="https://giannoccarol.github.io/roms/lumia-950/">
+  <meta property="og:url" content="https://giannoccarol.github.io/roms/lumia-950/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=8a6291e">
+  <script src="../../assets/js/theme.js?v=8a6291e" defer></script>
+  <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="brand" href="../../">Lorenzo Giannoccaro</a>
+    <nav class="sitenav" aria-label="Site">
+      <a href="../../roms/" aria-current="page">ROMs</a>
+      <a href="../../apps/">Desktop apps</a>
+      <a href="../../#about">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="https://github.com/giannoccarol">GitHub</a>
+      <a class="lang" href="../../it/roms/lumia-950/" hreflang="it" lang="it">Italiano</a>
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <span class="visually-hidden theme-label--light">Use the light theme</span>
+        <span class="visually-hidden theme-label--dark">Use the dark theme</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="rom-head">
+      <a class="rom-head__title" href="../">Android ROMs</a>
+      <nav class="rom-nav" aria-label="Android ROMs">
+        <a href="../">Overview</a>
+        <a href="../lumia-950-xl/">Lumia 950 XL</a>
+        <a href="../lumia-950/" aria-current="page">Lumia 950</a>
+        <a href="../lumia-1520/">Lumia 1520</a>
+        <a href="../lumia-930/">Lumia 930</a>
+        <a href="../blackberry-classic/">BlackBerry Classic</a>
+        <a href="../apps-and-tools/">Apps and tools</a>
+      </nav>
+    </div>
+
+    <article class="device" id="lumia-950" aria-labelledby="talkman-title">
+      <header>
+        <h1 class="device__name" id="talkman-title">Lumia 950</h1>
+        <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-experimental">First build</span></p>
+        <div class="actions">
+          <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261223-talkman" data-goatcounter-click="download-rom-950">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+            Download build 2026-12-23
+          </a>
+          <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Get the installer</a>
+          <a class="button" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP for Android 17</a>
+        </div>
+      </header>
+
+      <dl class="facts">
+        <div><dt>Latest build</dt><dd>23 December 2026</dd></div>
+        <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
+        <div><dt>LineageOS</dt><dd>24.0, userdebug, test keys</dd></div>
+        <div><dt>Security patch</dt><dd>1 December 2026</dd></div>
+        <div><dt>Kernel</dt><dd>3.10.108, MMO msm8994</dd></div>
+        <div><dt>Chip</dt><dd>Snapdragon 808 (MSM8992)</dd></div>
+        <div><dt>Codename</dt><dd>talkman</dd></div>
+        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+      </dl>
+
+      <ul class="onthispage" aria-label="On this page">
+        <li><a href="#talkman-status">Status</a></li>
+        <li><a href="#talkman-install">Install</a></li>
+        <li><a href="#talkman-downloads">Downloads</a></li>
+        <li><a href="#talkman-hardware">Hardware</a></li>
+        <li><a href="#talkman-sources">Sources</a></li>
+        <li><a href="#talkman-credits">Credits</a></li>
+      </ul>
+
+      <div class="intro prose">
+        <p>Android 17 for the Lumia 950. It starts from the <a href="../lumia-950-xl/">Lumia 950 XL</a> port, which in turn comes from the Android4Lumia950 port for this phone. The two share the 3.10 kernel, most of the hardware and the blobs; the chip, the panel, the battery and the firmware are different.</p>
+        <p>LineageOS is a free, community-built Android distribution based on the Android Open Source Project, and it works without any Google apps. This is the first build and it has run on one phone for one evening, so don’t put it on a phone you rely on yet.</p>
+      </div>
+
+      <section class="news" aria-labelledby="talkman-news">
+        <h2 id="talkman-news">First build, 2026-12-23</h2>
+        <ul>
+          <li>The first Android 17 build for the Lumia 950, tried on a single SIM RM-1104: SIM, LTE data, Wi-Fi and the cameras work.</li>
+          <li>In the one call made so far the other side heard the phone, but no sound came out of the earpiece. The cause is not known yet.</li>
+          <li>If you try it, please say how it goes: your model, what works and what doesn’t, calls and the dual SIM RM-1118 above all.</li>
+        </ul>
+      </section>
+
+      <!-- ---------- status ---------- -->
+
+      <section class="block" id="talkman-status" aria-labelledby="talkman-status-title">
+        <h2 id="talkman-status-title">Status</h2>
+        <ul class="legend" aria-label="Legend">
+          <li class="is-works">Works</li>
+          <li class="is-broken">Not working yet</li>
+          <li class="is-testing">Needs testing</li>
+        </ul>
+
+        <h3 class="status-title">What works</h3>
+        <div class="board">
+          <div>
+            <h4>Display and system</h4>
+            <ul class="mark is-works">
+              <li>Boot, in about a minute and a half</li>
+              <li>WQHD AMOLED display with GPU acceleration, brightness</li>
+              <li>Touch</li>
+              <li>All six CPU cores</li>
+              <li>Bootloader menu on screen: fastboot shows the lk2nd menu (Continue, Reboot, Recovery, Bootloader, Power off), volume keys to move and the power key to select. It comes with the installer</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Network and connections</h4>
+            <ul class="mark is-works">
+              <li>Wi-Fi (QCA6174)</li>
+              <li>SIM, LTE data and sending SMS, tested with one SIM</li>
+              <li>Outgoing calls over 3G: the other side hears you</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Camera and sensors</h4>
+            <ul class="mark is-works">
+              <li>Rear and front camera</li>
+              <li>Accelerometer, light and proximity send data; gyroscope, magnetometer and barometer are listed</li>
+            </ul>
+          </div>
+          <div>
+            <h4>USB-C and charging</h4>
+            <ul class="mark is-works">
+              <li>ADB, charging from a PC</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callouts">
+          <div class="callout">
+            <h3 class="status-title">Waiting for your reports</h3>
+            <p>Most of this works on the 950 XL with the same code, but nobody has tried it on a Lumia 950 yet.</p>
+            <ul class="mark is-testing">
+              <li>Incoming calls and SMS, the loudspeaker in a call</li>
+              <li>Headphones and Bluetooth audio. Bluetooth and NFC turn on, nothing has been paired or read yet</li>
+              <li>GPS fix</li>
+              <li>Flashlight (it lights up from TWRP), video recording, camera button</li>
+              <li>MicroSD cards</li>
+              <li>USB-C adapters, docks and video out</li>
+              <li>Wall chargers and Qi wireless charging</li>
+              <li>Double tap to wake, always-on display</li>
+              <li>Google apps</li>
+              <li>The dual SIM RM-1118</li>
+              <li>Deep sleep and battery life</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <h3 class="status-title">Not working yet</h3>
+            <ul class="mark is-broken">
+              <li>Calls: no sound from the earpiece in the one call made so far, cause not known yet</li>
+              <li>VoLTE: Iliad refuses the registration, so calls go over 3G. No other carrier tried</li>
+              <li>Iris Unlock recognition, as on the 950 XL</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- install ---------- -->
+
+      <section class="block" id="talkman-install" aria-labelledby="talkman-install-title">
+        <h2 id="talkman-install-title">Install</h2>
+        <p class="warning">Installing erases Windows 10 Mobile and everything on the phone. Don’t use the files of the 950 XL: the bootloader, the TWRP and the ROM are different. Read the whole guide before you start. You flash at your own risk: there is no warranty, and a mistake can leave the phone unbootable until you recover it from fastboot.</p>
+
+        <h3>With the installer (recommended)</h3>
+        <div class="prose">
+          <p>The installer is the one of the 950 XL, on its own branch: it knows both phones, checks which one is connected and stops if it is the wrong one. It installs the bootloader, the Android partitions, the TWRP, the modem and the ROM. On a Lumia 950 it has been used once, from Linux and one step at a time: its <a href="https://github.com/giannoccarol/installer-cityman-a16/blob/talkman/README.md">README</a> has those steps, with the bootloader tried in RAM before it is written.</p>
+          <p>You need:</p>
+          <ul>
+            <li>A Windows 10 or 11 PC</li>
+            <li><a href="https://github.com/ReneLergner/WPinternals">WPInternals</a>, for a first install from Windows 10 Mobile</li>
+            <li>Android SDK Platform Tools (adb and fastboot), in your PATH or in a <code>platform-tools</code> folder next to the installer. If they are missing, the installer offers to download them</li>
+            <li>The Google USB driver, installed system-wide</li>
+            <li>The battery above 50% and a good USB cable</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table class="modes">
+            <caption class="visually-hidden">Installer modes</caption>
+            <thead>
+              <tr><th scope="col">Mode</th><th scope="col">Start from</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Full</th>
+                <td>Windows 10 Mobile, unlocked with WPInternals and in mass storage mode</td>
+                <td>Erases Windows. Before that it saves the partitions with the IMEI, the MAC addresses and the calibration of the phone to the PC: keep that backup.</td>
+              </tr>
+              <tr>
+                <th scope="row">Clean</th>
+                <td>LK, the Android partitions and the TWRP already in place</td>
+                <td>Installs the ROM and erases all data.</td>
+              </tr>
+              <tr>
+                <th scope="row">Update</th>
+                <td>This ROM</td>
+                <td>Installs a newer build and keeps your data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="steps">
+          <li>Download the installer. Put the ROM zip and its <code>SHA256SUMS</code> in <code>rom\</code>, and <code>twrp-talkman-a17.img</code> in <code>twrp\</code>.</li>
+          <li>Run <code>installer.bat</code>, choose the Lumia 950 and then Full, Clean or Update.</li>
+          <li>Follow the prompts. Every destructive step asks you to type a confirmation word, every file is checked against its SHA-256 before it’s written, and the run is logged in <code>logs\</code>.</li>
+          <li>Wait for the first boot: it takes several minutes.</li>
+        </ol>
+
+        <h3>Updating</h3>
+        <p class="prose">The next builds will show up in Settings &gt; System &gt; System updates. You can also run the installer in Update mode, or boot the TWRP and sideload a newer zip without wiping data.</p>
+
+        <h3>If it bootloops</h3>
+        <p class="prose">Get to fastboot, boot the TWRP with <code>fastboot boot twrp-talkman-a17.img</code> and flash the ROM again.</p>
+      </section>
+
+      <!-- ---------- downloads ---------- -->
+
+      <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
+        <h2 id="talkman-downloads-title">Downloads</h2>
+        <ul class="links">
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261223-talkman" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-23</a><span>GitHub release with the zip (about 1.1 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip of the talkman branch, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP for Android 17</a><span><code>twrp-talkman-a17.img</code>, only for the Lumia 950</span></li>
+        </ul>
+      </section>
+
+      <!-- ---------- hardware ---------- -->
+
+      <section class="block" id="talkman-hardware" aria-labelledby="talkman-hardware-title">
+        <h2 id="talkman-hardware-title">Hardware</h2>
+        <dl class="specs">
+          <dt>Chip</dt><dd>Qualcomm Snapdragon 808 (MSM8992), two Cortex-A57 cores at 1.8 GHz and four Cortex-A53 cores at 1.4 GHz</dd>
+          <dt>Graphics</dt><dd>Adreno 418</dd>
+          <dt>Memory</dt><dd>3 GB LPDDR3 RAM</dd>
+          <dt>Storage</dt><dd>32 GB, microSD slot</dd>
+          <dt>Display</dt><dd>5.2 inch AMOLED, 1440 × 2560, 564 ppi</dd>
+          <dt>Rear camera</dt><dd>20 MP PureView, 1/2.4 inch sensor, f/1.9, optical image stabilisation, triple LED flash</dd>
+          <dt>Front camera</dt><dd>5 MP, f/2.4, 1080p video</dd>
+          <dt>Iris scanner</dt><dd>Near-infrared camera with its own IR LED</dd>
+          <dt>Battery</dt><dd>3000 mAh, removable, Qi wireless charging</dd>
+          <dt>Connections</dt><dd>LTE, Wi-Fi 802.11ac, Bluetooth 4.1, NFC, USB-C</dd>
+        </dl>
+        <p class="specs-source">From <a href="https://web.archive.org/web/20151203175523/http://www.microsoft.com/en/mobile/phone/lumia950/specifications/">Microsoft’s specifications</a> (archived copy) and <a href="https://en.wikipedia.org/wiki/Microsoft_Lumia_950">Wikipedia</a>.</p>
+      </section>
+
+      <!-- ---------- sources ---------- -->
+
+      <section class="block" id="talkman-sources" aria-labelledby="talkman-sources-title">
+        <h2 id="talkman-sources-title">Sources</h2>
+        <ul class="links">
+          <li><a href="https://github.com/giannoccarol/android_kernel_mmo_msm8994/tree/lineage-24-cityman">Kernel</a><span>MMO msm8994 kernel, lineage-24-cityman branch, shared with the 950 XL</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/tree/lineage-24-talkman">Device tree</a><span>lineage-24-talkman branch</span></li>
+          <li><a href="https://github.com/giannoccarol/android_vendor_msft_talkman/tree/lineage-24-talkman">Vendor</a><span>lineage-24-talkman branch</span></li>
+          <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-24-cityman/lineageos-24">Local manifest and patches</a><span>Everything you need on top of LineageOS 24.0 to build it</span></li>
+          <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts/tree/lineage-24-cityman">CitymanParts</a><span>Performance profiles, lineage-24-cityman branch</span></li>
+          <li><a href="https://github.com/krazey/ims">krazey/ims</a><span>IMS stack for VoLTE, with a patch in the local manifest</span></li>
+          <li><a href="https://github.com/giannoccarol/lk2nd-cityman/tree/talkman">lk1st</a><span>lk2nd, talkman branch, with the Lumia 950 panel driver</span></li>
+          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Installer</a><span>talkman branch, with the LK it installs</span></li>
+        </ul>
+      </section>
+
+      <!-- ---------- credits ---------- -->
+
+      <section class="block" id="talkman-credits" aria-labelledby="talkman-credits-title">
+        <h2 id="talkman-credits-title">Credits</h2>
+        <p class="prose">This build stands on the work of many people. Thank you all.</p>
+        <ul class="credits">
+          <li><strong>Android4Lumia950</strong> (djokcho, EpicLPer, sonic011gamer, j0sh1x and the community): the Lumia 950 Android port this ROM comes from, with its device and vendor trees, the MMO kernel, the installer and the TWRP.</li>
+          <li><strong>sonic011gamer</strong> (snaccy): the first Lumia 950 port on the Nexus 5X base, the Lumia 950 blobs with the MSM8992 audio and video firmware, the kernel device tree of both phones, the partition and provisioning scripts of the installer, the Lumia 950 TWRP image.</li>
+          <li><strong>djokcho</strong>: maintainer of the talkman trees, the lk2nd port and the panel device tree the bootloader starts from, flashlight, USB and charging fixes, the TWRP device tree.</li>
+          <li><strong>EpicLPer</strong>: the sensors HAL and the I2C buses of the sensors, NFC configuration, magnetometer and gyroscope calibration, GNSS fix, TAS2552/3 amplifier driver port.</li>
+          <li><strong>hraj9258</strong> (Himanshu Raj): microSD card detect, battery ID and camera wiring measured on the Lumia 950, the Hill LED flash driver and library, rear camera tuning and lens actuator driver, camera clock research.</li>
+          <li><strong>archienz</strong>: Lumia 950 rear camera measurements (CSI lane map, 24 MHz MCLK, CCI layout), the Lumia 950 Wi-Fi calibration file, radio notes.</li>
+          <li><strong>hiru</strong>, <strong>razorloves</strong>, <strong>Kevin F. Haggerty</strong>, <strong>ReallySnow</strong> and the LineageOS maintainers of the Nexus 5X (bullhead), <strong>Google</strong> and <strong>LG</strong>: the MSM8992 tree and blobs the port started from, its camera files, CPU settings and power profile.</li>
+          <li><strong>shadowofleaf96</strong>: cityman device trees, TAS2553 speaker amplifier and Quaternary MI2S audio, call routing.</li>
+          <li><strong>davigamer987</strong>: the MSM8994 display, audio and media HALs, the OnePlus 2 Android 16 tree used as a reference (radio wrapper integration, Wi-Fi HAL setup, blob patching approach), and the OnePlus 2 perfd blobs.</li>
+          <li><strong>mukul2259</strong> and <strong>LineageOS-OP2</strong>: OnePlus 2 performance and scheduler tuning.</li>
+          <li><strong>Yaroslav Zviezda</strong> (acroreiser): the LineageOS IRadio 1.4 wrapper and RadioConfig for legacy Qualcomm devices, and the eBPF series for 3.10 kernels.</li>
+          <li><strong>Samsung</strong> (sdFAT) and <strong>Park Ju Hyung</strong> (arter97, exfat-linux): the exFAT driver in the Android 17 kernel.</li>
+          <li><strong>Pierre-Hugues Husson</strong> (phhusson): the open-source IMS stack used for VoLTE; <strong>krazey</strong>: its LineageOS 23 fork; <strong>amikhasenko</strong> (rnnoise) and <strong>ewan-xu</strong> (AEC3): its audio parts.</li>
+          <li><strong>Ultra-Legacy-Hippeastrum</strong> (acroreiser, Lost-Entrepreneur439, and the authors of the patches they carry: phh, Adithya R, Roman Stratiienko, davigamer987): legacy_support_patches and the legacy QCOM sepolicy for Android 16 and 17 on old kernels.</li>
+          <li><strong>GuaiYiHu</strong> and <strong>xiaomi-classic-dev</strong>: BPF backports for 3.x kernels (leo, libra), including the networking objects Android 17 selects, and their LineageOS 24.0 msm8994 trees, a reference for Android 17.</li>
+          <li><strong>ximi-libra-test</strong> (backslashxx, rik0612c and contributors): the Xiaomi Mi 4c (MSM8992) LineageOS 20 tree, the model for the layout of this one and for the Bluetooth settings.</li>
+          <li><strong>LineageOS-UL</strong>: the msm8992 audio HAL and the msm8994 GPS HAL.</li>
+          <li><strong>LineageOS</strong> and <strong>TheMuppets</strong>: the base system and the reference vendor trees.</li>
+          <li><strong>The Android Open Source Project</strong>: the Nexus 6P and Nexus 5X power profile values used for the battery usage estimates.</li>
+          <li><strong>TeamWin</strong>: TWRP.</li>
+          <li><strong>René Lergner</strong>: WPInternals.</li>
+          <li><strong>msm8916-mainline</strong> (Stephan Gerhold and contributors): lk2nd (lk1st); <strong>Android4Lumia950</strong>: the lk2nd fork the Lumia 950 LK is built from. The panel driver follows Qualcomm’s LK display code for the MSM8994 reference phones.</li>
+          <li><strong>Bingxing Wang</strong> (imbushuo) and <strong>Pete Batard</strong>: <a href="https://github.com/imbushuo/boot-shim">boot-shim</a>, which starts the bootloader from the Windows boot manager.</li>
+          <li><strong>Konrad Dybcio</strong> and the <strong>WOA-Project</strong>: Lumia 950 and 950 XL hardware documentation in the mainline and WOA kernels.</li>
+          <li><strong>Bingxing Wang</strong> (imbushuo) and <strong>Gustave Monce</strong> (gus33), WOA-Project: <a href="https://github.com/WOA-Project/Ice5Lp2k">Ice5Lp2k</a>, the UC120 USB-C PHY driver. <strong>Googulator</strong>: <a href="https://github.com/WOA-Project/LumiaUSBC">LumiaUSBC</a>, UC120 register access and mux pins. The <strong>LumiaWoA</strong> authors: the rebuilt mux driver.</li>
+          <li><strong>Aleksandar Jovanovic</strong>: testing on the 950 XL of what the two phones share: the installer, the USB-C docks, GPS and dual SIM.</li>
+          <li><strong>Microsoft</strong> and <strong>Qualcomm</strong>: the Windows Phone drivers of the two Lumias, the reference for the camera calibration, the battery charging limits, USB-C power delivery and the DisplayPort bridge.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>These are unofficial builds, not affiliated with or endorsed by LineageOS, Microsoft or Nokia.</p>
+    <p>Set in Fira Sans by Erik Spiekermann, Ralph du Carrois and the Carrois team, under the SIL Open Font License. No cookies: visits are counted anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>.</p>
+  </footer>
+</body>
+</html>
