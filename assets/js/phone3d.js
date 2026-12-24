@@ -11,9 +11,9 @@
   const PHONES = {
     // model: a real 3D model, packed by tools/phone-model.py: sizes, shapes, colours and materials are in the file.
     // tone: a little darker and more contrast: deep black, brighter logo and camera ring
-    "lumia-950-xl": { model: "lumia-950-xl.bin", tone: [0.85, 1.3, 0.3] },
-    "lumia-950": { model: "lumia-950.bin", tone: [0.85, 1.3, 0.3] },
-    "blackberry-classic": { model: "blackberry-classic.bin", tone: [0.85, 1.3, 0.3] },
+    "lumia-950-xl": { model: "lumia-950-xl.bin?v=697404edd2", tone: [0.85, 1.3, 0.3] },
+    "lumia-950": { model: "lumia-950.bin?v=63a960e88e", tone: [0.85, 1.3, 0.3] },
+    "blackberry-classic": { model: "blackberry-classic.bin?v=62d0811cd4", tone: [0.85, 1.3, 0.3] },
     // front: picture of the front in 3d/ (tools/phone-textures.py); camera: raised disc on the back, centre
     // and radius as fractions of the back photo, height in mm; keys: on the right side, top and bottom as
     // fractions of the height
@@ -28,7 +28,7 @@
         glass: 2.6
       },
       screen: [16.6, 15.7, 5.9], side: [0.86, 0.84, 0.3], metal: false, gloss: 0.6,
-      front: "lumia-1520-front.webp",
+      front: "lumia-1520-front.webp?v=dcef6fbc73",
       camera: { u: 0.4962, v: 0.2428, r: 0.103, height: 1.6 },
       keys: [[0.2428, 0.3840], [0.4679, 0.5390], [0.7532, 0.8243]], keyColor: [0.73, 0.71, 0.65]
     },
@@ -45,7 +45,7 @@
       },
       screen: [8.9, 16.0, 5.2], side: [0.72, 0.72, 0.73], metal: true, gloss: 0.5,
       cover: [0.93, 0.39, 0.18],
-      front: "lumia-930-front.webp",
+      front: "lumia-930-front.webp?v=7ba4d90a80",
       // volume, power, camera
       keys: [[0.209, 0.360], [0.442, 0.500], [0.686, 0.756]], keyColor: [0.85, 0.85, 0.86], keyBand: [3.1, 2.2]
     }
@@ -547,26 +547,20 @@
       loadModel(new URL("3d/" + cfg.model, base).href).then(run, function () {});
       return;
     }
-    // the back is always the full-size photo, also where the page shows a smaller copy
-    const photoSrc = new URL(img.dataset.phone + ".webp", base).href;
-    let photo = img;
-    if (photoSrc !== base) {
-      photo = new Image();
-      photo.src = photoSrc;
-    }
+    // the back is the photo of the page itself: with data-phone it is always the full-size one
     let picture = null;
     if (cfg.front) {
       picture = new Image();
       picture.src = new URL("3d/" + cfg.front, base).href;
     }
-    Promise.all([load(photo), picture ? load(picture).catch(function () { picture = null; }) : null])
+    Promise.all([load(img), picture ? load(picture).catch(function () { picture = null; }) : null])
       .then(function () { run(null); }, function () {});
 
     // model: the unpacked file of a phone that has one, null when the body is built around the photo
     function run(model) {
       const wide = model && model.index.BYTES_PER_ELEMENT > 2; // more vertices than 16 bits can number
       if (wide && !gl.getExtension("OES_element_index_uint")) return;
-      const mesh = model || buildMesh(cfg, photo.naturalWidth / photo.naturalHeight);
+      const mesh = model || buildMesh(cfg, img.naturalWidth / img.naturalHeight);
       function shader(type, src) {
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);
@@ -611,7 +605,7 @@
         gl.uniform3fv(u.uColor, list(0));
         gl.uniform3fv(u.uSurface, list(3));
       } else {
-        texture(gl, backCanvas(photo), 0);
+        texture(gl, backCanvas(img), 0);
         texture(gl, frontCanvas(cfg, picture), 1);
         gl.uniform1i(u.uBack, 0);
         gl.uniform1i(u.uFront, 1);
