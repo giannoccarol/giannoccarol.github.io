@@ -1600,7 +1600,8 @@ pre code {
 }
 
 .device {
-  padding: clamp(3rem, 7vw, 5rem) 0 0;
+  --air: clamp(3rem, 7vw, 5rem);
+  padding: var(--air) 0 0;
 }
 
 .device__name {
@@ -1646,15 +1647,23 @@ pre code {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 1.5rem 2rem;
   align-items: center;
+  margin-top: calc(2.25rem - var(--air));
 }
 
-/* The phone sits in the middle of the free space next to the title, the
-   intro text and the buttons. */
+/* the 3D phone has room around it to turn: the links next to it stay on top of that room */
+.rom-nav,
+.device-hero > :first-child {
+  position: relative;
+  z-index: 1;
+}
+
+/* The phone stands next to the text, from just under the tabs to the foot of the window. In a low window it keeps its
+   size and goes past the foot; in a narrow one its column sets the size. */
 .device-hero__phone {
   position: relative;
   justify-self: center;
-  height: clamp(12rem, 30vw, 26rem);
-  margin-block: clamp(0.5rem, 1.5vw, 1rem);
+  height: min(32rem, 52vw);
+  height: min(max(100svh - 17rem, 32rem), 52vw, 46rem);
 }
 
 .device-hero__photo {
@@ -1676,8 +1685,8 @@ img.is-replaced {
 
 .device-hero__3d {
   position: absolute;
-  left: -40%;
-  width: 180%;
+  left: -20%;
+  width: 140%;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -1698,12 +1707,13 @@ img.is-replaced {
 @media (max-width: 44rem) {
   .device-hero {
     grid-template-columns: minmax(0, 1fr);
+    margin-top: calc(1.75rem - var(--air));
   }
 
   .device-hero__phone {
     grid-row: 1;
-    height: 13rem;
-    margin-block: 1rem;
+    height: 17rem;
+    height: clamp(14rem, 36svh, 20rem);
   }
 }
 
