@@ -938,6 +938,7 @@ pre code {
 
 .mosaic__tile:hover,
 .mosaic__tile:focus-within,
+.mosaic__tile.is-leaving,
 .mosaic__tile.is-front {
   --tile-bg: var(--accent);
   --tile-fg: var(--on-accent);
@@ -952,6 +953,7 @@ pre code {
 /* an orange phone does not show on orange */
 .mosaic__tile.on-ink.is-front,
 .mosaic__tile.on-ink:hover,
+.mosaic__tile.on-ink.is-leaving,
 .mosaic__tile.on-ink:focus-within {
   --tile-bg: var(--ink);
   --tile-fg: var(--paper);
@@ -1336,6 +1338,69 @@ pre code {
   50% { opacity: 0.25; }
 }
 
+/* ---------- from the tile of a phone to its page (assets/js/passage.js) ----------
+   A view transition between the two pages. The script moves the snapshots; here are their names, and the browser's own
+   fades switched off. */
+.is-leaving {
+  view-transition-name: tile;
+  transform: none !important; /* a tile leans under the pointer: it opens straight */
+}
+.mosaic:has(.is-leaving) .mosaic__bar { /* the tiles stay where they are while the page is on its way */
+  animation-play-state: paused;
+}
+.is-leaving .mosaic__name,
+.device__number {
+  view-transition-name: number;
+}
+.is-leaving .mosaic__back,
+.is-arriving .device-hero__phone {
+  view-transition-name: phone;
+}
+
+/* the box of the number has the shape it has in the tile, without moving the title */
+.device__number {
+  display: inline-block;
+  line-height: 0.75;
+}
+
+.is-arriving::view-transition-group(*) {
+  transform-origin: 0 0;
+}
+.is-arriving::view-transition-old(*),
+.is-arriving::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.is-arriving::view-transition-group(tile) {
+  z-index: 1;
+  background: var(--accent);
+}
+.is-passing::view-transition-group(tile) {
+  width: 100%;
+  height: 100%;
+}
+.is-arriving-ink::view-transition-group(tile) {
+  background: var(--ink);
+}
+.is-arriving::view-transition-old(tile) {
+  width: 100%;
+  height: 100%;
+}
+.is-arriving::view-transition-group(number) {
+  z-index: 2;
+}
+.is-arriving::view-transition-image-pair(number) {
+  isolation: isolate;
+}
+.is-arriving::view-transition-old(number),
+.is-arriving::view-transition-new(number) {
+  inset-block: auto 0; /* the two boxes agree at the foot of the letters */
+  mix-blend-mode: plus-lighter;
+}
+.is-arriving::view-transition-group(phone) {
+  z-index: 3;
+}
+
 .contact {
   list-style: none;
   padding: 0;
@@ -1585,10 +1650,17 @@ pre code {
 
 /* The phone sits in the middle of the free space next to the title, the
    intro text and the buttons. */
-.device-hero__photo {
+.device-hero__phone {
+  position: relative;
   justify-self: center;
-  width: auto;
   height: clamp(12rem, 30vw, 26rem);
+  margin-block: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.device-hero__photo {
+  display: block;
+  width: auto;
+  height: 100%;
 }
 
 .device-hero .prose,
@@ -1596,18 +1668,27 @@ pre code {
   margin-top: 1.5rem;
 }
 
-/* the 3D model (phone3d.js) takes the photo's place; the photo stays for browsers without WebGL */
+/* the 3D model (phone3d.js) appears exactly over the photo, with room around it to turn; the photo stays for browsers
+   without WebGL */
 img.is-replaced {
-  display: none;
+  visibility: hidden;
 }
 
 .device-hero__3d {
-  justify-self: center;
-  height: clamp(13rem, 33vw, 28rem);
-  aspect-ratio: 3 / 4;
+  position: absolute;
+  left: -40%;
+  width: 180%;
   cursor: grab;
   touch-action: pan-y;
-  outline-offset: 4px;
+}
+
+.device-hero__3d:focus-visible {
+  outline: none;
+}
+
+.device-hero__phone:has(.device-hero__3d:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
 }
 
 .device-hero__3d.is-dragging {
@@ -1619,14 +1700,10 @@ img.is-replaced {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .device-hero__photo {
+  .device-hero__phone {
     grid-row: 1;
     height: 13rem;
-  }
-
-  .device-hero__3d {
-    grid-row: 1;
-    height: 15rem;
+    margin-block: 1rem;
   }
 }
 

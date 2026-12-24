@@ -1,17 +1,27 @@
-// The phone in the header of each phone page, and in the big tile of the home page mosaic, as a 3D model. In the
-// header it turns slowly by itself and follows a drag. Hand-written WebGL, no library. Every phone has a model of its
-// own, packed by tools/phone-model.py: sizes, shapes, colours and materials are in the file. Its photo in the page is a
-// picture of the model (tools/phone-still.html), and without WebGL it simply stays where it is.
+// The phone in the header of each phone page, and in the big tile of the home page mosaic, as a 3D model. It appears
+// over its photo, comes round and starts up: the boot animation of its LineageOS, then its own screen. In the header it
+// also follows a drag. Hand-written WebGL, no library. Every phone has a model of its own, packed by
+// tools/phone-model.py: sizes, shapes, colours and materials are in the file. Its photo in the page is a picture of the
+// model (tools/phone-still.html), and without WebGL it simply stays where it is.
 (function () {
   // tone: exposure, contrast and contrast pivot of the final colour. The black phones are a little darker and more
-  // contrasted: deep black, brighter logo and camera ring
+  // contrasted: deep black, brighter logo and camera ring.
+  // boot and screen: what the screen shows, made by tools/phone-screens.py from the LineageOS sources and from
+  // screenshots. The two Lumias with Android 11 end on the first screen of a new installation: the upper part of it is
+  // blank, and the big tile of the home page shows only that, so there the logo stays
   const PHONES = {
-    "lumia-950-xl": { model: "lumia-950-xl.bin?v=697404edd2", tone: [0.85, 1.3, 0.3] },
-    "lumia-950": { model: "lumia-950.bin?v=63a960e88e", tone: [0.85, 1.3, 0.3] },
-    "lumia-1520": { model: "lumia-1520.bin?v=cf2878219c", tone: [1, 1, 0.5] },
-    "lumia-930": { model: "lumia-930.bin?v=be33ca37dd", tone: [1, 1, 0.5] },
-    "blackberry-classic": { model: "blackberry-classic.bin?v=62d0811cd4", tone: [0.85, 1.3, 0.3] }
+    "lumia-950-xl": { model: "lumia-950-xl.bin?v=697404edd2", tone: [0.85, 1.3, 0.3], boot: "boot-24.webp?v=8587271c44", screen: "screen-lumia-950-xl.webp?v=6b56e68253" },
+    "lumia-950": { model: "lumia-950.bin?v=63a960e88e", tone: [0.85, 1.3, 0.3], boot: "boot-24.webp?v=8587271c44", screen: "screen-lumia-950.webp?v=d784c9615a" },
+    "lumia-1520": { model: "lumia-1520.bin?v=cf2878219c", tone: [1, 1, 0.5], boot: "boot-18.webp?v=eeab9a48f5", screen: "screen-first-start.webp?v=58d6606830", logoStays: true },
+    "lumia-930": { model: "lumia-930.bin?v=be33ca37dd", tone: [1, 1, 0.5], boot: "boot-18.webp?v=eeab9a48f5", screen: "screen-first-start.webp?v=58d6606830", logoStays: true },
+    "blackberry-classic": { model: "blackberry-classic.bin?v=62d0811cd4", tone: [0.85, 1.3, 0.3], boot: "boot-18.webp?v=eeab9a48f5", screen: "screen-blackberry-classic.webp?v=416e4a21e8" }
   };
+  // the frames of a boot animation, one after the other in one picture. wide: how much of the screen's width they take
+  const BOOT = {
+    "boot-24.webp?v=8587271c44": { columns: 12, rows: 8, count: 96, wide: 0.2815, shape: 0.7149 },
+    "boot-18.webp?v=eeab9a48f5": { columns: 12, rows: 10, count: 111, wide: 0.3877, shape: 0.5605 }
+  };
+  const FPS = 30, STILL = 0.8, FADE = 0.35; // frames a second; then the finished logo stays, and gives way to the screen
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -30,6 +40,7 @@
   function rotateY(t) { const c = Math.cos(t), s = Math.sin(t); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; }
   function rotateX(t) { const c = Math.cos(t), s = Math.sin(t); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; }
   function translate(x, y, z) { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]; }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; }
 
   // ---------- shaders ----------
   // Each part of the model has its colour, and says how metallic and how rough it is.
@@ -56,6 +67,10 @@
     "#endif",
     "varying vec3 vPos; varying vec3 vNor; varying vec3 vAt; varying vec3 vAcross; varying vec3 vUp; varying vec3 vColor; varying vec3 vSurface;",
     "uniform vec3 uEye; uniform vec3 uAccent; uniform vec3 uTone; uniform vec4 uScreen; uniform vec4 uLens; uniform vec2 uLathe; uniform float uPixel;",
+    // the lit screen: the frames of the boot animation, the picture that follows, which frame it is, how much of the
+    // screen it takes and how high it is, and (uLit) the light of the screen, how far the picture has come, how much the
+    // glass still mirrors
+    "uniform sampler2D uBoot; uniform sampler2D uPicture; uniform vec4 uFrame; uniform vec3 uLogo; uniform vec3 uLit;",
     // a studio around the phone: dark floor, a soft box above, two tall strips at the sides. soft: a rough surface sees
     // it blurred
     "vec3 studio(vec3 r, float soft) {",
@@ -71,13 +86,16 @@
     "  float metal = vSurface.x, rough = vSurface.y, kind = vSurface.z;",
     "  float rubber = step(4.5, kind), pane = step(3.5, kind) - rubber, lathe = step(2.5, kind) - pane - rubber;",
     "  float glass = step(0.5, kind) - lathe - rubber, polish = 1.0 - rough;",
-    "  vec3 base = pow(vColor, vec3(2.2));",
-    "  if (kind > 1.5 && kind < 2.5) {", // the screen is off: dark glass, a little darker towards the bottom
+    "  vec3 base = pow(vColor, vec3(2.2)), lit = vec3(0.0);",
+    "  if (kind > 1.5 && kind < 2.5) {", // the screen: when it is off, dark glass, a little darker towards the bottom
     "    vec2 q = (vAt.xy - uScreen.xy) / uScreen.zw;",
     "    float down = 0.5 - q.y * 0.5;",
     "    base = pow(mix(vec3(0.040, 0.043, 0.063), vec3(0.012, 0.012, 0.016), down), vec3(2.2));",
     "    float d = (q.x + 1.0) * 0.36 + down * 0.42;", // a soft diagonal sheen, so the screen never reads as a flat black block
     "    base += 0.010 * smoothstep(0.12, 0.62, d) * (1.0 - smoothstep(0.62, 0.74, d));",
+    "    vec2 b = (q - vec2(0.0, uLogo.z)) / uLogo.xy;",
+    "    if (max(abs(b.x), abs(b.y)) < 0.99) lit = texture2D(uBoot, uFrame.xy + (vec2(b.x, -b.y) * 0.5 + 0.5) * uFrame.zw).rgb;",
+    "    lit = mix(lit, texture2D(uPicture, vec2(q.x, -q.y) * 0.5 + 0.5).rgb, uLit.y) * uLit.x;",
     "  }",
     "  if (pane > 0.5) {", // the flat glass over the camera mirrors a light panel, which slides as the phone turns
     "    vec2 q = (vAt.xy - uLens.xy) / uLens.zw;",
@@ -112,7 +130,7 @@
     "  float d4 = max(dot(N, normalize(vec3(0.25, -0.9, 0.35))), 0.0);", // a little light from below, for the edge with the USB port
     "  vec3 diffuse = base * (0.16 + 0.8 * d1 + 0.32 * d2 + 0.22 * d3 + 0.45 * d4);",
     "  vec3 tint = mix(vec3(1.0), base, metal);",
-    "  float mirror = mix(mix(fres, 0.8, metal), 0.12 + 0.88 * fres, glass);",
+    "  float mirror = mix(mix(fres, 0.8, metal), (0.12 + 0.88 * fres) * uLit.z, glass);",
     "  vec3 col = diffuse * (1.0 - 0.45 * metal) + tint * s * spec + env * tint * refl * mirror;",
     "  if (lathe > 0.5) {", // fine circular grooves: each point reflects a fan of the studio, away from the middle
     "    vec3 out1 = normalize(vAcross * (vAt.x - uLathe.x) + vUp * (vAt.y - uLathe.y));", // away from the middle of the ring
@@ -127,6 +145,7 @@
     "  col += uAccent * pow(1.0 - ndv, 3.0) * d3 * seen * 0.1;",
     "  vec3 c = pow(col * uTone.x, vec3(1.0 / 2.2));",
     "  c = clamp((c - uTone.z) * uTone.y + uTone.z, 0.0, 1.0);",
+    "  c = 1.0 - (1.0 - c) * (1.0 - lit);", // the glass still shines a little over what the screen shows
     "  gl_FragColor = vec4(c, 1.0);",
     "}"
   ].join("\n");
@@ -163,21 +182,42 @@
     }).then(unpack);
   }
 
+  // the two shaders as one program. Where the browser can, they are built aside and the page goes on moving
+  function build(gl, vs, fs) {
+    const aside = gl.getExtension("KHR_parallel_shader_compile"), prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
+      const sh = gl.createShader(s[0]);
+      gl.shaderSource(sh, s[1]);
+      gl.compileShader(sh);
+      gl.attachShader(prog, sh);
+    });
+    gl.linkProgram(prog);
+    return new Promise(function (done, fail) {
+      (function look() {
+        if (aside && !gl.isContextLost() && !gl.getProgramParameter(prog, aside.COMPLETION_STATUS_KHR)) setTimeout(look, 10);
+        else if (gl.getProgramParameter(prog, gl.LINK_STATUS)) done(prog);
+        else fail(new Error("the shaders do not build"));
+      })();
+    });
+  }
+
+  // without its pictures a phone keeps the screen off
+  function loadPicture(url) {
+    if (!("createImageBitmap" in window)) return Promise.resolve(null);
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then(createImageBitmap).catch(function () { return null; });
+  }
+
   // ---------- the big tile of the home page mosaic (data-phone-mode="front") ----------
   // mosaic.js sends "phone-turn" to the photo when its tile is in front and "phone-rest" when it leaves. The model
-  // appears exactly over the photo, turns to show the screen, waits, and turns back. It is made at the first turn.
-  const TURN = { rest: 0.3, half: 1.7, look: 1.3, end: 2.6 }; // seconds; one round trip fits in the time of the bar
+  // appears exactly over the photo, comes round, starts up and stays so; when the tile leaves it turns its back again and
+  // the photo returns. It is made at the first turn. Everything has to fit in the time of the bar, so it starts up faster.
+  const TURN = { rest: 0.15, half: 1.15, back: 0.75, haste: 1.35 }; // seconds, and how many times faster
   function pose(t) {
-    const ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; };
-    t %= TURN.rest + TURN.half * 2 + TURN.look + TURN.end;
     t -= TURN.rest;
-    if (t < 0) return 0;
-    if (t < TURN.half) return ease(t / TURN.half) * Math.PI;
-    t -= TURN.half;
-    if (t < TURN.look) return Math.PI + 0.16 * Math.sin(t / TURN.look * 2 * Math.PI);
-    t -= TURN.look;
-    if (t < TURN.half) return Math.PI + ease(t / TURN.half) * Math.PI;
-    return 0;
+    return ease(t / TURN.half) * Math.PI + (t > TURN.half ? 0.1 * Math.sin((t - TURN.half) * 0.9) : 0);
   }
   function inFront(img) {
     let asked = false, model = null, making = false;
@@ -196,6 +236,9 @@
       asked = false;
       if (model) model.rest();
     });
+    img.addEventListener("phone-stand", function (e) { // passage.js asks how it stands
+      if (model) Object.assign(e.detail, model.stand());
+    });
   }
 
   // ---------- one viewer per photo marked with data-phone ----------
@@ -207,25 +250,16 @@
     const gl = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
 
-    loadModel(new URL("3d/" + cfg.model, img.currentSrc || img.src).href).then(run, function () {});
+    const file = function (name) { return new URL("3d/" + name, img.currentSrc || img.src).href; };
+    Promise.all([loadModel(file(cfg.model)), loadPicture(file(cfg.boot)), loadPicture(file(cfg.screen))]).then(function (all) {
+      return build(gl, VS.replace(/MATERIALS/g, all[0].head.materials.length), FS).then(function (prog) {
+        run(prog, all[0], all[1], all[2]);
+      });
+    }).catch(function () {});
 
-    function run(model) {
+    function run(prog, model, bootPicture, screenPicture) {
       const wide = model.index.BYTES_PER_ELEMENT > 2; // more vertices than 16 bits can number
       if (wide && !gl.getExtension("OES_element_index_uint")) return;
-      function shader(type, src) {
-        const sh = gl.createShader(type);
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-      }
-      const vs = shader(gl.VERTEX_SHADER, VS.replace(/MATERIALS/g, model.head.materials.length));
-      const fs = shader(gl.FRAGMENT_SHADER, FS);
-      if (!vs || !fs) return;
-      const prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
       gl.useProgram(prog);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -239,7 +273,7 @@
       });
       const u = {};
       ["uModel", "uViewProj", "uEye", "uAccent", "uTone", "uUnit", "uSize", "uLathe", "uColor", "uSurface", "uScreen",
-        "uLens", "uPixel"].forEach(function (n) {
+        "uLens", "uPixel", "uBoot", "uPicture", "uFrame", "uLogo", "uLit"].forEach(function (n) {
         u[n] = gl.getUniformLocation(prog, n);
       });
       const list = function (from) { return [].concat.apply([], model.head.materials.map(function (m) { return m.slice(from, from + 3); })); };
@@ -255,9 +289,37 @@
       gl.enable(gl.DEPTH_TEST);
       gl.clearColor(0, 0, 0, 0);
 
+      // ---------- the screen ----------
+      [bootPicture, screenPicture].forEach(function (picture, unit) {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, unit && picture ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+        if (picture) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
+        else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3));
+        if (unit && picture) { // the screen is a power of two: smaller copies of it, so it stays clean while it turns
+          gl.generateMipmap(gl.TEXTURE_2D);
+          const more = gl.getExtension("EXT_texture_filter_anisotropic");
+          if (more) gl.texParameterf(gl.TEXTURE_2D, more.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+        }
+      });
+      const boot = BOOT[cfg.boot], works = Boolean(bootPicture && screenPicture), started = boot.count / FPS + STILL + FADE;
+      gl.uniform1i(u.uBoot, 0);
+      gl.uniform1i(u.uPicture, 1);
+      const display = model.head.screen; // in millimetres: middle, and half of its size
+      // seconds since it was switched on (below zero it is off), its light, how far above the middle the animation is
+      const screen = { time: -1, light: 0, lift: 0 };
+      // it switches on the first time it faces the visitor, and stays on
+      function live(dt, on) {
+        if (screen.time >= 0) screen.time += dt;
+        else if (works && on && Math.cos(yaw + Math.PI) > 0.25) screen.time = 0;
+        screen.light += ((on && screen.time >= 0 ? 1 : 0) - screen.light) * (1 - Math.exp(-dt * (on ? 7 : 14)));
+      }
+
       // ---------- view ----------
       const camDist = 4.6, fov = 30 * Math.PI / 180;
-      let pitch = front ? 0 : 0.12;
+      let pitch = 0;
       let viewProj = null, ready = false;
       function resize() {
         const dpr = 2; // the models have details thinner than a pixel: always drawn at twice the size
@@ -273,34 +335,42 @@
         gl.uniform3fv(u.uEye, [0, 0, camDist]);
         gl.uniform1f(u.uPixel, Math.tan(fov / 2) * camDist * model.head.body[1] / h); // millimetres in a pixel
       }
-      let yaw = front ? 0 : reduced ? -0.6 : -0.35; // start showing the back, a little turned
+      let yaw = 0; // 0 shows the back, straight, as in the photo; half a circle shows the screen
       function draw() {
         if (!ready) return;
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        // face the back first: yaw 0 shows the front, so turn half a circle
         gl.uniformMatrix4fv(u.uModel, false, multiply(rotateX(pitch), rotateY(yaw + Math.PI)));
         gl.uniformMatrix4fv(u.uViewProj, false, viewProj);
+        const now = Math.max(0, screen.time), n = Math.min(boot.count - 1, Math.floor(now * FPS));
+        gl.uniform4f(u.uFrame, n % boot.columns / boot.columns, Math.floor(n / boot.columns) / boot.rows, 1 / boot.columns, 1 / boot.rows);
+        gl.uniform3f(u.uLogo, boot.wide, boot.wide * boot.shape * display[2] / display[3], screen.lift);
+        gl.uniform3f(u.uLit, screen.light, Math.max(0, Math.min(1, 1 - (started - now) / FADE)), 1 - 0.72 * screen.light);
         gl.drawElements(gl.TRIANGLES, model.index.length, wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
       }
 
+      // the outline of the model, seen from the camera, is as tall as the photo: this is how much taller the canvas is.
+      // The outline is not at the back face but where the rounded back edge ends.
+      const body = model.head.body;
+      const cover = Math.tan(fov / 2) * (camDist - (body[2] - 2 * model.head.rim) / body[1]);
+      canvas.style.height = cover * 100 + "%";
+      canvas.style.top = (1 - cover) * 50 + "%";
+
       let raf = 0, last = 0, visible = true;
       if (front) {
-        // the outline of the model, seen from the camera, is as tall as the photo: this is how much taller the canvas
-        // is. The outline is not at the back face but where the rounded back edge ends.
-        const body = model.head.body;
-        const cover = Math.tan(fov / 2) * (camDist - (body[2] - 2 * model.head.rim) / body[1]);
         canvas.className = "mosaic__3d";
-        canvas.style.height = cover * 100 + "%";
-        canvas.style.top = (1 - cover) * 50 + "%";
         img.after(canvas);
         ready = true;
-        let on = false, clock = 0, gone = 0;
+        let on = false, clock = 0, gone = 0, left = 0, photo = 0;
+        const tile = img.closest(".mosaic__tile");
         const step = function (now) {
           raf = 0;
-          clock += Math.min(0.05, (now - (last || now)) / 1000);
+          const dt = Math.min(0.05, (now - (last || now)) / 1000);
+          clock += dt;
           last = now;
-          yaw = pose(clock);
+          yaw = on ? pose(clock) : left + (2 * Math.PI - left) * ease(clock / TURN.back);
           pitch = 0.1 * (1 - Math.cos(yaw)) / 2;
+          live(dt * TURN.haste, on);
+          if (cfg.logoStays) screen.time = Math.min(screen.time, started - FADE);
           draw();
           if (visible && (on || now < gone)) raf = requestAnimationFrame(step);
           else last = 0;
@@ -318,19 +388,31 @@
         made({
           turn: function () {
             if (!ready) return;
+            clearTimeout(photo);
             on = true;
             clock = 0;
             yaw = pitch = 0;
+            screen.time = -1;
+            screen.light = 0;
+            if (tile) { // the tile cuts the phone: the animation goes in the middle of what shows of the screen
+              const at = img.getBoundingClientRect(), seen = (tile.getBoundingClientRect().bottom - at.top) / at.height;
+              const shows = Math.min(1, seen) * body[1] - (body[1] / 2 - display[1] - display[3]);
+              screen.lift = Math.max(0, 1 - shows / (2 * display[3]));
+            }
             resize();
             draw();
             img.parentNode.classList.add("is-turning");
             go();
           },
           rest: function () {
+            if (!on) return;
             on = false;
-            gone = performance.now() + 350; // it keeps moving while it fades
-            img.parentNode.classList.remove("is-turning");
-          }
+            left = yaw;
+            clock = 0;
+            gone = performance.now() + TURN.back * 1000 + 350; // it keeps moving while it fades
+            photo = setTimeout(function () { img.parentNode.classList.remove("is-turning"); }, left > 0.1 ? TURN.back * 1000 : 0);
+          },
+          stand: function () { return on || raf ? { yaw: yaw, time: screen.time, light: screen.light, lift: screen.lift } : null; }
         });
         return;
       }
@@ -342,37 +424,81 @@
       img.after(canvas);
       resize();
       ready = true;
+
+      // ---------- motion: it comes round to show the screen, and now and then its back again. A drag spins it; left alone,
+      // it comes round once more. It also tilts under the mouse, to show the ports, and comes back level ----------
+      const ROUND = 2 * Math.PI, LEVEL = 0.12, SCREEN = -Math.PI - 0.5, BACK = -0.35;
+      const STAY = { screen: 10, back: 3.2, turn: 1.9 }; // seconds on each side, and to go from one to the other
+      const nearest = function (angle, to) { return angle + ROUND * Math.round((to - angle) / ROUND); };
+      let speed = 0, dragging = false, loose = false, alone = 0, lastX = 0, lastY = 0, lastMove = 0;
+      let clock = 0, from = SCREEN, goal = SCREEN, began = -STAY.turn, stay = started + STAY.screen, showing = true;
+      function go(start, end) {
+        from = start;
+        goal = end;
+        began = clock;
+      }
+      function aim() { return from + (goal - from) * ease((clock - began) / STAY.turn); }
+
+      const tile = window.phoneInTile; // the visitor comes from its tile, and there it stood like this (passage.js)
+      if (reduced) {
+        yaw = SCREEN;
+        pitch = LEVEL;
+        if (works) screen.time = started;
+        screen.light = works ? 1 : 0;
+      } else if (tile) {
+        yaw = nearest(tile.yaw, SCREEN);
+        pitch = 0.1 * (1 - Math.cos(yaw)) / 2;
+        if (works) Object.assign(screen, { time: tile.time, light: tile.light, lift: tile.lift });
+      }
       draw();
       img.classList.add("is-replaced");
+      img.dispatchEvent(new Event("phone-ready"));
 
-      // ---------- motion: a slow turn; a drag spins it, and the spin settles back. It also tilts under the mouse, to show
-      // the ports, and comes back level ----------
-      const cruise = reduced ? 0 : 0.42; // radians per second
-      const level = pitch;
-      let speed = cruise, dragging = false, lastX = 0, lastY = 0, lastMove = 0;
       function frame(now) {
         raf = 0;
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
         last = now;
-        if (!dragging) {
-          speed += (cruise - speed) * (1 - Math.exp(-dt * 1.6));
+        clock += dt;
+        if (loose && !dragging) {
+          speed *= Math.exp(-dt * 1.6);
           yaw += speed * dt;
-          pitch += (level - pitch) * (1 - Math.exp(-dt * 2.2));
+          alone = Math.abs(speed) < 0.3 ? alone + dt : 0;
+          if (alone > 2.5 && !reduced) {
+            loose = false;
+            showing = true;
+            stay = STAY.turn + STAY.screen;
+            go(yaw, nearest(SCREEN, yaw));
+          }
+        } else if (!dragging && !reduced) {
+          stay -= dt;
+          if (stay < 0) {
+            showing = !showing;
+            stay = STAY.turn + (showing ? STAY.screen : STAY.back);
+            let next = nearest(showing ? SCREEN : BACK, aim());
+            if (next > aim() - 1) next -= ROUND; // always round the same way
+            go(aim(), next);
+          }
+          speed += ((aim() + Math.sin(clock * 0.6) * 0.07 - yaw) * 30 - speed * 9.4) * dt;
+          yaw += speed * dt;
         }
+        if (!dragging) pitch += (LEVEL - pitch) * (1 - Math.exp(-dt * 2.2));
+        screen.lift *= Math.exp(-dt * 9);
+        live(dt, true);
         draw();
-        if (visible && (dragging || Math.abs(speed) > 0.002 || Math.abs(pitch - level) > 0.002)) raf = requestAnimationFrame(frame);
-        else last = 0;
+        if (visible && !document.hidden && (!reduced || dragging || Math.abs(speed) > 0.002 || Math.abs(pitch - LEVEL) > 0.002)) {
+          raf = requestAnimationFrame(frame);
+        } else last = 0;
       }
       function start() {
-        if (!raf && visible) raf = requestAnimationFrame(frame);
+        if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
       }
 
       canvas.addEventListener("pointerdown", function (e) {
-        dragging = true;
+        dragging = loose = true;
         lastX = e.clientX;
         lastY = e.clientY;
         lastMove = performance.now();
-        speed = 0;
+        speed = alone = 0;
         canvas.setPointerCapture(e.pointerId);
         canvas.classList.add("is-dragging");
         start();
@@ -403,20 +529,20 @@
       canvas.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         e.preventDefault();
+        if (!loose) speed = 0;
+        loose = true;
+        alone = 0;
         speed += e.key === "ArrowLeft" ? -2.5 : 2.5;
         start();
       });
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
-          visible = entries[0].isIntersecting && !document.hidden;
+          visible = entries[0].isIntersecting;
           start();
         }).observe(canvas);
       }
-      document.addEventListener("visibilitychange", function () {
-        visible = !document.hidden;
-        start();
-      });
+      document.addEventListener("visibilitychange", start);
       if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); draw(); }).observe(canvas);
       canvas.addEventListener("webglcontextlost", function () {
         ready = false;
