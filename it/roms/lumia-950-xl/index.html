@@ -72,7 +72,7 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-2-cityman-mainline" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build 2026-12-25
             </a>
@@ -115,8 +115,8 @@
         <ul>
           <li>Il kernel è Linux 7.3 al posto del 3.10. I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati.</li>
           <li>Per tornare al kernel 3.10 serve Format Data: prima di aggiornare leggi che cosa è ancora da provare.</li>
+          <li>La terza build del giorno corregge la ricarica. Android ora vede la base Qi, e con USB Power Delivery il telefono non si collega e scollega più di continuo.</li>
           <li>Le app che non sono in memoria si aprono prima: 0,55 s invece di 0,76, la media di 12 app sullo stesso telefono. Le animazioni sono fluide come prima.</li>
-          <li>Senza SIM, o prima del suo PIN, il telefono trova una rete e mostra «Solo chiamate di emergenza».</li>
           <li>Le app di Google restano dopo l’aggiornamento. Lo zip prima le misura e, se non ci stanno, si ferma senza scrivere niente.</li>
         </ul>
       </section>
@@ -150,7 +150,7 @@
             <h4>Rete e connessioni</h4>
             <ul class="mark is-works">
               <li>Wi-Fi (QCA6174), hotspot a 2,4 e 5 GHz</li>
-              <li>SIM, dati LTE e SMS, provati con una SIM</li>
+              <li>SIM, dati LTE e SMS, provati con una SIM. Senza SIM, o prima del suo PIN, «Solo chiamate di emergenza»</li>
               <li>Fix GPS all’aperto</li>
             </ul>
           </div>
@@ -176,6 +176,7 @@
             <h4>USB-C e ricarica</h4>
             <ul class="mark is-works">
               <li>ADB, ricarica USB a 1,5 A</li>
+              <li>Ricarica Qi, fino a 900 mA</li>
               <li>Trasferimento di file e condivisione della rete con un computer</li>
             </ul>
           </div>
@@ -195,7 +196,7 @@
               <li>Il vivavoce in chiamata, operatori diversi da Iliad</li>
               <li>Doppia SIM sull’RM-1116: questo kernel non è mai girato su quel modello. L’aggiornamento dall’app lì si ferma e lascia il telefono com’è; chi vuole provarlo può installare lo zip dalla TWRP</li>
               <li>Cuffie col filo e Bluetooth</li>
-              <li>Caricatori da muro e ricarica Qi</li>
+              <li>Caricatori da muro</li>
               <li>Chiavette, tastiere, monitor HDMI e dock: un dock alimentato funziona con la build 3.10, con questo kernel non è ancora provato. Se ne usi uno tutti i giorni, aspetta</li>
               <li>Dispositivi Bluetooth, tag NFC e tasto fotocamera a due stadi: sono attivi, mai provati dal vero</li>
               <li>App di streaming come Netflix</li>
@@ -298,7 +299,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-2-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-25</a><span>Release su GitHub con lo zip (circa 1,2 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-25</a><span>Release su GitHub con lo zip (circa 1,2 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl-310">Android 17 col kernel 3.10, build 2026-12-21</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build del 13/12/2026</a><span>L’ultima build Android 16, quella che usa l’installer: lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
