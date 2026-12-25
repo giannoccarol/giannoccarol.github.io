@@ -72,9 +72,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.8-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.9-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la 0.3.8
+              Scarica la 0.3.9
             </a>
             <a class="button" href="#q20-install">Guida all’installazione</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Progetto originale: bb2droid</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima versione</dt><dd>0.3.8, 25 dicembre 2026</dd></div>
+        <div><dt>Ultima versione</dt><dd>0.3.9, 25 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test AOSP</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -112,14 +112,16 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">Novità della 0.3.8</h2>
+        <h2 id="q20-news">Novità della 0.3.9</h2>
         <ul>
-          <li>Funzionano entrambe le fotocamere, posteriore e frontale: anteprima, foto e video con l’audio nell’app fotocamera di Android, con il flash. Spazio, Invio o un clic della trackpad scattano la foto, e la trackpad su e giù fa lo zoom.</li>
-          <li>Cosa manca ancora alla fotocamera: la posteriore mette a fuoco quando tocchi l’immagine, non da sola, le sue foto hanno 6 degli 8 megapixel, e i video sono a 720 × 480.</li>
-          <li>Android si aggiorna da solo, dalla 0.3.7. Impostazioni, Sistema, Avanzate, Aggiornamento di sistema trova la release successiva, la scarica e la prepara mentre usi il telefono. Poi BB10 la mette al suo posto e riavvia Android, circa dieci minuti dopo, senza computer. App e file restano.</li>
-          <li>Spegni spegne davvero il telefono, anche questo dalla 0.3.7. Il kernel sa solo riavviarlo in BB10, quindi lo spegne BB10, circa quattro minuti dopo.</li>
+          <li>La fotocamera posteriore mette a fuoco da sola, in circa 0,4 secondi. Il tocco funziona ancora.</li>
+          <li>Le foto posteriori hanno tutti gli 8 megapixel (3280 × 2464), oppure sono quadrate, o verticali senza girare il telefono. Dopo ore d’uso non escono più piccole.</li>
+          <li>Se hai già usato la fotocamera con la 0.3.8, scegli una volta la dimensione alla voce “Dimensioni immagine” delle sue impostazioni: fino ad allora tiene quella vecchia.</li>
+          <li>Quello che scrivi non arriva più a una riga di comando nascosta di Android, e un’app non può più impostare qualsiasi proprietà di sistema. Tutte le release fino alla 0.3.8 hanno entrambi i difetti: aggiorna.</li>
+          <li>Il modem, la GPU e il controller USB di BB10 potevano continuare a lavorare in memoria ormai di Android. Ora il kernel li ferma o ne evita la memoria.</li>
+          <li>Quando la GPU non parte, Android disegna in software invece di restare sull’immagine di avvio. Il passo che prepara il firmware ha un tempo massimo e un secondo tentativo.</li>
           <li>Ha girato su un SQC100-1 il 25 dicembre, installata da Android tenendo i dati utente.</li>
-          <li>Dalla 0.3.6: Wi-Fi su tutti e cinque i modelli di Classic, video non più neri, l’ora giusta anche senza rete e il processore rallentato a schermo spento.</li>
+          <li>Dalla 0.3.8 e dalla 0.3.7: funzionano entrambe le fotocamere, Android si aggiorna da solo da Impostazioni, Sistema, Avanzate, Aggiornamento di sistema, e Spegni spegne davvero il telefono, passando da BB10.</li>
         </ul>
       </section>
 
@@ -204,8 +206,8 @@
           <div>
             <h4>Fotocamere</h4>
             <ul class="mark is-works">
-              <li>Fotocamera posteriore e frontale nell’app fotocamera di Android: anteprima a 30 fotogrammi al secondo, foto, video con l’audio a 720 × 480</li>
-              <li>Flash, e messa a fuoco dove tocchi l’immagine</li>
+              <li>Fotocamera posteriore e anteriore nell’app Fotocamera di Android: anteprima a 30 fotogrammi al secondo, foto posteriori da 8 megapixel, video con audio a 720 × 480</li>
+              <li>Messa a fuoco automatica o dove tocchi l’immagine, e il flash</li>
               <li>Spazio, Invio o un clic della trackpad per scattare, la trackpad su e giù per lo zoom</li>
             </ul>
           </div>
@@ -249,13 +251,11 @@
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
               <li>Chiamate, SMS, dati mobili e GPS. Il progetto originale ha chiamate, SMS e dati funzionanti sul suo telefono con un kernel di test; niente di questo è in questa release</li>
-              <li>La messa a fuoco automatica della posteriore: mette a fuoco quando tocchi l’immagine, altrimenti resta sulle cose lontane</li>
-              <li>Le foto posteriori a 8 megapixel pieni: sono da 3280 × 1852</li>
               <li>Capsula e auricolari</li>
               <li>Sospensione: il kernel resta sveglio, quindi la batteria si scarica più in fretta che su BB10</li>
               <li>NFC, radio FM e uscita video</li>
               <li>SELinux è permissivo e i dati utente non sono cifrati</li>
-              <li>Con la 0.2.2 la GPU a volte non partiva dopo il passaggio: il telefono tornava a BB10, o restava sull’immagine di avvio. Riavvia Android per riprovare</li>
+              <li>La GPU può non partire dopo il passaggio da BB10, visto l’ultima volta con la 0.2.2. Android allora disegna in software, lentamente. Riavvialo per riprovare</li>
               <li>Una volta, al primo avvio di una build di prova, alcuni bit di una libreria di sistema sono cambiati in memoria: Android riavviava l’interfaccia ogni 40 secondi e il Wi-Fi si spegneva. Un riavvio del telefono ha risolto; la causa non è nota</li>
             </ul>
           </div>
@@ -311,9 +311,9 @@
           <li>Rendi root il telefono con AutoRoot e aspetta la sua catena di root, circa due minuti e mezzo dopo ogni avvio di BB10.</li>
           <li>Collega il telefono via USB e prepara il modo per entrarci, come spiega il README.</li>
           <li>Scarica lo zip e il suo <code>.sha256</code>, controllalo e scompattalo:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.8-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.8-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.8-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.9-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.9-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.9-testkeys-standard-test-keys</code></pre></li>
           <li>Con il telefono sbloccato e lo schermo acceso, controllalo, poi installa:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -335,7 +335,7 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.8-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.8</a><span>Release su GitHub con lo zip (578 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.9-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.9</a><span>Release su GitHub con lo zip (578 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
           <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.7-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.7</a><span>La release precedente</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Il root per BB10, dal canale Telegram dei suoi autori; è lavoro loro, non di questo progetto</span></li>
         </ul>
