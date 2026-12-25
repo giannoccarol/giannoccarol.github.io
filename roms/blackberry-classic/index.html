@@ -72,9 +72,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.6-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.8-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.3.6
+              Download 0.3.8
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.3.6, 24 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.8, 25 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -112,15 +112,14 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.3.6</h2>
+        <h2 id="q20-news">New in 0.3.8</h2>
         <ul>
-          <li>Wi-Fi on the other Classic models. Up to 0.3.5 the installer knew the Wi-Fi calibration file of the SQC100-1 only, and an SQC100-4 ran Android without Wi-Fi. It takes the files of all five Classic variants now, and both sizes of internal storage. If your Classic had no Wi-Fi, run the same install command with this release: your Android data stays.</li>
-          <li>Videos are no longer black: every video that Android decoded in software showed a black picture.</li>
-          <li>Android starts at the right time without a network, from BB10’s clock, which it never writes.</li>
-          <li>With the screen off the processor goes down to 384 MHz and the drivers look at the hardware less often. How much battery this saves was not measured.</li>
-          <li>The clock of the lock screen no longer lies on the lock icon, and the home is Mora 10 Launcher 0.7.14, where a swipe down starts anywhere on a page.</li>
-          <li>It ran on an SQC100-1 on 24 December, installed over 0.3.4 with the user data kept. Much of it comes from two other forks, by Alex Nguyen (vietsman) and lvdanseni.</li>
-          <li>From 0.3.5 and earlier: BB10’s peek and widgets arranged as on Android’s own home; the trackpad as arrow keys or as a pointer; upstream’s driver for the notification LED; the internal storage and the Wi-Fi moving their data by DMA.</li>
+          <li>Both cameras work, the rear and the front one: preview, photos and video with sound in Android’s camera app, with the flash. Space, Enter or a click of the trackpad takes the picture, and the trackpad up and down zooms.</li>
+          <li>What the camera still lacks: the rear one focuses when you touch the picture, not by itself, its photos have 6 of the 8 megapixels, and video is 720 × 480.</li>
+          <li>Android updates itself, since 0.3.7. Settings, System, Advanced, System update finds the next release, downloads it and prepares it while you use the phone. Then BB10 puts it in place and starts Android again, about ten minutes later, without a computer. Your apps and files stay.</li>
+          <li>Power off turns the phone off, also since 0.3.7. The kernel can only reset the phone into BB10, so BB10 does it, about four minutes later.</li>
+          <li>It ran on an SQC100-1 on 25 December, installed from Android with the user data kept.</li>
+          <li>From 0.3.6: Wi-Fi on all five Classic models, videos that are no longer black, the right time without a network, and a slower processor with the screen off.</li>
         </ul>
       </section>
 
@@ -178,6 +177,8 @@
               <li>Starting Android from the Boot Chooser app, and automatically at power-on with the chooser at boot turned on</li>
               <li>Back to BB10 by restarting Android; “Restart to BB10” in the restart submenu keeps the next start on BB10</li>
               <li>Installation on the internal storage with the installer, BB10 left as it is</li>
+              <li>Updates from within Android, without a computer</li>
+              <li>Power off: BB10 turns the phone off about four minutes later</li>
             </ul>
           </div>
           <div>
@@ -198,6 +199,14 @@
               <li>Speaker and microphone</li>
               <li>Media codecs for players, the browser and WebView</li>
               <li>Videos, decoded by the processor: H.264 and VP9 tried at 640 × 480</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cameras</h4>
+            <ul class="mark is-works">
+              <li>Rear and front camera in Android’s camera app: preview at 30 frames per second, photos, video with sound at 720 × 480</li>
+              <li>Flash, and focus where you touch the picture</li>
+              <li>Space, Enter or a click of the trackpad as the shutter, the trackpad up and down as the zoom</li>
             </ul>
           </div>
           <div>
@@ -223,6 +232,8 @@
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
               <li>Wi-Fi on a Classic other than the SQC100-1, and the smaller of the two internal storages, both new in 0.3.6</li>
+              <li>The rear camera of a Classic with the other sensor, a Samsung S5K3H7. The phone the releases are tried on has an OmniVision OV8835</li>
+              <li>An update from Android on a phone without a cable, or with a full storage</li>
               <li>How long the battery lasts with the screen off, with the slower processor of 0.3.6</li>
               <li>The trackpad as arrow keys and as a pointer, new in 0.3.4, and how the LED looks with its new driver</li>
               <li>A first installation with an empty user data: the releases were installed over an earlier installation</li>
@@ -238,12 +249,12 @@
             <h3 class="status-title">Not working yet</h3>
             <ul class="mark is-broken">
               <li>Calls, SMS, mobile data and GPS. Upstream has calls, SMS and data working on its phone with a test kernel; none of it is in this release</li>
-              <li>The camera: no picture yet</li>
+              <li>A rear camera that focuses by itself: it focuses when you touch the picture, and otherwise stays on far things</li>
+              <li>Rear photos at the full 8 megapixels: they are 3280 × 1852</li>
               <li>Earpiece and headset</li>
               <li>Suspend: the kernel stays awake, so the battery drains faster than on BB10</li>
               <li>NFC, FM radio and video out</li>
               <li>SELinux is permissive and the user data is not encrypted</li>
-              <li>Power-off from Android restarts the phone into BB10: the kernel has no power-off path yet. Turn the phone off from BB10</li>
               <li>With 0.2.2 the GPU sometimes did not start after the handoff: the phone went back to BB10, or stayed on the boot picture. Restart Android to try again</li>
               <li>Once, in the first boot of a test build, a few bits of a system library changed in memory: Android restarted its interface every 40 seconds and Wi-Fi went off. A restart of the phone fixed it; the cause is not known</li>
             </ul>
@@ -300,9 +311,9 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.6-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.6-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.6-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.8-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.8-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.8-testkeys-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -312,7 +323,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
         </ol>
 
         <h3>Updating</h3>
-        <p class="prose">Run the same <code>install</code> command with the new release: Android’s user data is kept, and the chooser goes back to rehearsal mode, so rehearse once and arm it again.</p>
+        <p class="prose">With 0.3.7 or later on the phone, update from Android: Settings, System, Advanced, System update. It needs about 1.2 GB of free space, and a charger or a battery of 30 %.</p>
+        <p class="prose">From an older release, run the same <code>install</code> command with the new release: Android’s user data is kept, and the chooser goes back to rehearsal mode, so rehearse once and arm it again.</p>
 
         <h3>If Android does not start</h3>
         <p class="prose">The boot chooser checks everything before it stops BB10, and when a check fails it stays on BB10 and says why. After two failed starts in a row it stops starting Android by itself and only asks. If the phone comes back to BB10 about a minute after the switch, start Android again from the Boot Chooser app. To keep the phone on BB10, run <code>sh /var/addons/bb2droid/data/boot-chooser.sh disable</code> as root.</p>
@@ -323,8 +335,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.6-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.6</a><span>GitHub release with the zip (579 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.5-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.5</a><span>The previous release</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.8-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.8</a><span>GitHub release with the zip (578 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.7-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.7</a><span>The previous release</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
       </section>
@@ -370,12 +382,13 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
         <h2 id="q20-credits-title">Credits</h2>
         <p class="prose">This port stands on the work of many people. Thank you all.</p>
         <ul class="credits">
-          <li><strong>meowingwhitey</strong> and the bb2droid authors: the handoff from BB10, the kernel bring-up and sound, the boot chooser, the installer, the Android device tree this fork’s tree comes from, and the research behind them; the torch, charging the way BB10 does, the notification LED driver and the kernel fixes this release carries.</li>
+          <li><strong>meowingwhitey</strong> and the bb2droid authors: the handoff from BB10, the kernel bring-up and sound, the boot chooser, the installer, the Android device tree this fork’s tree comes from, and the research behind them; the camera driver and its Android side, the torch, charging the way BB10 does, the notification LED driver and the kernel fixes this release carries.</li>
           <li><strong>Alex Nguyen</strong> (vietsman/bb2droid): the differences between Classic models, the touch screen’s jitter filter and fixes of the Boot Chooser app; <strong>lvdanseni</strong> (lvdanseni/bb2droid): the cause of the black videos, BB10’s clock in Android and the slower processor with the screen off.</li>
           <li><strong>AutoRoot</strong> (bb10.root.sx): root access on BB10, which everything here starts from, and the add-on start mechanism the boot chooser uses; <strong>bb10mt</strong>: the flashing tool used to root the phone.</li>
           <li>The people who kept the <strong>BlackBerry 10 Native SDK</strong> available after its maker stopped offering it.</li>
           <li><strong>LineageOS</strong>: LineageOS 18.1 and the msm8x60 kernel base tree; <strong>the Android Open Source Project</strong>.</li>
           <li><strong>The Linux kernel community, Qualcomm / Code Aurora Forum and Sony</strong>: Linux 3.4 and the MSM8960 drivers the board support builds on.</li>
+          <li><strong>Bartlomiej Zolnierkiewicz</strong> and <strong>Joonsoo Kim</strong>: two corrections of Linux’s memory management that this old kernel had missed, and that the camera needs.</li>
           <li><strong>followmsi</strong>: the Nexus 7 (flo) trees, the reference for many settings of the Android 11 device tree.</li>
           <li><strong>AdrianDC</strong>: the Sony vendor repository the installer fetches the Adreno 225 driver from; <strong>AuroraOSS</strong>: Aurora Store, in the image.</li>
         </ul>
