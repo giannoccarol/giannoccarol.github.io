@@ -72,9 +72,9 @@
           <h1 class="device__name" id="martini-title">Lumia 930</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261219-martini" data-goatcounter-click="download-rom-930">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261225-martini" data-goatcounter-click="download-rom-930">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 19/12/2026
+              Scarica la build 2026-12-25
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Scarica l’installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>19 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>25 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -111,13 +111,13 @@
       </div>
 
       <section class="news" aria-labelledby="martini-news">
-        <h2 id="martini-news">Novità della build del 19/12/2026</h2>
+        <h2 id="martini-news">Novità della build 2026-12-25</h2>
         <ul>
           <li>Dalla build del 26/11/2026 questa build si installa da Impostazioni &gt; Sistema &gt; Aggiornamenti, senza PC.</li>
-          <li>Il telefono tiene di nuovo 32 app in background, come LineageOS, invece di 64. Con app pesanti come Facebook, Messenger e Chrome il 930 di un tester ha esaurito la memoria: si scaldava, le chiamate non squillavano e lo schermo non tornava fino al riavvio. È la causa più probabile dei blocchi visti ancora con la build del 18/12/2026. Ora le app in background si chiudono un po' prima.</li>
-          <li>Dalla build del 18/12/2026: l'impostazione a schermo spento delle build precedenti al 26/11, quindi in standby consuma un po' di più, circa 82 mA invece di 62 sul telefono di prova. Non ha fermato tutti i blocchi.</li>
-          <li>Sempre dalla build del 18/12/2026, il lavoro sul VoLTE di Dávid Balatoni: se il modem non ha un profilo IMS la ROM ora ne crea uno, la ricerca del P-CSCF gira in background e Yettel Ungheria ha le sue impostazioni dell'operatore.</li>
-          <li>Tutto quello della build del 13/12/2026 è anche in questa: la taratura audio di Windows, il microfono più forte e l'altoparlante al guadagno che usa il driver di Windows.</li>
+          <li>Con le app Google installate le app si aprono due o tre volte più in fretta: da 1,4 a 1,6 secondi invece di 3,3-5,0 sul telefono di prova, nei primi minuti dopo un riavvio. A memoria piena il kernel buttava via il codice delle app in uso e lo rileggeva di continuo dalla memoria interna. Nelle misure lo scorrimento è uguale a prima.</li>
+          <li>Lo swap compresso in memoria passa da 512 MB a 1 GB e usa tutti e quattro i core invece di uno.</li>
+          <li>Dal lavoro di Dávid Balatoni su Android 16: un’app a corto di memoria non tiene più fermo tutto il sistema, e il telefono si ricarica anche dai caricatori che lasciano scollegati i contatti dati USB, come certi alimentatori per Raspberry Pi.</li>
+          <li>Dalla build del 19/12/2026: 32 app tenute in background invece di 64, contro i blocchi da memoria piena.</li>
         </ul>
       </section>
 
@@ -188,12 +188,13 @@
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
             <ul class="mark is-testing">
-              <li>Blocchi e riavvii: la build del 19/12/2026 tiene di nuovo 32 app in background; la modifica a schermo spento della build del 18/12/2026 da sola non li ha fermati</li>
+              <li>Blocchi e riavvii: la build del 19/12/2026 è tornata a 32 app in background e quella del 25/12/2026 regge meglio la memoria piena, ma nessun tester ha ancora confermato che siano spariti</li>
               <li>Tasto della fotocamera col tasto vero su un 930: provato qui con pressioni simulate, e col tasto vero sul 1520</li>
               <li>Chiamate WhatsApp e VoIP con la nuova taratura del microfono</li>
               <li>I limiti termici alle temperature vere: provati solo con soglie abbassate</li>
               <li>L’orologio dopo uno spegnimento completo con questa build</li>
               <li>Altri Lumia 930 oltre al telefono di prova</li>
+              <li>Caricatori che lasciano scollegati i contatti dati USB: provati sul telefono di Dávid Balatoni, non su quello di prova</li>
               <li>Cuffie</li>
             </ul>
           </div>
@@ -272,7 +273,7 @@
         <h3>Aggiornamento</h3>
         <p class="prose">Dalla build del 26/11/2026 in poi, apri Impostazioni &gt; Sistema &gt; Aggiornamenti: quando c’è una nuova build la mostra, la scarica e la installa attraverso la recovery, senza PC. Se il Wi-Fi cade, il download riprende da solo appena torna. La build del 26/11/2026 va installata come prima: avvia l’installer in modalità Aggiornamento, oppure arriva a lk1st con <code>adb reboot bootloader</code>, avvia la TWRP e fai il sideload del nuovo zip da Advanced &gt; ADB Sideload, senza cancellare i dati. È normale che il trasferimento si fermi intorno al 47%.</p>
         <pre><code>fastboot boot twrp-3.7.0_9-2-martini.img
-adb sideload lineage-18.1-20261219-UNOFFICIAL-martini.zip</code></pre>
+adb sideload lineage-18.1-20261225-UNOFFICIAL-martini.zip</code></pre>
 
         <h3>Se resta in bootloop</h3>
         <p class="prose">Se adb vede ancora il telefono, avvia l’installer in modalità Aggiornamento o Pulita: ferma il ciclo con <code>adb reboot bootloader</code>. Altrimenti arriva a lk1st, avvia la TWRP con <code>fastboot boot</code> e rifai il sideload della ROM. Volume su all’accensione apre sempre la modalità flash, la via del ritorno con WPinternals.</p>
@@ -284,8 +285,8 @@ adb sideload lineage-18.1-20261219-UNOFFICIAL-martini.zip</code></pre>
       <section class="block" id="martini-downloads" aria-labelledby="martini-downloads-title">
         <h2 id="martini-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261219-martini" data-goatcounter-click="download-rom-930">ROM, build del 19/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono; calibrazione e dati del modem del telefono li copia l'installer dal telefono stesso</span></li>
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261218-martini" data-goatcounter-click="download-rom-930-prev">ROM, build del 18/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261225-martini" data-goatcounter-click="download-rom-930">ROM, build del 25/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono; calibrazione e dati del modem del telefono li copia l'installer dal telefono stesso</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261219-martini" data-goatcounter-click="download-rom-930-prev">ROM, build del 19/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Installer 0.3.5</a><span>Per Windows e Linux, in comune con il Lumia 1520</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP per il Lumia 930</a><span><code>twrp-3.7.0_9-2-martini.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>
@@ -340,6 +341,7 @@ adb sideload lineage-18.1-20261219-UNOFFICIAL-martini.zip</code></pre>
           <li><strong>Mainline4Lumia</strong> (Dominduchami): supporto lk2nd per il 930; <strong>Android4Lumia</strong> (J0SH1X, sonic011gamer): il kernel e l’lk2nd del 930.</li>
           <li><strong>sonic011gamer</strong>: Lumia-Drivers, i pacchetti driver di Windows da cui vengono il firmware del 930 e le impostazioni del Sensor Core.</li>
           <li><strong>Pierre-Hugues Husson</strong> (phhusson) e <strong>krazey</strong>: lo stack IMS open source, con parti di <strong>amikhasenko</strong>, <strong>ewan-xu</strong> (AEC3), <strong>Langsdorff</strong> e <strong>TrebleDroid</strong>.</li>
+          <li><strong>Dávid Balatoni</strong> (balcsida): lavoro sul VoLTE, e le correzioni per la memoria e i caricatori dal suo port di Android 16. <strong>Tim Chen</strong>: la modifica di Linux che permette al kernel di liberare memoria con meno attese.</li>
           <li><strong>libqmi</strong> (freedesktop.org): le definizioni QMI usate per controllare le richieste radio.</li>
           <li><strong>KorelisLabs</strong> (lumia-1520-mainline), <strong>msm8916-mainline</strong> (lk2nd) e <strong>René Lergner</strong> (HeathCliff, WPinternals).</li>
           <li><strong>LineageOS</strong> e <strong>TheMuppets</strong>, <strong>TeamWin</strong> (TWRP) e <strong>Android4Lumia950</strong> (djokcho, EpicLPer, j0sh1x, sonic011gamer e la community).</li>
