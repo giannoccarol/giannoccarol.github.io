@@ -72,9 +72,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.9-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.10-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.3.9
+              Download 0.3.10
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.3.9, 25 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.10, 25 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -112,15 +112,14 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.3.9</h2>
+        <h2 id="q20-news">New in 0.3.10</h2>
         <ul>
-          <li>The rear camera focuses by itself, in about 0.4 seconds. A touch still works.</li>
-          <li>Rear photos have all 8 megapixels (3280 × 2464), or are square, or upright without turning the phone. After some hours of use they no longer come out small.</li>
-          <li>If you used the camera with 0.3.8, choose the size once under “Picture size” in the camera’s settings: it keeps the old one until then.</li>
-          <li>What you type no longer reaches a hidden command line of Android, and an app can no longer set any system property. Every release up to 0.3.8 had both holes, so please update.</li>
-          <li>BB10’s modem, GPU and USB controller could go on working in memory that had become Android’s. The kernel now stops them or keeps clear of them.</li>
-          <li>When the GPU does not start, Android draws in software instead of staying on the boot picture. The step that unpacks the firmware has a time limit and a second try.</li>
-          <li>It ran on an SQC100-1 on 25 December, installed from Android with the user data kept.</li>
+          <li>Android starts without a computer on the USB cable. 0.3.9 starts only with one: without it the phone stands still for a minute and is back in BB10. Please skip 0.3.9.</li>
+          <li>If you have 0.3.9: connect the phone to a computer, start Android and update in Settings, System, Advanced, System update, or run the new installer on the computer. Your apps and files stay.</li>
+          <li>The corrected kernel ran on an SQC100-1 on 25 December, once with the cable and once without.</li>
+          <li>From 0.3.9: the rear camera focuses by itself and takes photos with all 8 megapixels (3280 × 2464), square or upright. If you used the camera with 0.3.8, choose the size once under “Picture size” in its settings.</li>
+          <li>From 0.3.9: what you type no longer reaches a hidden command line of Android, and an app can no longer set any system property. Every release up to 0.3.8 had both holes, so please update.</li>
+          <li>From 0.3.9: when the GPU does not start, Android draws in software instead of staying on the boot picture. The step that unpacks the firmware has a time limit and a second try.</li>
           <li>From 0.3.8 and 0.3.7: both cameras work, Android updates itself from Settings, System, Advanced, System update, and Power off turns the phone off by way of BB10.</li>
         </ul>
       </section>
@@ -311,9 +310,9 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.9-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.9-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.9-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.10-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.10-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.10-testkeys-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -335,7 +334,7 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.9-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.9</a><span>GitHub release with the zip (578 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.10-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.10</a><span>GitHub release with the zip (578 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
           <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.7-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.7</a><span>The previous release</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
