@@ -72,7 +72,7 @@
           <h1 class="device__name" id="talkman-title">Lumia 950</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-talkman-mainline" data-goatcounter-click="download-rom-950">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-2-talkman-mainline" data-goatcounter-click="download-rom-950">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build 2026-12-26
             </a>
@@ -88,7 +88,7 @@
       <dl class="facts">
         <div><dt>Ultima build</dt><dd>26 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
-        <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi di test</dd></div>
+        <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi proprie</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
         <div><dt>Kernel</dt><dd>7.3-rc2, derivato da mainline</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 808 (MSM8992)</dd></div>
@@ -107,18 +107,20 @@
 
       <div class="intro prose">
         <p>Android 17 per il Lumia 950, su Linux 7.3. Le prime due build usavano il kernel 3.10, lo stesso del <a href="../lumia-950-xl/">Lumia 950 XL</a>. Questa ne usa uno derivato da mainline, con driver aperti per lo schermo, la GPU, le fotocamere, il decodificatore video, il Wi-Fi e il modem, e lo deve quasi tutto al lavoro sul 950 XL. L’ultima build col kernel 3.10 resta disponibile nei download.</p>
-        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Questa build ha girato per un giorno su un solo telefono, un RM-1104 con una SIM, quindi molte parti aspettano ancora le vostre prove.</p>
+        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Questo kernel ha girato solo due giorni su un telefono, un RM-1104 a singola SIM, quindi molte parti aspettano ancora le vostre prove.</p>
       </div>
 
       <section class="news" aria-labelledby="talkman-news">
         <h2 id="talkman-news">Novità della build 2026-12-26</h2>
+        <p>Quel giorno sono uscite due build. La seconda, quella da scaricare, porta:</p>
         <ul>
-          <li>Linux 7.3 prende il posto del kernel 3.10, che era del 2013. Il telefono si avvia in circa 35 secondi, prima ci metteva circa un minuto e mezzo.</li>
-          <li>La fotocamera frontale ha i colori giusti, senza la dominante rossa. La torcia si spegne quando esci dalla fotocamera.</li>
-          <li>Aurora Store è già nella ROM: le app di Google Play senza un account Google.</li>
-          <li>SELinux è in enforcing.</li>
-          <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati. Leggi prima che cosa è ancora da provare: per tornare indietro serve Format Data.</li>
+          <li>Tendina delle notifiche e impostazioni rapide fluide: il chip dello schermo mette insieme da solo tutti i loro livelli. Sono puntuali 95 fotogrammi su 100, nella prima build erano 73.</li>
+          <li>I video in 4K si vedono senza fotogrammi in ritardo.</li>
+          <li>I video registrati non hanno più una riga verde sul bordo, e il Bluetooth non si blocca più se lo spegni e riaccendi in fretta.</li>
+          <li>Fotocamere regolate con la calibrazione dei loro moduli, e meno rumore nelle foto al buio.</li>
+          <li>La build è firmata con chiavi proprie, non più con quelle di test pubbliche. L’aggiornamento conserva i dati.</li>
         </ul>
+        <p>La prima ha portato il telefono a Linux 7.3 dal kernel 3.10, che era del 2013. Si avvia in circa 35 secondi invece di un minuto e mezzo, la fotocamera frontale ha perso la dominante rossa, SELinux è enforcing e Aurora Store è compreso nella ROM. I telefoni con una build precedente di Android 17 ricevono la nuova da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe. Prima leggi che cosa aspetta le vostre prove: per tornare indietro serve Format Data.</p>
       </section>
 
       <!-- ---------- status ---------- -->
@@ -160,7 +162,7 @@
               <li>Fotocamera posteriore e frontale, registrazione video</li>
               <li>Torcia (LED posteriore)</li>
               <li><a href="../apps-and-tools/">Arco</a> preinstallata come app fotocamera</li>
-              <li>Decodifica e codifica video in hardware, fino a 1080p</li>
+              <li>Decodifica video in hardware fino al 4K a 30 fps, registrazione fino a 1080p</li>
               <li>Accelerometro, giroscopio, magnetometro, barometro, luce e prossimità</li>
             </ul>
           </div>
@@ -197,7 +199,7 @@
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
               <li>La fotocamera dell’iride, e con lei lo Sblocco con l’iride: per questo kernel non c’è ancora il driver</li>
-              <li>Le foto al buio hanno più rumore del dovuto. La riduzione del rumore arriva con la prossima build</li>
+              <li>Dopo un’accensione da spento la porta USB-C a volte non vede dock e adattatori. Basta un riavvio</li>
             </ul>
           </div>
         </div>
@@ -267,7 +269,7 @@
       <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
         <h2 id="talkman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-26</a><span>Release su GitHub con lo zip (circa 1,2 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-2-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-26</a><span>Release su GitHub con lo zip (circa 1,2 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261225-talkman" data-goatcounter-click="download-rom-950-310">Android 17 col kernel 3.10, build 2026-12-25</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip del branch talkman, aggiornato il 26 dicembre 2026, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a><span><code>twrp-talkman-a17.img</code>, solo per il Lumia 950</span></li>
