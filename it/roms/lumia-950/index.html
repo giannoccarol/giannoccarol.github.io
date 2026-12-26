@@ -70,11 +70,11 @@
       <header class="device-hero">
         <div>
           <h1 class="device__name" id="talkman-title">Lumia 950</h1>
-          <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-experimental">Prima build</span></p>
+          <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261223-talkman" data-goatcounter-click="download-rom-950">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-talkman-mainline" data-goatcounter-click="download-rom-950">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build del 23/12/2026
+              Scarica la build 2026-12-26
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Scarica l’installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a>
@@ -86,14 +86,14 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>23 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>26 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi di test</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
-        <div><dt>Kernel</dt><dd>3.10.108, MMO msm8994</dd></div>
+        <div><dt>Kernel</dt><dd>7.3-rc2, derivato da mainline</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 808 (MSM8992)</dd></div>
         <div><dt>Nome in codice</dt><dd>talkman</dd></div>
-        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+        <div><dt>SELinux</dt><dd>Enforcing</dd></div>
       </dl>
 
       <ul class="onthispage" aria-label="In questa pagina">
@@ -106,17 +106,18 @@
       </ul>
 
       <div class="intro prose">
-        <p>Android 17 per il Lumia 950. Parte dal port del <a href="../lumia-950-xl/">Lumia 950 XL</a>, che a sua volta viene dal port di Android4Lumia950 per questo telefono. I due hanno in comune il kernel 3.10, gran parte dell’hardware e i blob; il chip, il pannello, la batteria e il firmware sono diversi.</p>
-        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Questa è la prima build e ha girato su un solo telefono per una sera: per ora non metterla su un telefono che ti serve tutti i giorni.</p>
+        <p>Android 17 per il Lumia 950, su Linux 7.3. Le prime due build usavano il kernel 3.10, lo stesso del <a href="../lumia-950-xl/">Lumia 950 XL</a>. Questa ne usa uno derivato da mainline, con driver aperti per lo schermo, la GPU, le fotocamere, il decodificatore video, il Wi-Fi e il modem, e lo deve quasi tutto al lavoro sul 950 XL. L’ultima build col kernel 3.10 resta disponibile nei download.</p>
+        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Questa build ha girato per un giorno su un solo telefono, un RM-1104 con una SIM, quindi molte parti aspettano ancora le vostre prove.</p>
       </div>
 
       <section class="news" aria-labelledby="talkman-news">
-        <h2 id="talkman-news">Prima build, 23/12/2026</h2>
+        <h2 id="talkman-news">Novità della build 2026-12-26</h2>
         <ul>
-          <li>Nuovo installer il 24 dicembre: il menu diceva ancora che per il Lumia 950 non c’era una ROM, ora mostra LineageOS 24.0 (Android 17). I passi e i file sono gli stessi, quindi va bene anche quello del 23 dicembre.</li>
-          <li>La prima build di Android 17 per il Lumia 950, provata su un RM-1104 a SIM singola: chiamate, dati LTE, Wi-Fi e fotocamere funzionano.</li>
-          <li>Le chiamate funzionano con capsula e microfono. Passano in 3G, perché Iliad rifiuta il VoLTE.</li>
-          <li>Se la provi, fai sapere come va: il tuo modello, cosa funziona e cosa no, soprattutto l’RM-1118 dual SIM.</li>
+          <li>Linux 7.3 prende il posto del kernel 3.10, che era del 2013. Il telefono si avvia in circa 35 secondi, prima ci metteva circa un minuto e mezzo.</li>
+          <li>La fotocamera frontale ha i colori giusti, senza la dominante rossa. La torcia si spegne quando esci dalla fotocamera.</li>
+          <li>Aurora Store è già nella ROM: le app di Google Play senza un account Google.</li>
+          <li>SELinux è in enforcing.</li>
+          <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati. Leggi prima che cosa è ancora da provare: per tornare indietro serve Format Data.</li>
         </ul>
       </section>
 
@@ -135,11 +136,13 @@
           <div>
             <h4>Display e sistema</h4>
             <ul class="mark is-works">
-              <li>Avvio, in circa un minuto e mezzo</li>
-              <li>Display AMOLED WQHD con accelerazione GPU, luminosità</li>
-              <li>Touch, doppio tocco per riattivare</li>
-              <li>Display sempre attivo</li>
+              <li>Avvio, in circa 35 secondi</li>
+              <li>Schermo AMOLED WQHD, luminosità, accelerazione della GPU con OpenGL ES 3.1 e Vulkan 1.3</li>
+              <li>Touch, always-on display, vibrazione</li>
               <li>Tutti e sei i core della CPU</li>
+              <li>Aggiornamenti tra build di Android 17 da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe</li>
+              <li>Aurora Store preinstallato, per le app di Google Play senza un account Google</li>
+              <li>Sonno profondo, col Wi-Fi collegato</li>
               <li>Menu del bootloader sullo schermo: in fastboot compare il menu di lk2nd (Continue, Reboot, Recovery, Bootloader, Power off), con i tasti volume per spostarsi e il tasto di accensione per scegliere. Arriva con l’installer</li>
             </ul>
           </div>
@@ -147,22 +150,24 @@
             <h4>Rete e connessioni</h4>
             <ul class="mark is-works">
               <li>Wi-Fi (QCA6174)</li>
-              <li>SIM, dati LTE e invio di SMS, provati con una SIM</li>
-              <li>Chiamate in uscita in 3G, con capsula e microfono</li>
+              <li>SIM, dati LTE e invio di SMS, provati con una SIM. Senza SIM, «Solo chiamate di emergenza»</li>
+              <li>Chiamate con capsula e microfono, provate con Iliad. Il telefono si registra per il VoLTE, ma la chiamata è passata in 3G</li>
             </ul>
           </div>
           <div>
             <h4>Fotocamera e sensori</h4>
             <ul class="mark is-works">
               <li>Fotocamera posteriore e frontale, registrazione video</li>
-              <li>Torcia e tasto fotocamera</li>
-              <li>Sensori di prossimità e di luminosità, rotazione dello schermo. Giroscopio, magnetometro e barometro sono in elenco, ancora da provare</li>
+              <li>Torcia (LED posteriore)</li>
+              <li><a href="../apps-and-tools/">Arco</a> preinstallata come app fotocamera</li>
+              <li>Decodifica e codifica video in hardware, fino a 1080p</li>
+              <li>Accelerometro, giroscopio, magnetometro, barometro, luce e prossimità</li>
             </ul>
           </div>
           <div>
             <h4>USB-C e ricarica</h4>
             <ul class="mark is-works">
-              <li>Ricarica dal PC e da un caricatore da muro, ricarica wireless Qi</li>
+              <li>Ricarica dal PC</li>
               <li>ADB</li>
             </ul>
           </div>
@@ -171,23 +176,28 @@
         <div class="callouts">
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
-            <p>Gran parte di queste cose funziona sul 950 XL con lo stesso codice, ma nessuno le ha ancora provate su un Lumia 950.</p>
+            <p>Col kernel 3.10, a chi l’ha provata funzionavano GPS, cuffie Bluetooth, NFC e doppio tocco per riattivare. Con questo nessuno li ha ancora provati su un Lumia 950.</p>
             <ul class="mark is-testing">
-              <li>Chiamate e SMS in arrivo, il vivavoce in chiamata</li>
-              <li>Cuffie e audio Bluetooth. Bluetooth e NFC si accendono, ma non è stato ancora abbinato o letto niente</li>
-              <li>Fix GPS</li>
+              <li>Il vivavoce in chiamata: col kernel 3.10 dall’altra parte si sentiva l’eco</li>
+              <li>Chiamate e SMS in arrivo, operatori diversi da Iliad</li>
+              <li>Cuffie col filo e Bluetooth</li>
+              <li>GPS all’aperto, tag NFC, doppio tocco per riattivare</li>
+              <li>L’hotspot, i video protetti</li>
+              <li>Caricatori da muro e ricarica Qi</li>
+              <li>Chiavette, tastiere, monitor HDMI e dock</li>
               <li>Schede microSD</li>
-              <li>Adattatori USB-C, dock e uscita video</li>
+              <li>Il tasto fotocamera a due stadi</li>
               <li>App Google</li>
               <li>Il dual SIM RM-1118</li>
-              <li>Sospensione profonda e durata della batteria</li>
+              <li>Un’installazione pulita di questa build: finora è stata messa solo sopra un’altra</li>
+              <li>Durata della batteria su più giorni</li>
             </ul>
           </div>
           <div class="callout">
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
-              <li>VoLTE: Iliad rifiuta la registrazione, quindi le chiamate passano in 3G. Nessun altro operatore provato</li>
-              <li>Riconoscimento per lo sblocco con l’iride, come sul 950 XL</li>
+              <li>La fotocamera dell’iride, e con lei lo Sblocco con l’iride: per questo kernel non c’è ancora il driver</li>
+              <li>Le foto al buio hanno più rumore del dovuto. La riduzione del rumore arriva con la prossima build</li>
             </ul>
           </div>
         </div>
@@ -201,7 +211,7 @@
 
         <h3>Con l’installer (consigliato)</h3>
         <div class="prose">
-          <p>L’installer è quello del 950 XL, su un branch suo: conosce i due telefoni, controlla quale è collegato e si ferma se è quello sbagliato. Installa il bootloader, le partizioni Android, la TWRP, il modem e la ROM. Su un Lumia 950 è stato usato una volta, da Linux e un passo alla volta: il suo <a href="https://github.com/giannoccarol/installer-cityman-a16/blob/talkman/README.md">README</a> ha quei passi, con il bootloader provato in RAM prima di scriverlo.</p>
+          <p>L’installer è quello del 950 XL, su un branch suo: conosce i due telefoni, controlla quale è collegato e si ferma se è quello sbagliato. Installa il bootloader, le partizioni Android, la TWRP, il modem e la ROM. Su un Lumia 950 è stato usato una volta, con una build 3.10, da Linux e un passo alla volta: il suo <a href="https://github.com/giannoccarol/installer-cityman-a16/blob/talkman/README.md">README</a> ha quei passi, con il bootloader provato in RAM prima di scriverlo.</p>
           <p>Ti servono:</p>
           <ul>
             <li>Un PC con Windows 10 o 11</li>
@@ -246,7 +256,7 @@
         </ol>
 
         <h3>Aggiornamento</h3>
-        <p class="prose">Le prossime build appariranno in Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema. Puoi anche avviare l’installer in modalità Update, oppure avviare la TWRP e installare uno zip più nuovo con il sideload, senza cancellare i dati.</p>
+        <p class="prose">Le nuove build appaiono in Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, che le scarica e le installa dalla TWRP, senza PC e senza cancellare i dati. Vale anche per le build 3.10: a loro viene proposta questa. Puoi anche avviare l’installer in modalità Update, oppure avviare la TWRP e installare uno zip più nuovo con il sideload, senza cancellare i dati. Per tornare al kernel 3.10 serve Format Data.</p>
 
         <h3>Se resta in bootloop</h3>
         <p class="prose">Entra in fastboot, avvia la TWRP con <code>fastboot boot twrp-talkman-a17.img</code> e installa di nuovo la ROM.</p>
@@ -257,8 +267,9 @@
       <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
         <h2 id="talkman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261223-talkman" data-goatcounter-click="download-rom-950">ROM, Android 17, build del 23/12/2026</a><span>Release su GitHub con lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
-          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip del branch talkman, aggiornato il 24 dicembre 2026, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-26</a><span>Release su GitHub con lo zip (circa 1,2 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261225-talkman" data-goatcounter-click="download-rom-950-310">Android 17 col kernel 3.10, build 2026-12-25</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip del branch talkman, aggiornato il 26 dicembre 2026, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a><span><code>twrp-talkman-a17.img</code>, solo per il Lumia 950</span></li>
         </ul>
       </section>
@@ -287,8 +298,11 @@
       <section class="block" id="talkman-sources" aria-labelledby="talkman-sources-title">
         <h2 id="talkman-sources-title">Sorgenti</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_kernel_mmo_msm8994/tree/lineage-24-cityman">Kernel</a><span>Kernel MMO msm8994, branch lineage-24-cityman, comune al 950 XL</span></li>
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/tree/lineage-24-talkman">Device tree</a><span>branch lineage-24-talkman</span></li>
+          <li><a href="https://github.com/giannoccarol/linux/tree/lineage-24-talkman">Kernel</a><span>Linux 7.3-rc2 con il lavoro su MSM8992 e Lumia, branch lineage-24-talkman</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/tree/lineage-24-talkman">Device tree</a><span>Branch lineage-24-talkman, con i servizi di radio, sensori ed energia</span></li>
+          <li><a href="https://github.com/giannoccarol/android_external_libcamera/tree/lineage-24-talkman">libcamera</a><span>Il software delle fotocamere, branch lineage-24-talkman</span></li>
+          <li><a href="https://github.com/giannoccarol/android_external_mesa/tree/lineage-24-talkman">Mesa</a><span>I driver grafici, branch lineage-24-talkman</span></li>
+          <li><a href="https://github.com/giannoccarol/android_kernel_mmo_msm8994/tree/lineage-24-cityman">Kernel 3.10</a><span>Kernel MMO msm8994 della build 2026-12-25, con il suo <a href="https://github.com/giannoccarol/android_device_msft_talkman/tree/lineage-24-talkman">device tree</a></span></li>
           <li><a href="https://github.com/giannoccarol/android_vendor_msft_talkman/tree/lineage-24-talkman">Vendor</a><span>branch lineage-24-talkman</span></li>
           <li><a href="https://github.com/giannoccarol/talkman-manifests/tree/lineage-24-cityman/lineageos-24">Manifest locale e patch</a><span>Tutto quello che serve sopra LineageOS 24.0 per compilarla</span></li>
           <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts/tree/lineage-24-cityman">CitymanParts</a><span>Profili prestazioni, branch lineage-24-cityman</span></li>
@@ -302,7 +316,21 @@
 
       <section class="block" id="talkman-credits" aria-labelledby="talkman-credits-title">
         <h2 id="talkman-credits-title">Crediti</h2>
-        <p class="prose">Questa build si regge sul lavoro di molte persone. Grazie a tutti.</p>
+        <p class="prose">Queste build si reggono sul lavoro di molte persone. Grazie a tutti.</p>
+        <h3>La build su Linux 7.3</h3>
+        <ul class="credits">
+          <li><strong>davigamer987</strong> (<a href="https://github.com/msm8994-mainline">msm8994-mainline</a>): il lavoro mainline sul OnePlus 2 da cui questa build deriva. Il kernel con gran parte del lavoro su MSM8994, il device tree, i servizi di radio, GPS, audio delle chiamate e vibrazione, le fotocamere (driver del processore d’immagine, pipeline di libcamera e taratura) e le modifiche a Mesa, minigbm, v4l2_codec2 e tinyhal.</li>
+          <li><strong>sonic011gamer</strong>: il pannello, il controller dello schermo e la batteria del Lumia 950 nel kernel mainline. Con <strong>Android4Lumia950</strong> (djokcho, EpicLPer, j0sh1x e la community): i primi passi dei Lumia su mainline (doppio DSI, audio, caricatore, UC120) e il kernel 3.10 da cui vengono i valori dell’hardware.</li>
+          <li><strong>EpicLPer</strong> (Stefan Kern): la prima immagine sullo schermo del Lumia 950 con un kernel 7.x, l’alimentazione del suo modulo Wi-Fi, il driver IPA v2 e le prove su un 950 XL che hanno mostrato quali impostazioni della GPU mancavano.</li>
+          <li><strong>Konrad Dybcio</strong> e <strong>Gustave Monce</strong>: il supporto a MSM8992 e Lumia 950 in Linux mainline.</li>
+          <li><strong>Dmitry Baryshkov</strong>: la serie per l’IOMMU Qualcomm. <strong>Stephan Gerhold</strong> e <strong>Vincent Knecht</strong>: le chiamate vocali su mainline (q6voice). <strong>Yassine Oudjana</strong> e <strong>Alejandro Tafalla</strong>: il driver del caricatore.</li>
+          <li><strong>LineageOS Mainline</strong> (Yumi Yukimura, Aaron Kling, Sebastiano Barezzi e i collaboratori): i device tree comuni, i servizi e le configurazioni del kernel. <strong>Yumi Yukimura</strong>: glib, libqmi e libqrtr su Android.</li>
+          <li><strong>Mesa</strong> e <strong>freedreno</strong> (Rob Clark, Ilia Mirkin e i collaboratori), <strong>drm_hwcomposer</strong> (Roman Stratiienko, Robert Foss e i collaboratori), <strong>minigbm</strong>, <strong>tinyhal</strong> (Cirrus Logic): il software aperto per grafica e audio.</li>
+          <li><strong>libcamera</strong> (Laurent Pinchart, Jacopo Mondi, Kieran Bingham e i collaboratori): il software delle fotocamere e il suo servizio per Android. <strong>hraj9258</strong>: le tabelle dei registri dell’IMX230 e il protocollo dell’obiettivo.</li>
+          <li><strong>AuroraOSS</strong> (Rahul Patel e collaboratori): Aurora Store.</li>
+          <li><strong>libqmi</strong> (Aleksander Morgado e i collaboratori), <strong>Bjorn Andersson</strong> e Linaro (rmtfs, QRTR), <strong>linux-firmware</strong> per il firmware di Wi-Fi, Bluetooth e GPU, e chiunque lavori sul <strong>kernel Linux</strong>.</li>
+        </ul>
+        <h3>Le build col kernel 3.10</h3>
         <ul class="credits">
           <li><strong>Android4Lumia950</strong> (djokcho, EpicLPer, sonic011gamer, j0sh1x e la community): il port Android del Lumia 950 da cui viene questa ROM, con i suoi alberi device e vendor, il kernel MMO, l’installer e la TWRP.</li>
           <li><strong>sonic011gamer</strong> (snaccy): il primo port per il Lumia 950 sulla base del Nexus 5X, i blob del Lumia 950 con il firmware audio e video dell’MSM8992, il device tree del kernel dei due telefoni, gli script dell’installer per partizioni e provisioning, l’immagine TWRP del Lumia 950.</li>
