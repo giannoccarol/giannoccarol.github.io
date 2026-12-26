@@ -72,9 +72,9 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261226-cityman-mainline" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-25
+              Download build 2026-12-26
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Get the installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP for Android 16</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>25 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>26 December 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, test keys</dd></div>
         <div><dt>Security patch</dt><dd>1 December 2026</dd></div>
@@ -107,17 +107,17 @@
 
       <div class="intro prose">
         <p>Android 17 for the Lumia 950 XL, on Linux 7.3. The phone launched with Windows 10 Mobile and never had an Android vendor of its own. Until now this ROM ran a 3.10 kernel; this build runs a mainline-based one, with open drivers for the display, the GPU, the cameras, the video decoder, Wi-Fi and the modem. The build with the 3.10 kernel and the Android 16 one stay available in the downloads.</p>
-        <p>LineageOS is a free, community-built Android distribution based on the Android Open Source Project, and it works without any Google apps. Android 17 has been tested on one phone so far, so some parts still need your reports.</p>
+        <p>LineageOS is a free, community-built Android distribution based on the Android Open Source Project, and it works without any Google apps. Android 17 has run on an RM-1085 and an RM-1116 so far, so some parts still need your reports.</p>
       </div>
 
       <section class="news" aria-labelledby="cityman-news">
-        <h2 id="cityman-news">New in build 2026-12-25</h2>
+        <h2 id="cityman-news">New in build 2026-12-26</h2>
         <ul>
-          <li>The kernel is Linux 7.3 in place of 3.10. Phones on an earlier Android 17 build get it from Settings &gt; System &gt; System updates, without a wipe.</li>
-          <li>Going back to the 3.10 kernel needs Format Data, so read what is still waiting for reports before you update.</li>
-          <li>The third build of the day fixes charging. Android now sees the Qi pad, and with USB Power Delivery the phone no longer connects and disconnects in a loop.</li>
-          <li>Apps that aren’t in memory open sooner: 0.55 s in place of 0.76 s, the average of 12 apps on the same phone. Animations are as smooth as before.</li>
-          <li>Google apps stay through the update. The zip measures them first, and stops before it writes anything if they don’t fit.</li>
+          <li>On the dual SIM model (RM-1116) the GPU locked up and the screen stopped for a few seconds. The kernel now gives it the settings the 3.10 one has, and the updates come from the app there too.</li>
+          <li>The camera could freeze from the second picture on, until the app was closed. It keeps going now, with both cameras. If one of the two does not answer at the start, the other one still works.</li>
+          <li>Aurora Store comes with the ROM: apps from Google Play without a Google account. If you prefer the Google apps, the error that stopped MindTheGapps in TWRP is gone.</li>
+          <li>Games that ask for the OpenGL ES 3.1 Extension Pack can start, like Sky: Children of the Light.</li>
+          <li>Phones on an earlier Android 17 build get it from Settings &gt; System &gt; System updates, without a wipe. If yours still has the 3.10 kernel, read first what is waiting for reports: going back needs Format Data.</li>
         </ul>
       </section>
 
@@ -141,6 +141,7 @@
               <li>Touch, double tap to wake</li>
               <li>Always-on display</li>
               <li>Updates between Android 17 builds from Settings &gt; System &gt; System updates, without a wipe</li>
+              <li>Aurora Store preinstalled, for the apps of Google Play without a Google account</li>
               <li>Performance profiles (Power save, Balanced, Performance)</li>
               <li>Deep sleep, with the Wi-Fi connected</li>
               <li>Bootloader menu on screen: fastboot shows the lk2nd menu (Continue, Reboot, Recovery, Bootloader, Power off), volume keys to move and the power key to select. It comes with the installer</li>
@@ -194,7 +195,7 @@
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
               <li>The loudspeaker in a call, networks other than Iliad</li>
-              <li>Dual SIM on the RM-1116: this kernel never ran on one. The update from the app stops there and leaves the phone as it is; the zip can be installed from TWRP by who wants to try it</li>
+              <li>The second SIM of the RM-1116: Settings shows it, nobody has tried it with a card yet</li>
               <li>Wired and Bluetooth headsets</li>
               <li>Wall chargers</li>
               <li>USB drives, keyboards, HDMI monitors and docks: a powered dock works on the 3.10 build, not tried with this kernel yet. If you rely on one, wait</li>
@@ -276,8 +277,8 @@
             <pre><code>fastboot boot twrp-cityman-a16.img</code></pre></li>
           <li>Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload:
-            <pre><code>adb sideload lineage-24.0-20261225-UNOFFICIAL-cityman_mainline.zip</code></pre></li>
-          <li>If you want Google apps, sideload a GApps package for Android 17 (arm64), then reboot.</li>
+            <pre><code>adb sideload lineage-24.0-20261226-UNOFFICIAL-cityman_mainline.zip</code></pre></li>
+          <li>If you want Google apps, sideload a GApps package for Android 17 (arm64) right after the ROM, without restarting the recovery, then reboot.</li>
         </ol>
 
         <h3>Manual installation</h3>
@@ -299,7 +300,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261225-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-25</a><span>GitHub release with the zip (about 1.2 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261226-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-26</a><span>GitHub release with the zip (about 1.2 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl-310">Android 17 with the 3.10 kernel, build 2026-12-21</a><span>The last build with the old kernel: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build 2026-12-13</a><span>The last Android 16 build, the one the installer takes: the zip (about 1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>For Windows, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
@@ -368,12 +369,13 @@
         <ul class="credits">
           <li><strong>davigamer987</strong> (<a href="https://github.com/msm8994-mainline">msm8994-mainline</a>): the OnePlus 2 mainline stack this build is forked from. The kernel with most of the MSM8994 work, the device tree, the radio, GPS, call audio and vibration services, the cameras (image processor drivers, libcamera pipeline and tuning), and the changes to Mesa, minigbm, v4l2_codec2 and tinyhal.</li>
           <li><strong>sonic011gamer</strong> and <strong>Android4Lumia950</strong> (djokcho, EpicLPer, j0sh1x and the community): the Lumia 950 and 950 XL mainline bring-up (display panel, dual DSI, Adreno 430, audio, charger, UC120) and the 3.10 kernel the hardware values come from.</li>
-          <li><strong>EpicLPer</strong> (Stefan Kern): octagon-next, where the PCIe reset that makes the Wi-Fi chip answer was found, and the IPA v2 driver.</li>
+          <li><strong>EpicLPer</strong> (Stefan Kern): octagon-next, where the PCIe reset that makes the Wi-Fi chip answer was found, and the IPA v2 driver. First run of this kernel on an RM-1116, with the tests that showed which GPU settings were missing.</li>
           <li><strong>Konrad Dybcio</strong> and <strong>Gustave Monce</strong>: MSM8994 and Lumia 950 and 950 XL support in mainline Linux.</li>
           <li><strong>Dmitry Baryshkov</strong>: the Qualcomm IOMMU series. <strong>Stephan Gerhold</strong> and <strong>Vincent Knecht</strong>: voice calls on mainline (q6voice). <strong>Yassine Oudjana</strong> and <strong>Alejandro Tafalla</strong>: the charger driver.</li>
           <li><strong>LineageOS Mainline</strong> (Yumi Yukimura, Aaron Kling, Sebastiano Barezzi and contributors): the common device trees, services and kernel configs. <strong>Yumi Yukimura</strong>: glib, libqmi and libqrtr on Android.</li>
           <li><strong>Mesa</strong> and <strong>freedreno</strong> (Rob Clark, Ilia Mirkin and contributors), <strong>drm_hwcomposer</strong> (Roman Stratiienko, Robert Foss and contributors), <strong>minigbm</strong>, <strong>tinyhal</strong> (Cirrus Logic): the open graphics and audio stack.</li>
           <li><strong>libcamera</strong> (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and contributors): the camera stack and its Android service. <strong>hraj9258</strong>: the IMX230 register tables and the lens protocol.</li>
+          <li><strong>AuroraOSS</strong> (Rahul Patel and contributors): Aurora Store.</li>
           <li><strong>libqmi</strong> (Aleksander Morgado and contributors), <strong>Bjorn Andersson</strong> and Linaro (rmtfs, QRTR), <strong>linux-firmware</strong> for the Wi-Fi, Bluetooth and GPU firmware, and everyone who works on the <strong>Linux kernel</strong>.</li>
         </ul>
         <h3>The builds on the 3.10 kernel</h3>
