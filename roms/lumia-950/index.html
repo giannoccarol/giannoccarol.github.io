@@ -72,9 +72,9 @@
           <h1 class="device__name" id="talkman-title">Lumia 950</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-2-talkman-mainline" data-goatcounter-click="download-rom-950">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261227-talkman-mainline" data-goatcounter-click="download-rom-950">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-26
+              Download build 2026-12-27
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Get the installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP for Android 17</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>26 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>27 December 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, own keys</dd></div>
         <div><dt>Security patch</dt><dd>1 December 2026</dd></div>
@@ -107,20 +107,20 @@
 
       <div class="intro prose">
         <p>Android 17 for the Lumia 950, on Linux 7.3. The first two builds ran the 3.10 kernel shared with the <a href="../lumia-950-xl/">Lumia 950 XL</a>. This one runs a mainline-based one, with open drivers for the display, the GPU, the cameras, the video decoder, Wi-Fi and the modem, and it owes most of it to the work on the 950 XL. The last build with the 3.10 kernel stays available in the downloads.</p>
-        <p>LineageOS is a free, community-built Android distribution based on the Android Open Source Project, and it works without any Google apps. This kernel has only run for two days on one phone, a single SIM RM-1104, so many parts still need your reports.</p>
+        <p>LineageOS is a free, community-built Android distribution based on the Android Open Source Project, and it works without any Google apps. This kernel has only run for three days on one phone, a single SIM RM-1104, so many parts still need your reports.</p>
       </div>
 
       <section class="news" aria-labelledby="talkman-news">
-        <h2 id="talkman-news">New in build 2026-12-26</h2>
-        <p>Two builds came out that day. The second one, the one to download, brings:</p>
+        <h2 id="talkman-news">New in build 2026-12-27</h2>
+        <p>It catches up with the Lumia 950 XL. Phones on an earlier Android 17 build get it from Settings &gt; System &gt; System updates, without a wipe.</p>
         <ul>
-          <li>Smooth notification shade and quick settings: the display chip puts all their layers together by itself. On time are 95 frames in 100, in the first build they were 73.</li>
-          <li>4K videos play without late frames.</li>
-          <li>Recorded videos no longer have a green line at the edge, and Bluetooth no longer gets stuck when you turn it off and on quickly.</li>
-          <li>Cameras tuned by the calibration of their modules, and less noise in the pictures taken in the dark.</li>
-          <li>The build is signed with its own keys, no longer with the public test keys. The update keeps the data.</li>
+          <li>The two-stage camera button: half press focuses, full press takes the picture. Before, the phone believed that the half press was always held.</li>
+          <li>Firefox takes the place of Jelly, the old browser. It is the file Mozilla publishes and Aurora Store keeps it up to date. The update removes Jelly with its bookmarks and history: write down what you need first.</li>
+          <li>Short and clean vibration: the motor is braked after every tap. A key of the keyboard lasts a third of what it did.</li>
+          <li>With the screen off the Wi-Fi chip looks for your networks by itself and wakes the phone up when it finds one.</li>
+          <li>The PIN pad keeps up when you type fast, and waking up from sleep takes less.</li>
         </ul>
-        <p>The first one moved the phone to Linux 7.3 from the 3.10 kernel, which was from 2013. It starts in about 35 seconds instead of a minute and a half, the front camera lost its red tint, SELinux is enforcing and Aurora Store comes with the ROM. Phones on an earlier Android 17 build get the new one from Settings &gt; System &gt; System updates, without a wipe. Read first what is waiting for reports: going back needs Format Data.</p>
+        <p>The builds of the day before moved the phone to Linux 7.3 from the 3.10 kernel, which was from 2013. It starts in about 35 seconds instead of a minute and a half, the front camera lost its red tint, SELinux is enforcing and Aurora Store comes with the ROM. If you still have the 3.10 kernel, read first what is waiting for reports: going back needs Format Data.</p>
       </section>
 
       <!-- ---------- status ---------- -->
@@ -144,6 +144,7 @@
               <li>All six CPU cores</li>
               <li>Updates between Android 17 builds from Settings &gt; System &gt; System updates, without a wipe</li>
               <li>Aurora Store preinstalled, for the apps of Google Play without a Google account</li>
+              <li>Firefox preinstalled as the browser</li>
               <li>Deep sleep, with the Wi-Fi connected</li>
               <li>Bootloader menu on screen: fastboot shows the lk2nd menu (Continue, Reboot, Recovery, Bootloader, Power off), volume keys to move and the power key to select. It comes with the installer</li>
             </ul>
@@ -269,7 +270,7 @@
       <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
         <h2 id="talkman-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261226-2-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-26</a><span>GitHub release with the zip (about 1.2 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261227-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-27</a><span>GitHub release with the zip (about 1.4 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261225-talkman" data-goatcounter-click="download-rom-950-310">Android 17 with the 3.10 kernel, build 2026-12-25</a><span>The last build with the old kernel: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip of the talkman branch, updated on 26 December 2026, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP for Android 17</a><span><code>twrp-talkman-a17.img</code>, only for the Lumia 950</span></li>
@@ -330,6 +331,7 @@
           <li><strong>Mesa</strong> and <strong>freedreno</strong> (Rob Clark, Ilia Mirkin and contributors), <strong>drm_hwcomposer</strong> (Roman Stratiienko, Robert Foss and contributors), <strong>minigbm</strong>, <strong>tinyhal</strong> (Cirrus Logic): the open graphics and audio stack.</li>
           <li><strong>libcamera</strong> (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and contributors): the camera stack and its Android service. <strong>hraj9258</strong>: the IMX230 register tables and the lens protocol.</li>
           <li><strong>AuroraOSS</strong> (Rahul Patel and contributors): Aurora Store.</li>
+          <li><strong>Mozilla</strong> and its contributors: Firefox, as they publish it.</li>
           <li><strong>libqmi</strong> (Aleksander Morgado and contributors), <strong>Bjorn Andersson</strong> and Linaro (rmtfs, QRTR), <strong>linux-firmware</strong> for the Wi-Fi, Bluetooth and GPU firmware, and everyone who works on the <strong>Linux kernel</strong>.</li>
         </ul>
         <h3>The builds on the 3.10 kernel</h3>
