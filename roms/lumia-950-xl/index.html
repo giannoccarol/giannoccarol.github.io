@@ -72,9 +72,9 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261226-2-cityman-mainline" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261227-cityman-mainline" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-26
+              Download build 2026-12-27
             </a>
             <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Get the installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/twrp-cityman-a16-20261030" data-goatcounter-click="download-twrp-950xl">TWRP for Android 16</a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>26 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>27 December 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, signed with my own keys</dd></div>
         <div><dt>Security patch</dt><dd>1 December 2026</dd></div>
@@ -111,12 +111,12 @@
       </div>
 
       <section class="news" aria-labelledby="cityman-news">
-        <h2 id="cityman-news">New in build 2026-12-26</h2>
+        <h2 id="cityman-news">New in build 2026-12-27</h2>
         <ul>
-          <li>Both cameras use the calibration of their own modules, no longer the tuning of the OnePlus 2. Indoors the pictures have much less noise and bright lights keep their detail. Dark scenes come out darker.</li>
-          <li>Recorded videos no longer have a green band along one edge, and Bluetooth starts again after a quick off and on. Before, it stayed off until a restart.</li>
-          <li>With the phone held sideways videos are turned by the display chip and not by the GPU: 1080p at 60 fps takes 807 mA instead of 1264.</li>
-          <li>The build is signed with my own keys and no longer with the public test keys of Android. The warning about them is gone, and the update keeps apps and data.</li>
+          <li>Firefox takes the place of Jelly, the old browser, which was only a frame around the system WebView. Jelly goes away with its favourites and its history, so note down what you need before you update.</li>
+          <li>Taps are short and light. The motor is stopped with a brake now, and a tap is felt for about 40 ms instead of 110. The PIN pad keeps up with your fingers.</li>
+          <li>The camera button focuses half way down and takes the picture all the way down.</li>
+          <li>If the Wi-Fi drops while the phone sleeps, its chip looks for the saved networks by itself. Every wake-up during the night is shorter too.</li>
           <li>Phones on an earlier Android 17 build get it from Settings &gt; System &gt; System updates, without a wipe. If yours still has the 3.10 kernel, read first what is waiting for reports: going back needs Format Data.</li>
         </ul>
       </section>
@@ -142,6 +142,8 @@
               <li>Always-on display</li>
               <li>Updates between Android 17 builds from Settings &gt; System &gt; System updates, without a wipe</li>
               <li>Aurora Store preinstalled, for the apps of Google Play without a Google account</li>
+              <li>Firefox as the browser. Aurora Store or Google Play keep it up to date</li>
+              <li>Vibration, with short taps</li>
               <li>Performance profiles (Power save, Balanced, Performance)</li>
               <li>Deep sleep, with the Wi-Fi connected</li>
               <li>Bootloader menu on screen: fastboot shows the lk2nd menu (Continue, Reboot, Recovery, Bootloader, Power off), volume keys to move and the power key to select. It comes with the installer</li>
@@ -153,6 +155,7 @@
               <li>Wi-Fi (QCA6174), hotspot on 2.4 and 5 GHz</li>
               <li>SIM, LTE data and SMS, tested with one SIM. Without a SIM, or before its PIN, “Emergency calls only”</li>
               <li>GPS fix outdoors</li>
+              <li>Bluetooth, tried with music</li>
             </ul>
           </div>
           <div>
@@ -169,8 +172,8 @@
               <li>Flashlight (rear LED)</li>
               <li><a href="#cityman-extras">Arco</a> preinstalled as a camera app</li>
               <li>Hardware video decoding and encoding (Venus firmware signed for this phone), up to 4K at 30 fps, screen recording</li>
-              <li>Videos in the built-in browser: H.264 with the hardware decoder, up to 1080p at 60 fps. YouTube sends VP9 there, which the CPU decodes: fine up to 720p at 60 fps</li>
-              <li>Protected video with Widevine L3, tried with Google’s test clip in the browser</li>
+              <li>Web videos in the apps that use the system WebView: H.264 with the hardware decoder, up to 1080p at 60 fps. YouTube sends VP9 there, which the CPU decodes: fine up to 720p at 60 fps</li>
+              <li>Protected video with Widevine L3, tried with Google’s test clip in the WebView</li>
             </ul>
           </div>
           <div>
@@ -196,10 +199,12 @@
             <ul class="mark is-testing">
               <li>The loudspeaker in a call, networks other than Iliad</li>
               <li>The second SIM of the RM-1116: Settings shows it, nobody has tried it with a card yet</li>
-              <li>Wired and Bluetooth headsets</li>
+              <li>Wired headsets, calls with a Bluetooth headset</li>
               <li>Wall chargers</li>
               <li>USB drives, keyboards, HDMI monitors and docks: a powered dock works on the 3.10 build, not tried with this kernel yet. If you rely on one, wait</li>
-              <li>Bluetooth devices, NFC tags and the two-stage camera button: they are on, not tried with the real thing</li>
+              <li>NFC tags: the chip is on, no tag tried yet</li>
+              <li>The camera button pressed by a finger: its two stages have been tried with simulated presses</li>
+              <li>Videos in Firefox</li>
               <li>Streaming apps like Netflix</li>
               <li>Colours of the cameras in good light</li>
               <li>Battery life over several days</li>
@@ -277,7 +282,7 @@
             <pre><code>fastboot boot twrp-cityman-a16.img</code></pre></li>
           <li>Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload:
-            <pre><code>adb sideload lineage-24.0-20261226-UNOFFICIAL-cityman_mainline.zip</code></pre></li>
+            <pre><code>adb sideload lineage-24.0-20261227-UNOFFICIAL-cityman_mainline.zip</code></pre></li>
           <li>If you want Google apps, sideload a GApps package for Android 17 (arm64) right after the ROM, without restarting the recovery, then reboot.</li>
         </ol>
 
@@ -300,7 +305,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261226-2-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-26</a><span>GitHub release with the zip (about 1.2 GB) and its SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261227-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-27</a><span>GitHub release with the zip (about 1.4 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl-310">Android 17 with the 3.10 kernel, build 2026-12-21</a><span>The last build with the old kernel: the zip (about 1.1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build 2026-12-13</a><span>The last Android 16 build, the one the installer takes: the zip (about 1 GB) and its SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>For Windows, with Full, Clean and Update modes and the LK with the bootloader menu</span></li>
@@ -375,7 +380,7 @@
           <li><strong>LineageOS Mainline</strong> (Yumi Yukimura, Aaron Kling, Sebastiano Barezzi and contributors): the common device trees, services and kernel configs. <strong>Yumi Yukimura</strong>: glib, libqmi and libqrtr on Android.</li>
           <li><strong>Mesa</strong> and <strong>freedreno</strong> (Rob Clark, Ilia Mirkin and contributors), <strong>drm_hwcomposer</strong> (Roman Stratiienko, Robert Foss and contributors), <strong>minigbm</strong>, <strong>tinyhal</strong> (Cirrus Logic): the open graphics and audio stack.</li>
           <li><strong>libcamera</strong> (Laurent Pinchart, Jacopo Mondi, Kieran Bingham and contributors): the camera stack and its Android service. <strong>hraj9258</strong>: the IMX230 register tables and the lens protocol.</li>
-          <li><strong>AuroraOSS</strong> (Rahul Patel and contributors): Aurora Store.</li>
+          <li><strong>AuroraOSS</strong> (Rahul Patel and contributors): Aurora Store. <strong>Mozilla</strong> and the contributors of Firefox: the browser.</li>
           <li><strong>libqmi</strong> (Aleksander Morgado and contributors), <strong>Bjorn Andersson</strong> and Linaro (rmtfs, QRTR), <strong>linux-firmware</strong> for the Wi-Fi, Bluetooth and GPU firmware, and everyone who works on the <strong>Linux kernel</strong>.</li>
         </ul>
         <h3>The builds on the 3.10 kernel</h3>
