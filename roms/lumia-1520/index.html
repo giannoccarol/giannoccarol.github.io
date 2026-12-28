@@ -73,9 +73,9 @@
           <h1 class="device__name" id="bandit-title">Lumia 1520</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261225-bandit" data-goatcounter-click="download-rom-1520">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261228-bandit" data-goatcounter-click="download-rom-1520">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-25
+              Download build 2026-12-28
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Get the installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a>
@@ -87,14 +87,14 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>25 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>28 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
-        <div><dt>LineageOS</dt><dd>18.1, userdebug, test keys</dd></div>
+        <div><dt>LineageOS</dt><dd>18.1, userdebug, signed with my own keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
         <div><dt>Kernel</dt><dd>3.4.113, LineageOS msm8974</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 800 (MSM8974)</dd></div>
         <div><dt>Codename</dt><dd>bandit</dd></div>
-        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+        <div><dt>SELinux</dt><dd>Enforcing</dd></div>
       </dl>
 
       <ul class="onthispage" aria-label="On this page">
@@ -112,13 +112,13 @@
       </div>
 
       <section class="news" aria-labelledby="bandit-news">
-        <h2 id="bandit-news">New in build 2026-12-25</h2>
+        <h2 id="bandit-news">New in build 2026-12-28</h2>
         <ul>
+          <li>It should stop the freezes and restarts with the screen off. The last processor core could turn off the shared cache while another core was still going to sleep. The kernel now waits for the other cores, as Windows does. On our 1520 a test that froze the old kernel now passes.</li>
+          <li>SELinux is enforcing, and the system apps are signed with my own keys instead of the public test keys. The update keeps apps and data.</li>
+          <li>Rear camera: noise, sharpness, tones and the rest position of the lens follow the original camera data. Dark areas show more detail and there is less grain. In video the sensor is read faster, so moving things lean less, and the optical stabiliser uses its video mode.</li>
+          <li>Louder loudspeaker, with the same level and limiter as on Windows.</li>
           <li>From build 2026-11-25 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
-          <li>Apps should open much faster with the Google apps installed. When memory ran short the kernel threw away the code of the running apps and read it again from storage, over and over. The fix comes from the <a href="../lumia-930/">Lumia 930</a>, which has the same kernel and the same 2 GB of memory: there apps now open two to three times faster. It was not tried on a 1520 before publishing.</li>
-          <li>The compressed swap in memory goes from 512 MB to 1 GB and uses all four cores instead of one.</li>
-          <li>From the Android 16 work by Dávid Balatoni on the 930: one app short of memory no longer keeps the whole system waiting.</li>
-          <li>From build 2026-12-19: 32 apps kept in the background instead of 64, against the freezes from full memory.</li>
         </ul>
       </section>
 
@@ -193,9 +193,9 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
-              <li>Freezes and restarts: build 2026-12-19 went back to 32 apps in the background and build 2026-12-25 copes better with full memory, but no tester has confirmed yet that they are gone</li>
-              <li>The memory changes of build 2026-12-25: measured on the 930, not tried on a 1520 yet</li>
-              <li>The camera changes of build 2026-11-25 (video exposure, 1080p at 60 fps): measured on the 930, not tried on a 1520 yet</li>
+              <li>Freezes and restarts with the screen off: fixed on our 1520 in build 2026-12-28, no tester has confirmed it yet</li>
+              <li>Calls, mobile data and GPS with SELinux enforcing: they worked before, the test phone has no SIM to try them again</li>
+              <li>The new camera settings outdoors, and the stabiliser while you walk</li>
               <li>The thermal limits at their real temperatures</li>
               <li>Updates through the Updater with Google apps installed: the test phone has none</li>
               <li>Incoming calls</li>
@@ -210,7 +210,6 @@
             <h3 class="status-title">Not working yet</h3>
             <ul class="mark is-broken">
               <li>No deep sleep on this firmware: the CPU now powers down between wakeups, but standby still drains the battery faster than on Windows</li>
-              <li>SELinux is permissive</li>
             </ul>
           </div>
         </div>
@@ -279,7 +278,7 @@
             <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>First install only: Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload. The transfer stopping around 47% is normal.
-            <pre><code>adb sideload lineage-18.1-20261225-UNOFFICIAL-bandit.zip</code></pre></li>
+            <pre><code>adb sideload lineage-18.1-20261228-UNOFFICIAL-bandit.zip</code></pre></li>
           <li>Reboot.</li>
         </ol>
 
@@ -299,7 +298,7 @@
       <section class="block" id="bandit-downloads" aria-labelledby="bandit-downloads-title">
         <h2 id="bandit-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261225-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-25</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261228-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-28</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261219-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build 2026-12-19</a><span>The previous build, to go back: sideload it without a wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>For Windows and Linux, with Full, Clean and Update modes</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, downloaded by the installer when it’s missing</span></li>
@@ -372,6 +371,7 @@
           <li><strong>René Lergner</strong> (HeathCliff): WPinternals; <strong>AkariRiku</strong> and <strong>joaozittoo</strong>: the RM-1085 donor files.</li>
           <li><strong>WOA-Project</strong> and the <strong>Legacy Portable Computing Wiki</strong>: unlock guides.</li>
           <li><strong>Android4Lumia950</strong> (djokcho, EpicLPer, j0sh1x, sonic011gamer and the community): the Lumia Android installer used as the model for the boot chain and partition layout, and the 950 XL work reused here (modem bring-up, UIM bootstrap).</li>
+          <li><strong>Gustave Monce</strong> (WOA-Project) and <strong>sonic011gamer</strong> (Lumia-Drivers): their work on the Lumia drivers, used to compare camera, loudspeaker and power management with Windows.</li>
           <li><strong>msm8974-mainline</strong> and <strong>postmarketOS</strong>.</li>
           <li><strong>LineageOS</strong> and <strong>TheMuppets</strong>: the msm8974 kernel, the OnePlus One (bacon) and msm8974-common trees and blobs, the legacy NXP NFC stack.</li>
           <li><strong>NXP</strong> (Sylvain Fonteneau): the Android PN544 kernel driver.</li>
