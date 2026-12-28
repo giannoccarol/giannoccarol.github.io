@@ -1,4 +1,4 @@
-// "Get me a coffee" on the phone pages: draws the cups in the tiles and opens PayPal with the chosen amount. The
+// "Get me a coffee" on the ROM and app pages: draws the cups in the tiles and opens PayPal with the chosen amount. The
 // section stays hidden without JavaScript or while LINK is empty. tools/coffee-link.py fills LINK.
 //
 // The PayPal name never stands in the pages or here as readable text: programs that collect payment links look for

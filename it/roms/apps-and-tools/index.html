@@ -25,8 +25,9 @@
   <link rel="icon" href="../../../assets/img/favicon.svg?v=372e58398f" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=0f5363e92f">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=dc2468095a">
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=2961dda77b">
   <script src="../../../assets/js/theme.js?v=faca456514" defer></script>
+  <script src="../../../assets/js/coffee.js?v=d3b5d7d3d0" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -106,6 +107,22 @@
         </li>
       </ul>
       </div>
+    </section>
+
+    <!-- ---------- coffee (hidden until coffee.js shows it) ---------- -->
+
+    <section class="coffee" id="arco-coffee" aria-labelledby="arco-coffee-title" data-nosnippet hidden>
+      <div class="coffee__head">
+        <h2 id="arco-coffee-title">Offrimi un caffè</h2>
+        <p>Ci lavoro nel tempo libero. Se ti va, scegli la tazza.</p>
+      </div>
+      <div class="coffee__tiles">
+        <button type="button" data-cup="espresso" data-amount="2" data-goatcounter-click="coffee-arco-2"><strong>2 €</strong><span>Un espresso</span></button>
+        <button type="button" data-cup="cappuccino" data-amount="5" data-goatcounter-click="coffee-arco-5"><strong>5 €</strong><span>Un cappuccino</span></button>
+        <button type="button" data-cup="moka" data-amount="10" data-goatcounter-click="coffee-arco-10"><strong>10 €</strong><span>Una moka</span></button>
+        <button type="button" data-cup="empty" data-goatcounter-click="coffee-arco-free"><strong class="is-words">Quanto vuoi</strong><span>Cifra libera</span></button>
+      </div>
+      <p class="coffee__note">Il caffè è per il mio tempo, le ore passate a scrivere Arco e le altre app di questa pagina e a risolverne i problemi. Sono gratis e open source. In cambio non ci sono assistenza o versioni in anticipo. Si apre PayPal con la cifra già scritta, quella libera la scrivi tu.</p>
     </section>
   </main>
 
