@@ -73,9 +73,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.10-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.11-testkeys" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la 0.3.10
+              Scarica la 0.3.11
             </a>
             <a class="button" href="#q20-install">Guida all’installazione</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Progetto originale: bb2droid</a>
@@ -87,7 +87,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima versione</dt><dd>0.3.10, 25 dicembre 2026</dd></div>
+        <div><dt>Ultima versione</dt><dd>0.3.11, 28 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, chiavi di test AOSP</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>5 febbraio 2024</dd></div>
@@ -113,15 +113,16 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">Novità della 0.3.10</h2>
+        <h2 id="q20-news">Novità della 0.3.11</h2>
         <ul>
-          <li>Android parte anche senza un computer collegato al cavo USB. La 0.3.9 parte solo con il computer collegato: senza, il telefono resta fermo un minuto e torna in BB10. Salta la 0.3.9.</li>
-          <li>Se hai la 0.3.9: collega il telefono a un computer, avvia Android e aggiorna da Impostazioni, Sistema, Avanzate, Aggiornamento di sistema, oppure lancia il nuovo installer sul computer. App e file restano.</li>
-          <li>La 0.3.10 ha girato su un SQC100-1 il 25 dicembre, installata da Android, e il telefono è partito senza cavo.</li>
-          <li>Dalla 0.3.9: la fotocamera posteriore mette a fuoco da sola e scatta con tutti gli 8 megapixel (3280 × 2464), anche foto quadrate o verticali. Se hai già usato la fotocamera con la 0.3.8, scegli una volta la dimensione alla voce “Dimensioni immagine” delle sue impostazioni.</li>
+          <li>Chiamate, SMS e dati mobili con Android. Metti la SIM, scrivi il PIN quando Android lo chiede e il Classic torna a essere un telefono. Android trova da solo l’APN dell’operatore e mostra LTE in alto.</li>
+          <li>Le chiamate passano su 3G o 2G, perché il VoLTE non c’è ancora, e alla fine il telefono torna su LTE. Dove l’operatore li ha spenti entrambi, non si può chiamare.</li>
+          <li>Non farci conto per le chiamate di emergenza: il numero passa al modem come gli altri, ma nessuno l’ha provato.</li>
+          <li>La modalità aereo spegne i dati mobili, ma il modem resta collegato alla rete. In aereo spegni il telefono.</li>
+          <li>Provata su un SQC100-1 il 28 dicembre: una chiamata, un SMS e i dati mobili con le build di prova e la SIM di un operatore. La release vera e propria è stata installata lì senza SIM e con un computer collegato al cavo USB. Due correzioni dell’ultimo momento, il PIN chiesto due volte e i dati mobili dopo la modalità aereo, non sono ancora state provate con una SIM vera.</li>
+          <li>Mora 10 Launcher 0.7.19.</li>
+          <li>Dalla 0.3.10: Android parte senza un computer collegato al cavo USB. Se hai la 0.3.9, collega il telefono a un computer, avvia Android e aggiorna da lì.</li>
           <li>Dalla 0.3.9: quello che scrivi non arriva più a una riga di comando nascosta di Android, e un’app non può più impostare qualunque proprietà di sistema. Tutte le release fino alla 0.3.8 avevano entrambe le falle, quindi aggiorna.</li>
-          <li>Dalla 0.3.9: quando la GPU non parte, Android disegna in software invece di restare sull’immagine di avvio. Il passo che prepara il firmware ha un tempo massimo e un secondo tentativo.</li>
-          <li>Dalla 0.3.8 e dalla 0.3.7: funzionano entrambe le fotocamere, Android si aggiorna da solo da Impostazioni, Sistema, Avanzate, Aggiornamento di sistema, e Spegni spegne davvero il telefono, passando da BB10.</li>
         </ul>
       </section>
 
@@ -225,6 +226,8 @@
           <div class="callout">
             <h3 class="status-title">Sperimentale</h3>
             <ul class="mark is-experimental">
+              <li>Chiamate in uscita su 3G o 2G con la voce nella capsula, SMS e dati mobili su LTE, visti con la SIM di un operatore</li>
+              <li>Il PIN della SIM nella schermata di blocco di Android, e l’APN dell’operatore trovato da solo</li>
               <li>Il browser di serie apre le pagine ma le disegna male</li>
               <li>USB: adb funziona, il trasferimento file no</li>
               <li>La ricarica parte e si ferma come fa BB10, solo con i valori di BB10</li>
@@ -233,6 +236,9 @@
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
             <ul class="mark is-testing">
+              <li>Le chiamate in arrivo, il vivavoce in chiamata e gli SMS ricevuti. Il progetto originale ha visto funzionare chiamate in arrivo e SMS ricevuti sul suo telefono</li>
+              <li>Altri operatori, una SIM senza PIN e il roaming</li>
+              <li>La 0.3.11 e i suoi dati mobili senza un computer collegato al cavo USB</li>
               <li>Il Wi-Fi su un Classic diverso dall’SQC100-1 e la più piccola delle due memorie interne, novità della 0.3.6</li>
               <li>La fotocamera posteriore di un Classic con l’altro sensore, un Samsung S5K3H7. Il telefono su cui si provano le release ha un OmniVision OV8835</li>
               <li>Un aggiornamento da Android con la memoria piena</li>
@@ -250,8 +256,11 @@
           <div class="callout">
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
-              <li>Chiamate, SMS, dati mobili e GPS. Il progetto originale ha chiamate, SMS e dati funzionanti sul suo telefono con un kernel di test; niente di questo è in questa release</li>
-              <li>Capsula e auricolari</li>
+              <li>VoLTE</li>
+              <li>Le chiamate di emergenza non sono mai state provate: non farci conto</li>
+              <li>Una modalità aereo che spenga il modem: per ora spegne solo i dati mobili</li>
+              <li>GPS e cuffie</li>
+              <li>Senza SIM la schermata di blocco dice “Invalid Card”, senza conseguenze</li>
               <li>Sospensione: il kernel resta sveglio, quindi la batteria si scarica più in fretta che su BB10</li>
               <li>NFC, radio FM e uscita video</li>
               <li>SELinux è permissivo e i dati utente non sono cifrati</li>
@@ -311,9 +320,9 @@
           <li>Rendi root il telefono con AutoRoot e aspetta la sua catena di root, circa due minuti e mezzo dopo ogni avvio di BB10.</li>
           <li>Collega il telefono via USB e prepara il modo per entrarci, come spiega il README.</li>
           <li>Scarica lo zip e il suo <code>.sha256</code>, controllalo e scompattalo:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.10-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.10-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.10-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.11-testkeys-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.11-testkeys-standard-test-keys.zip
+cd bb2droid-0.3.11-testkeys-standard-test-keys</code></pre></li>
           <li>Con il telefono sbloccato e lo schermo acceso, controllalo, poi installa:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -335,8 +344,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.10-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.10</a><span>Release su GitHub con lo zip (578 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.7-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.7</a><span>La release precedente</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.11-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.11</a><span>Release su GitHub con lo zip (592 MB, la release e l’installer) e il suo <code>.sha256</code>. Il driver della GPU non è nello zip: lo scarica l’installer</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.10-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.10</a><span>La release precedente</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Il root per BB10, dal canale Telegram dei suoi autori; è lavoro loro, non di questo progetto</span></li>
         </ul>
       </section>
@@ -398,8 +407,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
         <h2 id="q20-credits-title">Crediti</h2>
         <p class="prose">Questo port si regge sul lavoro di molte persone. Grazie a tutti.</p>
         <ul class="credits">
-          <li><strong>meowingwhitey</strong> e gli autori di bb2droid: il passaggio da BB10, l’avvio del kernel e l’audio, il boot chooser, l’installer, il device tree Android da cui viene quello del fork, e la ricerca dietro a tutto questo; il driver della fotocamera e la sua parte Android, la torcia, la ricarica come fa BB10, il driver del LED di notifica e le correzioni del kernel di questa release.</li>
-          <li><strong>Alex Nguyen</strong> (vietsman/bb2droid): le differenze tra i modelli di Classic, il filtro del touch contro il tremolio e alcune correzioni dell’app Boot Chooser; <strong>lvdanseni</strong> (lvdanseni/bb2droid): la causa dei video neri, l’orologio di BB10 in Android e il processore rallentato a schermo spento.</li>
+          <li><strong>meowingwhitey</strong> e gli autori di bb2droid: il passaggio da BB10, l’avvio del kernel e l’audio, il boot chooser, l’installer, il device tree Android da cui viene quello del fork, e la ricerca dietro a tutto questo; il driver della fotocamera e la sua parte Android, la torcia, la ricarica come fa BB10, il driver del LED di notifica, le correzioni del kernel di questa release, e il driver del modem, l’interfaccia radio e la voce delle chiamate.</li>
+          <li><strong>Alex Nguyen</strong> (vietsman/bb2droid): le differenze tra i modelli di Classic, il filtro del touch contro il tremolio, alcune correzioni dell’app Boot Chooser e l’idea di far passare i numeri di emergenza; <strong>lvdanseni</strong> (lvdanseni/bb2droid): la causa dei video neri, l’orologio di BB10 in Android e il processore rallentato a schermo spento.</li>
           <li><strong>AutoRoot</strong> (bb10.root.sx): l’accesso root su BB10, da cui parte tutto, e il meccanismo di avvio degli add-on che usa il boot chooser; <strong>bb10mt</strong>: lo strumento di flash usato per il root del telefono.</li>
           <li>Chi ha conservato il <strong>BlackBerry 10 Native SDK</strong> dopo che il produttore ha smesso di distribuirlo.</li>
           <li><strong>LineageOS</strong>: LineageOS 18.1 e il kernel msm8x60 di partenza; <strong>l’Android Open Source Project</strong>.</li>
