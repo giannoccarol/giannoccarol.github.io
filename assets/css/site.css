@@ -2264,6 +2264,221 @@ button.button:disabled {
 
 /* ---------- footer ---------- */
 
+/* ---------- coffee ("Get me a coffee" on the phone pages) ----------
+   Tiles like those of the home page, over its field of dots. assets/js/coffee.js draws the cups and shows the section. */
+
+.coffee {
+  --dot: var(--line-strong);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.coffee__head {
+  position: relative;
+  isolation: isolate;
+  padding: 1.75rem 0 1.6rem;
+}
+
+/* quiet behind the words, livelier on the right, like the dots of the home page */
+.coffee__head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 80%);
+  mask-image: linear-gradient(90deg, transparent 45%, #000 80%);
+}
+
+.coffee__head h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  letter-spacing: -0.005em;
+  line-height: 0.92;
+}
+
+.coffee__head p {
+  margin: 1rem 0 0;
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.coffee__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.coffee__tiles button {
+  --drink: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 230px;
+  padding: 1.1rem 1.1rem 0.95rem;
+  border: 0;
+  overflow: hidden;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.coffee__tiles button:nth-child(even) {
+  background: var(--raised-2);
+}
+
+.coffee__tiles button:hover,
+.coffee__tiles button:focus-visible,
+.coffee__tiles button:active {
+  --drink: var(--on-accent);
+  --dot: rgb(0 0 0 / 0.42);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.coffee__tiles button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+}
+
+.coffee__tiles strong,
+.coffee__tiles span {
+  position: relative;
+  z-index: 1;
+}
+
+.coffee__tiles strong {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 4.5rem;
+  letter-spacing: -0.005em;
+  line-height: 0.86;
+}
+
+.coffee__tiles .is-words {
+  max-width: 3.2em;
+  font-size: 2.9rem;
+  line-height: 0.9;
+}
+
+.coffee__tiles span {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.coffee__tiles svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 282px;
+  height: 230px;
+}
+
+.coffee__dot {
+  fill: var(--dot);
+}
+
+.coffee__steam,
+.coffee__drink {
+  fill: var(--drink);
+}
+
+.coffee__drink {
+  transform: translateY(var(--rest));
+}
+
+button:hover .coffee__drink,
+button:focus-visible .coffee__drink,
+button:active .coffee__drink {
+  transform: translateY(var(--full));
+}
+
+.coffee__note {
+  margin: 1.25rem 0 0;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+/* four narrow tiles: the name goes under the amount, away from the saucer */
+@media (max-width: 82rem) {
+  .coffee__tiles button {
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .coffee__steam.is-wide {
+    display: none;
+  }
+}
+
+@media (max-width: 74rem) {
+  .coffee__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .coffee__head::before {
+    opacity: 0.45;
+  }
+
+  .coffee__tiles button {
+    justify-content: flex-start;
+    gap: 0.45rem;
+    height: 188px;
+    padding: 0.95rem 0.9rem;
+  }
+
+  .coffee__tiles strong {
+    font-size: 3.4rem;
+  }
+
+  .coffee__tiles .is-words {
+    font-size: 2.15rem;
+  }
+
+  .coffee__tiles span {
+    font-size: 0.94rem;
+  }
+
+  .coffee__tiles svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* the name of the tile stands here */
+  .coffee__steam.is-wide {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coffee__tiles button {
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .coffee__drink {
+    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .coffee__steam {
+    animation: coffee-steam 3s ease-in-out infinite;
+  }
+
+  @keyframes coffee-steam {
+    50% {
+      opacity: 0.18;
+    }
+  }
+}
+
 .footer {
   margin-top: 6rem;
   padding-top: 1.5rem;
