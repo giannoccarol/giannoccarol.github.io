@@ -72,11 +72,11 @@
           <h1 class="device__name" id="talkman-title">Lumia 950</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261227-talkman-mainline" data-goatcounter-click="download-rom-950">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-talkman-mainline" data-goatcounter-click="download-rom-950">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Scarica la build 2026-12-27
+              Scarica la build 2026-12-28
             </a>
-            <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Scarica l’installer</a>
+            <a class="button" href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950">Scarica l’installer</a>
             <a class="button" href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a>
           </div>
         </div>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>27 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>28 dicembre 2026</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi proprie</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
@@ -107,20 +107,21 @@
 
       <div class="intro prose">
         <p>Android 17 per il Lumia 950, su Linux 7.3. Le prime due build usavano il kernel 3.10, lo stesso del <a href="../lumia-950-xl/">Lumia 950 XL</a>. Questa ne usa uno derivato da mainline, con driver aperti per lo schermo, la GPU, le fotocamere, il decodificatore video, il Wi-Fi e il modem, e lo deve quasi tutto al lavoro sul 950 XL. L’ultima build col kernel 3.10 resta disponibile nei download.</p>
-        <p>LineageOS è una distribuzione Android libera e sviluppata dalla community, basata sull’Android Open Source Project, e funziona senza app Google. Questo kernel ha girato solo tre giorni su un telefono, un RM-1104 a singola SIM, quindi molte parti aspettano ancora le vostre prove.</p>
+        <p>LineageOS è una distribuzione Android libera, fatta dalla comunità a partire dall’Android Open Source Project, e funziona senza app di Google. Questo kernel l’ho provato su un telefono solo, un RM-1104 con una SIM, quindi molte parti hanno ancora bisogno delle vostre prove.</p>
       </div>
 
       <section class="news" aria-labelledby="talkman-news">
-        <h2 id="talkman-news">Novità della build 2026-12-27</h2>
-        <p>Riporta il 950 alla pari col Lumia 950 XL. I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza wipe.</p>
+        <h2 id="talkman-news">Novità della build 2026-12-28</h2>
         <ul>
-          <li>Il tasto fotocamera a doppia corsa: a metà mette a fuoco, fino in fondo scatta. Prima il telefono credeva che la mezza corsa fosse sempre premuta.</li>
-          <li>Firefox prende il posto di Jelly, il vecchio browser. È il file pubblicato da Mozilla e Aurora Store lo tiene aggiornato. L’aggiornamento toglie Jelly con i suoi segnalibri e la cronologia: prima segnati quello che ti serve.</li>
-          <li>Vibrazione corta e pulita: il motore viene frenato dopo ogni tocco. Un tasto della tastiera dura un terzo di prima.</li>
-          <li>A schermo spento il chip Wi-Fi cerca da solo le tue reti e sveglia il telefono quando ne trova una.</li>
-          <li>La tastiera del PIN sta al passo quando scrivi in fretta, e il risveglio dal sonno è più breve.</li>
+          <li>Con un’app della fotocamera aperta il consumo scende di circa il 15%: i fotogrammi ora passano dalla cache del processore. Da sveglio e collegato al Wi-Fi il telefono consuma circa 10 mA in meno.</li>
+          <li>L’altoparlante non ammutolisce più. Veniva spento mentre suonava appena finiva una registrazione o un altro suono, e restava muto fino alla riproduzione dopo.</li>
+          <li>Le chiamate usano la taratura del telefono per i microfoni, l’eco e i passi del volume.</li>
+          <li>Impostazioni, Batteria, Informazioni sulla batteria dice quanto tiene ancora la batteria rispetto a una nuova, dopo la prima ricarica da metà o meno fino al 100%. La percentuale si aggiorna anche mentre il telefono dorme.</li>
+          <li>Se il chip del Wi-Fi si blocca, il telefono torna in rete da solo.</li>
+          <li>Sul mio telefono la ricarica Qi si fermava dopo pochi secondi. Il caricatore ora ha un’impostazione del kernel 3.10, dove funzionava: non è ancora provata su una base, fatemi sapere come va.</li>
+          <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati. Se il tuo ha ancora il kernel 3.10, leggi prima che cosa è ancora da provare: per tornare indietro serve Format Data.</li>
         </ul>
-        <p>Le build del giorno prima hanno portato il telefono a Linux 7.3 dal kernel 3.10, che era del 2013. Si avvia in circa 35 secondi invece di un minuto e mezzo, la fotocamera frontale ha perso la dominante rossa, SELinux è enforcing e Aurora Store è compreso nella ROM. Se hai ancora il kernel 3.10, prima leggi che cosa aspetta le vostre prove: per tornare indietro serve Format Data.</p>
+        <p>Dal 26 dicembre il telefono usa Linux 7.3 al posto del kernel 3.10, che era del 2013. Si avvia in circa 35 secondi invece di un minuto e mezzo, la fotocamera frontale non tende più al rosso, SELinux è in enforcing e la ROM porta con sé Firefox e Aurora Store. Da una build più vecchia l’aggiornamento toglie Jelly, il browser di prima, con i suoi preferiti e la cronologia: segnati prima quello che ti serve.</p>
       </section>
 
       <!-- ---------- status ---------- -->
@@ -161,6 +162,7 @@
             <h4>Fotocamera e sensori</h4>
             <ul class="mark is-works">
               <li>Fotocamera posteriore e frontale, registrazione video</li>
+              <li>Tasto della fotocamera a due corse: a metà mette a fuoco, fino in fondo scatta</li>
               <li>Torcia (LED posteriore)</li>
               <li><a href="../apps-and-tools/">Arco</a> preinstallata come app fotocamera</li>
               <li>Decodifica video in hardware fino al 4K a 30 fps, registrazione fino a 1080p</li>
@@ -179,17 +181,18 @@
         <div class="callouts">
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
-            <p>Col kernel 3.10, a chi l’ha provata funzionavano GPS, cuffie Bluetooth, NFC e doppio tocco per riattivare. Con questo nessuno li ha ancora provati su un Lumia 950.</p>
+            <p>Col kernel 3.10 a un tester funzionavano GPS, cuffie Bluetooth e doppio tocco per accendere lo schermo. Con questo nessuno li ha ancora provati su un Lumia 950.</p>
             <ul class="mark is-testing">
               <li>Il vivavoce in chiamata: col kernel 3.10 dall’altra parte si sentiva l’eco</li>
               <li>Chiamate e SMS in arrivo, operatori diversi da Iliad</li>
               <li>Cuffie col filo e Bluetooth</li>
-              <li>GPS all’aperto, tag NFC, doppio tocco per riattivare</li>
+              <li>GPS all’aperto, doppio tocco per accendere lo schermo</li>
               <li>L’hotspot, i video protetti</li>
-              <li>Caricatori da muro e ricarica Qi</li>
+              <li>Caricatori da muro</li>
+              <li>La ricarica Qi, che nelle build prima si fermava dopo pochi secondi</li>
+              <li>La salute della batteria in Impostazioni dopo una ricarica intera su questa build</li>
               <li>Chiavette, tastiere, monitor HDMI e dock</li>
               <li>Schede microSD</li>
-              <li>Il tasto fotocamera a due stadi</li>
               <li>App Google</li>
               <li>Il dual SIM RM-1118</li>
               <li>Un’installazione pulita di questa build: finora è stata messa solo sopra un’altra</li>
@@ -199,6 +202,7 @@
           <div class="callout">
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
+              <li>L’NFC vede una tessera e la perde prima di riuscire a leggerla</li>
               <li>La fotocamera dell’iride, e con lei lo Sblocco con l’iride: per questo kernel non c’è ancora il driver</li>
               <li>Dopo un’accensione da spento la porta USB-C a volte non vede dock e adattatori. Basta un riavvio</li>
             </ul>
@@ -214,7 +218,7 @@
 
         <h3>Con l’installer (consigliato)</h3>
         <div class="prose">
-          <p>L’installer è quello del 950 XL, su un branch suo: conosce i due telefoni, controlla quale è collegato e si ferma se è quello sbagliato. Installa il bootloader, le partizioni Android, la TWRP, il modem e la ROM. Su un Lumia 950 è stato usato una volta, con una build 3.10, da Linux e un passo alla volta: il suo <a href="https://github.com/giannoccarol/installer-cityman-a16/blob/talkman/README.md">README</a> ha quei passi, con il bootloader provato in RAM prima di scriverlo.</p>
+          <p>L’installer è quello del 950 XL: chiede che telefono hai, controlla quello collegato e si ferma se è quello sbagliato. Installa il bootloader, le partizioni di Android, la TWRP, il modem e la ROM. Su un Lumia 950 l’ho usato una volta, con una build 3.10, da Linux e un passo alla volta: il suo <a href="https://github.com/giannoccarol/installer-cityman-a16/blob/main/README.md">README</a> ha quei passi, con il bootloader provato in RAM prima di scriverlo.</p>
           <p>Ti servono:</p>
           <ul>
             <li>Un PC con Windows 10 o 11</li>
@@ -270,9 +274,9 @@
       <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
         <h2 id="talkman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261227-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-27</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-28</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261225-talkman" data-goatcounter-click="download-rom-950-310">Android 17 col kernel 3.10, build 2026-12-25</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
-          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/talkman.zip" data-goatcounter-click="installer-950">Installer</a><span>Zip del branch talkman, aggiornato il 26 dicembre 2026, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>
+          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/main.zip" data-goatcounter-click="installer-950">Installer</a><span>Uno zip solo per il Lumia 950 e il 950 XL, aggiornato il 28 dicembre 2026, con le modalità Full, Clean e Update e l’LK col menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a><span><code>twrp-talkman-a17.img</code>, solo per il Lumia 950</span></li>
         </ul>
       </section>
@@ -311,7 +315,7 @@
           <li><a href="https://github.com/giannoccarol/android_packages_apps_CitymanParts/tree/lineage-24-cityman">CitymanParts</a><span>Profili prestazioni, branch lineage-24-cityman</span></li>
           <li><a href="https://github.com/krazey/ims">krazey/ims</a><span>Stack IMS per il VoLTE, con una patch nel manifest locale</span></li>
           <li><a href="https://github.com/giannoccarol/lk2nd-cityman/tree/talkman">lk1st</a><span>lk2nd, branch talkman, con il driver del pannello del Lumia 950</span></li>
-          <li><a href="https://github.com/giannoccarol/installer-cityman-a16/tree/talkman" data-goatcounter-click="installer-950">Installer</a><span>Branch talkman, con l’LK che installa</span></li>
+          <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950">Installer</a><span>Per Windows, con l’LK che installa</span></li>
         </ul>
       </section>
 
