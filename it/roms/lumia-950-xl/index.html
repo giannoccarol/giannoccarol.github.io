@@ -72,7 +72,7 @@
           <h1 class="device__name" id="cityman-title">Lumia 950 XL</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261228-cityman-mainline" data-goatcounter-click="download-rom-950xl">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261228-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build 2026-12-28
             </a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>28 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>28 dicembre 2026, terza build</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, firmata con le mie chiavi</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
@@ -113,12 +113,18 @@
       <section class="news" aria-labelledby="cityman-news">
         <h2 id="cityman-news">Novità della build 2026-12-28</h2>
         <ul>
+          <li>Il collegamento col chip del Wi-Fi aveva errori di continuo, per colpa di un risparmio energetico che il kernel 3.10 tiene spento. Ora è spento anche qui.</li>
+          <li>Con la batteria debole i core veloci rallentano, e sotto 3,1 V il telefono si spegne in ordine invece che di colpo. Questi limiti li aveva anche il kernel 3.10.</li>
+          <li>Risparmio energetico e Bilanciato tengono spenti due dei quattro core veloci. In Bilanciato le app si aprono nello stesso tempo e le animazioni sono fluide come con tutti e otto.</li>
+          <li>Spegnere o riavviare il telefono dal menu richiede circa 11 secondi in meno.</li>
+          <li>La fotocamera legge i fotogrammi passando dalla cache del processore. Sul Lumia 950 con un’app della fotocamera aperta il consumo scende di circa il 15%, qui non l’ho ancora misurato.</li>
           <li>L’altoparlante non ammutolisce più. Veniva spento mentre suonava appena finiva una registrazione o un altro suono, e restava muto fino alla riproduzione dopo.</li>
           <li>Le chiamate sulla seconda SIM dell’RM-1116 ora dovrebbero avere l’audio: il telefono chiedeva la voce della prima linea. Non ho un telefono dual SIM, quindi fammi sapere come va.</li>
           <li>Le chiamate usano la taratura del telefono per i microfoni, l’eco e i passi del volume.</li>
           <li>Impostazioni, Batteria, Informazioni sulla batteria dice quanto tiene ancora la batteria rispetto a una nuova, dopo la prima ricarica da metà o meno fino al 100%. La percentuale si aggiorna anche mentre il telefono dorme.</li>
           <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati. Se il tuo ha ancora il kernel 3.10, leggi prima che cosa è ancora da provare: per tornare indietro serve Format Data.</li>
         </ul>
+        <p>Il 28 dicembre le build sono state tre e questa è l’ultima. I primi cinque punti nella prima non ci sono.</p>
       </section>
 
       <!-- ---------- status ---------- -->
@@ -305,7 +311,7 @@
       <section class="block" id="cityman-downloads" aria-labelledby="cityman-downloads-title">
         <h2 id="cityman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261228-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-28</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_cityman_mainline/releases/tag/lineage-24.0-20261228-3-cityman-mainline" data-goatcounter-click="download-rom-950xl">ROM, Android 17, build 2026-12-28</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-24.0-20261221-cityman" data-goatcounter-click="download-rom-950xl-310">Android 17 col kernel 3.10, build 2026-12-21</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_cityman/releases/tag/lineage-23.2-20261213-cityman" data-goatcounter-click="download-rom-950xl-a16">Android 16, build del 13/12/2026</a><span>L’ultima build Android 16, quella che usa l’installer: lo zip (circa 1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">Installer</a><span>Per Windows, con le modalità Full, Clean e Update e l’LK con il menu del bootloader</span></li>

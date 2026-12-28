@@ -72,7 +72,7 @@
           <h1 class="device__name" id="talkman-title">Lumia 950</h1>
           <p class="device__meta"><span>LineageOS 24.0, Android 17</span><span class="status is-works">Disponibile</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-talkman-mainline" data-goatcounter-click="download-rom-950">
+            <a class="button button--primary" href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-2-talkman-mainline" data-goatcounter-click="download-rom-950">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build 2026-12-28
             </a>
@@ -86,7 +86,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Ultima build</dt><dd>28 dicembre 2026</dd></div>
+        <div><dt>Ultima build</dt><dd>28 dicembre 2026, seconda build</dd></div>
         <div><dt>Android</dt><dd>17 (CP2A.260605.016)</dd></div>
         <div><dt>LineageOS</dt><dd>24.0, userdebug, chiavi proprie</dd></div>
         <div><dt>Patch di sicurezza</dt><dd>1 dicembre 2026</dd></div>
@@ -113,14 +113,17 @@
       <section class="news" aria-labelledby="talkman-news">
         <h2 id="talkman-news">Novità della build 2026-12-28</h2>
         <ul>
+          <li>Il collegamento col chip del Wi-Fi aveva errori di continuo, per colpa di un risparmio energetico che il kernel 3.10 tiene spento. Ora è spento anche qui. Se il chip si blocca lo stesso, il telefono torna in rete da solo.</li>
+          <li>Con la batteria debole i due core veloci rallentano, e sotto 3,1 V il telefono si spegne in ordine invece che di colpo. Questi limiti li aveva anche il kernel 3.10.</li>
+          <li>Spegnere o riavviare il telefono dal menu richiede circa 11 secondi in meno.</li>
           <li>Con un’app della fotocamera aperta il consumo scende di circa il 15%: i fotogrammi ora passano dalla cache del processore. Da sveglio e collegato al Wi-Fi il telefono consuma circa 10 mA in meno.</li>
           <li>L’altoparlante non ammutolisce più. Veniva spento mentre suonava appena finiva una registrazione o un altro suono, e restava muto fino alla riproduzione dopo.</li>
           <li>Le chiamate usano la taratura del telefono per i microfoni, l’eco e i passi del volume.</li>
           <li>Impostazioni, Batteria, Informazioni sulla batteria dice quanto tiene ancora la batteria rispetto a una nuova, dopo la prima ricarica da metà o meno fino al 100%. La percentuale si aggiorna anche mentre il telefono dorme.</li>
-          <li>Se il chip del Wi-Fi si blocca, il telefono torna in rete da solo.</li>
           <li>Ricarica Qi: una delle mie basi si ferma dopo pochi secondi, anche con questa build, e un’altra resta accesa. Se la vostra si ferma, provate un’altra base.</li>
           <li>I telefoni con una build precedente di Android 17 la ricevono da Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, senza cancellare i dati. Se il tuo ha ancora il kernel 3.10, leggi prima che cosa è ancora da provare: per tornare indietro serve Format Data.</li>
         </ul>
+        <p>Il 28 dicembre le build sono state due e questa è la seconda. I primi tre punti nella prima non ci sono.</p>
         <p>Dal 26 dicembre il telefono usa Linux 7.3 al posto del kernel 3.10, che era del 2013. Si avvia in circa 35 secondi invece di un minuto e mezzo, la fotocamera frontale non tende più al rosso, SELinux è in enforcing e la ROM porta con sé Firefox e Aurora Store. Da una build più vecchia l’aggiornamento toglie Jelly, il browser di prima, con i suoi preferiti e la cronologia: segnati prima quello che ti serve.</p>
       </section>
 
@@ -190,7 +193,7 @@
               <li>Doppio tocco per accendere lo schermo</li>
               <li>L’hotspot, i video protetti</li>
               <li>Caricatori da muro</li>
-              <li>I riavvii: con la build prima un telefono si è riavviato da solo, e questa ha delle correzioni</li>
+              <li>I riavvii: con la build del 27 dicembre due telefoni si sono riavviati da soli. Questa ha delle correzioni, quindi mi serve sapere se succede ancora</li>
               <li>La ricarica Qi con la batteria scarica: finora l’ho provata solo con la batteria quasi piena</li>
               <li>La salute della batteria in Impostazioni dopo una ricarica intera su questa build</li>
               <li>Chiavette, tastiere, monitor HDMI e dock</li>
@@ -267,6 +270,9 @@
         <h3>Aggiornamento</h3>
         <p class="prose">Le nuove build appaiono in Impostazioni &gt; Sistema &gt; Aggiornamenti di sistema, che le scarica e le installa dalla TWRP, senza PC e senza cancellare i dati. Vale anche per le build 3.10: a loro viene proposta questa. Puoi anche avviare l’installer in modalità Update, oppure avviare la TWRP e installare uno zip più nuovo con il sideload, senza cancellare i dati. Per tornare al kernel 3.10 serve Format Data.</p>
 
+        <h3>Se si riavvia da solo</h3>
+        <p class="prose">Carica il telefono almeno all’80%, lascia il cavo attaccato e installa l’ultimo zip dalla TWRP con adb sideload, perché l’app potrebbe non fare in tempo a scaricarlo. La prima volta non cancellare niente. Se dopo si riavvia ancora, usa Format Data nella TWRP, che cancella tutto quello che c’è sul telefono, e installa di nuovo lo zip. In ogni caso fammi sapere com’è andata.</p>
+
         <h3>Se resta in bootloop</h3>
         <p class="prose">Entra in fastboot, avvia la TWRP con <code>fastboot boot twrp-talkman-a17.img</code> e installa di nuovo la ROM.</p>
       </section>
@@ -276,7 +282,7 @@
       <section class="block" id="talkman-downloads" aria-labelledby="talkman-downloads-title">
         <h2 id="talkman-downloads-title">Download</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-28</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
+          <li><a href="https://github.com/giannoccarol/android_device_msft_talkman_mainline/releases/tag/lineage-24.0-20261228-2-talkman-mainline" data-goatcounter-click="download-rom-950">ROM, Android 17, build 2026-12-28</a><span>Release su GitHub con lo zip (circa 1,4 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/lineage-24.0-20261225-talkman" data-goatcounter-click="download-rom-950-310">Android 17 col kernel 3.10, build 2026-12-25</a><span>L’ultima build col kernel vecchio: lo zip (circa 1,1 GB) e il suo SHA256SUMS</span></li>
           <li><a href="https://github.com/giannoccarol/installer-cityman-a16/archive/refs/heads/main.zip" data-goatcounter-click="installer-950">Installer</a><span>Uno zip solo per il Lumia 950 e il 950 XL, aggiornato il 28 dicembre 2026, con le modalità Full, Clean e Update e l’LK col menu del bootloader</span></li>
           <li><a href="https://github.com/giannoccarol/android_device_msft_talkman/releases/tag/twrp-talkman-a17-20261223" data-goatcounter-click="download-twrp-950">TWRP per Android 17</a><span><code>twrp-talkman-a17.img</code>, solo per il Lumia 950</span></li>
