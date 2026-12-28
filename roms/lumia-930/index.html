@@ -73,9 +73,9 @@
           <h1 class="device__name" id="martini-title">Lumia 930</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261225-martini" data-goatcounter-click="download-rom-930">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261228-martini" data-goatcounter-click="download-rom-930">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-25
+              Download build 2026-12-28
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Get the installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP for the Lumia 930</a>
@@ -87,14 +87,14 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>25 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>28 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
-        <div><dt>LineageOS</dt><dd>18.1, userdebug, test keys</dd></div>
+        <div><dt>LineageOS</dt><dd>18.1, userdebug, signed with my own keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
         <div><dt>Kernel</dt><dd>3.4.113, LineageOS msm8974</dd></div>
         <div><dt>Chip</dt><dd>Snapdragon 800 (MSM8974)</dd></div>
         <div><dt>Codename</dt><dd>martini</dd></div>
-        <div><dt>SELinux</dt><dd>Permissive</dd></div>
+        <div><dt>SELinux</dt><dd>Enforcing</dd></div>
       </dl>
 
       <ul class="onthispage" aria-label="On this page">
@@ -112,13 +112,12 @@
       </div>
 
       <section class="news" aria-labelledby="martini-news">
-        <h2 id="martini-news">New in build 2026-12-25</h2>
+        <h2 id="martini-news">New in build 2026-12-28</h2>
         <ul>
+          <li>It should stop the freezes and restarts with the screen off. The last processor core could turn off the shared cache while another core was still going to sleep. The kernel now waits for the other cores, as Windows does. We forced that case on a <a href="../lumia-1520/">Lumia 1520</a>, which has the same chip and kernel, where the phone restarted without the fix and holds with it.</li>
+          <li>SELinux is enforcing, and the system apps are signed with my own keys instead of the public test keys. The update keeps apps and data.</li>
+          <li>Rear camera: noise, sharpness, tones and the rest position of the lens follow the original camera data. Dark areas show more detail and there is less grain. In video the sensor is read faster, so moving things lean less, and the optical stabiliser uses its video mode.</li>
           <li>From build 2026-11-26 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
-          <li>Apps open two to three times faster with the Google apps installed: 1.4 to 1.6 seconds instead of 3.3 to 5.0 on the test phone, in the first minutes after a restart. When memory ran short the kernel threw away the code of the running apps and read it again from storage, over and over. Scrolling measures the same as before.</li>
-          <li>The compressed swap in memory goes from 512 MB to 1 GB and uses all four cores instead of one.</li>
-          <li>From the Android 16 work by Dávid Balatoni: one app short of memory no longer keeps the whole system waiting, and the phone charges from chargers that leave the USB data pins open, such as some Raspberry Pi supplies.</li>
-          <li>From build 2026-12-19: 32 apps kept in the background instead of 64, against the freezes from full memory.</li>
         </ul>
       </section>
 
@@ -189,7 +188,9 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
-              <li>Freezes and restarts: build 2026-12-19 went back to 32 apps in the background and build 2026-12-25 copes better with full memory, but no tester has confirmed yet that they are gone</li>
+              <li>Freezes and restarts with the screen off: the fix of build 2026-12-28 was tested on a 1520, no tester has confirmed it yet</li>
+              <li>Calls, mobile data and GPS with SELinux enforcing: they worked before, the test phone has no SIM to try them again</li>
+              <li>The new camera settings outdoors, and the stabiliser while you walk</li>
               <li>Camera button with the real key on a 930: tested with simulated presses here, and with the real key on the 1520</li>
               <li>WhatsApp and other VoIP calls with the new microphone calibration</li>
               <li>The thermal limits at their real temperatures: tried only with lowered thresholds</li>
@@ -208,7 +209,6 @@
               <li>If the phone starts with the cable already in a PC port, it charges at 500 mA instead of 1.5 A until you plug the cable in again</li>
               <li>A flash photo with the lens covered keeps the LED on until the camera service restarts</li>
               <li>Two of the four microphones do not answer, among them the one Windows uses for speakerphone and for recording at a distance: a voice recorded from far away is quieter than on Windows</li>
-              <li>SELinux is permissive</li>
             </ul>
           </div>
         </div>
@@ -274,7 +274,7 @@
         <h3>Updating</h3>
         <p class="prose">From build 2026-11-26 on, open Settings &gt; System &gt; Updater: it shows a new build when there is one, downloads it and installs it through the recovery, with no PC. If the Wi-Fi drops, the download goes on by itself once it is back. Build 2026-11-26 itself has to be installed the old way: run the installer in Update mode, or get to lk1st with <code>adb reboot bootloader</code>, boot the TWRP and sideload the new zip from Advanced &gt; ADB Sideload, without wiping data. The transfer stopping around 47% is normal.</p>
         <pre><code>fastboot boot twrp-3.7.0_9-2-martini.img
-adb sideload lineage-18.1-20261225-UNOFFICIAL-martini.zip</code></pre>
+adb sideload lineage-18.1-20261228-UNOFFICIAL-martini.zip</code></pre>
 
         <h3>If it bootloops</h3>
         <p class="prose">If adb still sees the phone, run the installer in Update or Clean mode: it stops the loop with <code>adb reboot bootloader</code>. Otherwise get to lk1st, boot the TWRP with <code>fastboot boot</code> and sideload the ROM again. Volume up at power-on always opens the flash mode, the way back with WPinternals.</p>
@@ -286,7 +286,7 @@ adb sideload lineage-18.1-20261225-UNOFFICIAL-martini.zip</code></pre>
       <section class="block" id="martini-downloads" aria-labelledby="martini-downloads-title">
         <h2 id="martini-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261225-martini" data-goatcounter-click="download-rom-930">ROM, build 2026-12-25</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware; the phone’s own calibration and modem data are copied from the phone by the installer</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261228-martini" data-goatcounter-click="download-rom-930">ROM, build 2026-12-28</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware; the phone’s own calibration and modem data are copied from the phone by the installer</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/lineage-18.1-20261219-martini" data-goatcounter-click="download-rom-930-prev">ROM, build 2026-12-19</a><span>The previous build, to go back: sideload it without a wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-930">Installer 0.3.5</a><span>For Windows and Linux, shared with the Lumia 1520</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_martini/releases/tag/twrp-martini-20261212" data-goatcounter-click="download-twrp-930">TWRP for the Lumia 930</a><span><code>twrp-3.7.0_9-2-martini.img</code>, downloaded by the installer when it’s missing</span></li>
@@ -357,6 +357,7 @@ adb sideload lineage-18.1-20261225-UNOFFICIAL-martini.zip</code></pre>
           <li><strong>imbushuo</strong> (Bingxing Wang): BootShim and the 930 lk; <strong>rickliu2000</strong>: Lumia930Pkg.</li>
           <li><strong>Mainline4Lumia</strong> (Dominduchami): lk2nd support for the 930; <strong>Android4Lumia</strong> (J0SH1X, sonic011gamer): the 930 kernel and lk2nd.</li>
           <li><strong>sonic011gamer</strong>: Lumia-Drivers, the Windows driver packages the 930 firmware and Sensor Core settings come from.</li>
+          <li><strong>Gustave Monce</strong> (WOA-Project): the work on the Lumia drivers, used to compare the phone with Windows.</li>
           <li><strong>Pierre-Hugues Husson</strong> (phhusson) and <strong>krazey</strong>: the open-source IMS stack, with parts by <strong>amikhasenko</strong>, <strong>ewan-xu</strong> (AEC3), <strong>Langsdorff</strong> and <strong>TrebleDroid</strong>.</li>
           <li><strong>Dávid Balatoni</strong> (balcsida): VoLTE work, and the memory and charger fixes from his Android 16 port. <strong>Tim Chen</strong>: the Linux change that lets the kernel free memory with less waiting.</li>
           <li><strong>libqmi</strong> (freedesktop.org): the QMI definitions used to check the radio requests.</li>

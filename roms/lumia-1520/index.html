@@ -114,7 +114,7 @@
       <section class="news" aria-labelledby="bandit-news">
         <h2 id="bandit-news">New in build 2026-12-28</h2>
         <ul>
-          <li>It should stop the freezes and restarts with the screen off. The last processor core could turn off the shared cache while another core was still going to sleep. The kernel now waits for the other cores, as Windows does. On our 1520 a test that froze the old kernel now passes.</li>
+          <li>It should stop the freezes and restarts with the screen off. The last processor core could turn off the shared cache while another core was still going to sleep. The kernel now waits for the other cores, as Windows does. We forced that case on our 1520: without the fix the phone restarted, with it the phone holds.</li>
           <li>SELinux is enforcing, and the system apps are signed with my own keys instead of the public test keys. The update keeps apps and data.</li>
           <li>Rear camera: noise, sharpness, tones and the rest position of the lens follow the original camera data. Dark areas show more detail and there is less grain. In video the sensor is read faster, so moving things lean less, and the optical stabiliser uses its video mode.</li>
           <li>Louder loudspeaker, with the same level and limiter as on Windows.</li>
