@@ -700,51 +700,11 @@ pre code {
   max-width: none;
 }
 
-/* an app: the name at the top, and its icon that comes up from the lower edge */
-.tile--app {
-  grid-column: span 4;
-  height: calc(4 * (var(--cell) + var(--gap)) - var(--gap));
-}
-
-.tile--app > a {
-  position: absolute;
-  inset: 0;
-  padding: 1.25rem 0.9rem 0 1.1rem;
-}
-
-.tile--app .tile__name {
-  font-size: calc(var(--page) * 0.05);
-}
-
-.tile--app .tile__line {
-  margin-top: 0.8rem;
-  font-size: 1rem;
-}
-
-.tile--app .tile__art {
-  left: 50%;
-  top: 33%;
-  width: 66%;
-  transform: translateX(-50%);
-}
-
-.tile--mora { --tile-bg: #ffffff; --tile-fg: #141414; }
-.tile--monetine { --tile-bg: #0c3a28; --tile-fg: #f4f4f4; }
-.tile--arco { --tile-bg: #1a2128; --tile-fg: #f4f4f4; }
-.tile--gittree { --tile-bg: linear-gradient(135deg, #2b679e, #173b68 55%, #0a1f3a); --tile-fg: #f4f4f4; }
-.tile--lieve { --tile-bg: linear-gradient(135deg, #8a2440, #5a1428 55%, #330a16); --tile-fg: #f4f4f4; }
-
-/* the two coins of Monetine are whole, as in its icon */
-.tile--monetine .tile__art {
-  top: auto;
-  bottom: 5%;
-  width: 62%;
-}
-
-.tile--arco .tile__art {
-  top: 35%;
-  width: 80%;
-}
+.tile--mora { --tile-bg: #ffffff; --tile-fg: #141414; --tile-bar: #27b9ef; }
+.tile--monetine { --tile-bg: #0c3a28; --tile-fg: #f4f4f4; --tile-bar: #3ddc97; }
+.tile--arco { --tile-bg: #1a2128; --tile-fg: #f4f4f4; --tile-bar: #ffb000; }
+.tile--gittree { --tile-bg: linear-gradient(135deg, #2b679e, #173b68 55%, #0a1f3a); --tile-fg: #f4f4f4; --tile-bar: #a9ccff; }
+.tile--lieve { --tile-bg: linear-gradient(135deg, #8a2440, #5a1428 55%, #330a16); --tile-fg: #f4f4f4; --tile-bar: #f0cdb9; }
 
 /* a white tile on the white page */
 :root[data-theme="light"] .tile--mora {
@@ -806,19 +766,141 @@ pre code {
   --tile-fg: var(--on-accent);
 }
 
-/* a desktop app: the whole tile opens its page, the first button downloads it */
-.tile--desk {
-  grid-column: span 6;
+@media (max-width: 66rem) {
+  .tile--say {
+    grid-column: 1 / -1;
+  }
+  .tile--step {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 47rem) {
+  .tile--step {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- shelf (home): the tiles of the apps, which take turns in the big place like the phones of the mosaic ----------
+   A row of twelve columns: --wf for the big tile, --ws for the others. A tile is placed by --f (1 if the big tile comes
+   before it) and --n (how many small ones do), so a new arrangement is only new numbers and every tile glides to its
+   place. assets/js/mosaic.js writes the numbers; the first arrangement is in the page and works without it. Sizes that
+   change are parts of --page, not of the tile, so that nothing swells while a tile opens. */
+.shelf {
+  --wf: 6;
+  --ws: 3;
+  --tall: calc(4 * (var(--cell) + var(--gap)) - var(--gap));
+  --in: 1.1rem; /* from the edge of a tile to its words */
+  --name: calc(var(--page) * 0.08);
+  --small: 0.5625; /* size of the name in a small tile, compared with the big one */
+  --text: calc(3 * (var(--cell) + var(--gap)) - var(--gap) - 2 * var(--in)); /* width of the line under the name */
+  position: relative;
+  display: block;
+  height: var(--tall);
+}
+
+.shelf--two {
+  --wf: 8;
+  --ws: 4;
+  --tall: max(17rem, 3 * (var(--cell) + var(--gap)) - var(--gap));
+  --in: 1.5rem;
+  --text: 12.5rem;
+}
+
+.shelf .tile {
+  position: absolute;
+  left: calc((var(--f) * var(--wf) + var(--n) * var(--ws)) * (100% + var(--gap)) / 12);
+  top: 0;
+  width: calc(var(--ws) * (100% + var(--gap)) / 12 - var(--gap));
+  height: 100%;
+}
+
+.shelf .tile.is-front {
+  width: calc(var(--wf) * (100% + var(--gap)) / 12 - var(--gap));
+  z-index: 2;
+}
+
+.tile--app > a {
+  position: absolute;
+  inset: 0;
+}
+
+.shelf__name {
+  position: absolute;
+  left: var(--in);
+  top: 1.3rem;
+  font-size: var(--name);
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: scale(var(--small));
+}
+
+.is-front .shelf__name {
+  transform: none;
+}
+
+.shelf .tile__line {
+  position: absolute;
+  left: var(--in);
+  top: calc(1.3rem + var(--name) * 0.8 * var(--small) + 0.8rem);
+  width: var(--text);
+  margin: 0;
+}
+
+.shelf .is-front .tile__line {
+  top: calc(1.3rem + var(--name) * 0.8 + 1.1rem);
+}
+
+/* what the big tile adds */
+.tile__facts {
+  position: absolute;
+  left: var(--in);
+  bottom: 1.4rem;
+  width: 46%;
   display: flex;
   flex-direction: column;
-  min-height: max(17rem, 3 * (var(--cell) + var(--gap)) - var(--gap));
-  padding: 1.65rem 1.5rem 1.5rem;
+  gap: 0.15rem;
+  line-height: 1.3;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(1.1rem);
 }
 
-.tile--desk .tile__name {
-  font-size: calc(var(--page) * 0.08);
+/* the ring leaves more room at its foot */
+.tile--arco .tile__facts {
+  width: 55%;
 }
 
+.is-front .tile__facts {
+  opacity: 1;
+  transform: none;
+}
+
+.tile__facts strong {
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+
+.shelf .mosaic__bar {
+  background: var(--tile-bar);
+}
+
+/* the drawing of the icon comes up from the lower edge; in the big tile it stands beside the words */
+.shelf .tile__art {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tile--mora .tile__art { top: 38%; width: calc(var(--page) * 0.2); }
+/* always from the lower edge, whatever the height of the big tile: 1.229 is the part of its height that shows, over its width */
+.tile--mora.is-front .tile__art { left: 74.5%; top: calc(100% - var(--page) * 0.24 * 1.229); width: calc(var(--page) * 0.24); }
+.tile--arco .tile__art { top: 40%; width: calc(var(--page) * 0.24); }
+.tile--arco.is-front .tile__art { left: 72%; top: 18%; width: calc(var(--page) * 0.26); }
+/* the two coins of Monetine are whole, as in its icon */
+.tile--monetine .tile__art { bottom: 6%; width: calc(var(--page) * 0.188); }
+.tile--monetine.is-front .tile__art { left: 72%; width: calc(var(--page) * 0.235); }
+
+/* a desktop app: the whole tile opens its page, the first button downloads it */
 .tile--desk .tile__name a {
   color: inherit;
   text-decoration: none;
@@ -839,27 +921,39 @@ pre code {
   outline-offset: -8px;
 }
 
-.tile--desk .tile__line {
-  max-width: min(15.6rem, 46%);
-  margin: 1.1rem 0 1.5rem;
-}
+.tile--gittree .tile__art { left: 82%; top: 24%; width: calc(var(--page) * 0.115); }
+.tile--gittree.is-front .tile__art { left: 80%; top: 9%; width: calc(var(--page) * 0.2); }
+.tile--lieve .tile__art { left: 78%; top: 46%; width: calc(var(--page) * 0.14); }
+.tile--lieve.is-front .tile__art { left: 77%; top: 15%; width: calc(var(--page) * 0.29); }
 
 .tile__actions {
-  position: relative;
+  position: absolute;
+  left: var(--in);
+  right: var(--in);
+  bottom: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  width: fit-content;
-  margin-top: auto;
+  pointer-events: none;
 }
 
 .tile__actions .button {
   font-size: 1rem;
+  pointer-events: auto;
 }
 
 .tile__actions .button:not(.button--primary) {
   border-color: currentColor;
   color: inherit;
+}
+
+/* the second button goes where the name goes: only the big tile has the room for it */
+.tile:not(.is-front) .tile__actions .button:not(.button--primary) {
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .tile__actions .button:hover {
@@ -872,179 +966,179 @@ pre code {
   color: inherit;
 }
 
-.tile--gittree .tile__art {
-  right: 1.5rem;
-  top: 1.6rem;
-  width: 40%;
-  max-width: 14.4rem;
+/* narrow windows and tablets held sideways: taller tiles, so that the words stay off the icons */
+@media (min-width: 47.01rem) and (max-width: 66rem) {
+  .shelf {
+    --tall: calc(5 * (var(--cell) + var(--gap)) - var(--gap));
+    --in: 0.85rem;
+  }
+  .shelf--two {
+    --wf: 7;
+    --ws: 5;
+    --tall: 17rem;
+    --in: 1.15rem;
+    --text: 10.5rem;
+  }
+  .shelf .tile__line,
+  .tile__facts {
+    font-size: 0.9375rem;
+  }
+  .tile__facts strong {
+    font-size: 1.125rem;
+  }
+  .tile--mora:not(.is-front) .tile__art,
+  .tile--arco:not(.is-front) .tile__art {
+    top: 48%;
+  }
+  .tile--gittree.is-front .tile__art {
+    left: 82%;
+    top: 5%;
+    width: 6.7rem;
+  }
+  .tile--lieve:not(.is-front) .tile__art {
+    top: 40%;
+  }
+  .tile--lieve.is-front .tile__art {
+    width: 12.5rem;
+  }
 }
 
-.tile--lieve .tile__art {
-  right: -0.5rem;
-  top: 2.9rem;
-  width: 50%;
-  max-width: 18.1rem;
+/* phones: the big tile is first and as wide as the page, the others stand under it side by side; the desktop apps keep
+   their order, one under the other, and only their heights change */
+@media (max-width: 47rem) {
+  .shelf {
+    --hf: max(15rem, var(--page) * 0.625);
+    --hs: calc((var(--page) - var(--gap)) * 0.75);
+    --in: 0.85rem;
+    --name: calc(var(--page) * 0.13);
+    --small: 0.73;
+    --text: calc((var(--page) - var(--gap)) / 2 - 1.6rem);
+    height: calc(var(--hf) + var(--gap) + var(--hs));
+  }
+  .shelf .tile {
+    left: calc(var(--n) * (100% + var(--gap)) / 2);
+    top: calc(var(--hf) + var(--gap));
+    width: calc((100% - var(--gap)) / 2);
+    height: var(--hs);
+  }
+  .shelf .tile.is-front {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--hf);
+  }
+  .shelf .tile__line {
+    font-size: 0.9375rem;
+  }
+  .tile__facts {
+    bottom: 1.15rem;
+    font-size: 0.875rem;
+  }
+  .tile__facts strong {
+    font-size: 1.0625rem;
+  }
+  .tile--mora .tile__art { top: 49%; width: calc(var(--page) * 0.4); }
+  .tile--mora.is-front .tile__art { top: calc(100% - var(--page) * 0.44 * 1.229); width: calc(var(--page) * 0.44); }
+  .tile--arco .tile__art { top: 42%; width: calc(var(--page) * 0.48); }
+  .tile--arco.is-front .tile__art { left: 74%; top: 15%; width: calc(var(--page) * 0.47); }
+  .tile--monetine .tile__art { width: calc(var(--page) * 0.376); }
+  .tile--monetine.is-front .tile__art { left: 74%; width: calc(var(--page) * 0.46); }
+
+  .shelf--two {
+    --hf: 17rem;
+    --hs: 12rem;
+    --in: 1.15rem;
+    --name: 3.75rem;
+    --small: 0.72;
+    --text: 10.5rem;
+  }
+  .shelf--two .tile {
+    left: 0;
+    top: calc(var(--f) * (var(--hf) + var(--gap)) + var(--n) * (var(--hs) + var(--gap)));
+    width: 100%;
+  }
+  .shelf--two .tile.is-front {
+    top: calc(var(--n) * (var(--hs) + var(--gap)));
+  }
+  .tile__actions {
+    bottom: 1.25rem;
+  }
+  .tile--gittree .tile__art { left: 83%; top: 14%; width: 5.4rem; }
+  .tile--gittree.is-front .tile__art { left: 80%; top: 8%; width: 6.5rem; }
+  .tile--lieve .tile__art { left: 80%; top: 26%; width: 7.4rem; }
+  .tile--lieve.is-front .tile__art { left: 76%; top: 16%; width: 9.6rem; }
+}
+
+/* a wide phone or a tablet held upright: the tiles need not be so tall */
+@media (min-width: 30rem) and (max-width: 47rem) {
+  .shelf:not(.shelf--two) {
+    --hf: max(15rem, var(--page) * 0.5);
+    --hs: calc((var(--page) - var(--gap)) * 0.55);
+    --name: calc(var(--page) * 0.115);
+    --small: 0.65;
+  }
+  .tile--mora.is-front .tile__art { top: calc(100% - var(--page) * 0.36 * 1.229); width: calc(var(--page) * 0.36); }
+  .tile--arco .tile__art { top: 45%; width: calc(var(--page) * 0.37); }
+  .tile--arco.is-front .tile__art { width: calc(var(--page) * 0.38); }
+  .tile--monetine .tile__art { width: calc(var(--page) * 0.295); }
+  .tile--monetine.is-front .tile__art { width: calc(var(--page) * 0.38); }
+}
+
+/* the smallest phones */
+@media (max-width: 22rem) {
+  .shelf {
+    --hs: calc((var(--page) - var(--gap)) * 0.875);
+  }
+  .shelf--two {
+    --hf: 19rem;
+    --hs: 13rem;
+    --text: 8.6rem;
+  }
+  .tile--arco:not(.is-front) .tile__art {
+    top: 50%;
+  }
+  .tile--gittree.is-front .tile__art {
+    left: 84%;
+    width: 5.2rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tile {
     transition: background-color 160ms ease-out, color 160ms ease-out;
   }
-  .tile__art {
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .shelf {
+    --glide: 0.9s cubic-bezier(0.65, 0, 0.15, 1);
   }
-  .tile--app:hover .tile__art,
-  .tile--app:focus-within .tile__art {
+  .shelf .tile,
+  .anim .shelf .tile {
+    transition: left var(--glide), top var(--glide), width var(--glide), height var(--glide), transform 0.18s ease-out;
+  }
+  .shelf__name {
+    transition: transform var(--glide);
+  }
+  .shelf .tile__line {
+    transition: top var(--glide);
+  }
+  .shelf .tile__art {
+    transition: left var(--glide), top var(--glide), width var(--glide), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .shelf .tile:hover .tile__art,
+  .shelf .tile:focus-within .tile__art {
     transform: translate(-50%, -0.9rem);
   }
-}
-
-/* narrow windows and tablets held sideways: taller tiles, so that the words stay off the icons */
-@media (min-width: 47.01rem) and (max-width: 66rem) {
-  .tile--app {
-    height: calc(5 * (var(--cell) + var(--gap)) - var(--gap));
+  .tile__facts {
+    transition: opacity 0.3s, transform 0.3s;
   }
-  .tile--app > a {
-    padding: 1rem 0.75rem 0 0.85rem;
+  .is-front .tile__facts {
+    transition: opacity 0.45s 0.55s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s;
   }
-  .tile--app .tile__line {
-    margin-top: 0.6rem;
-    font-size: 0.9375rem;
-  }
-  .tile--app .tile__art {
-    top: 38%;
-    width: 78%;
-  }
-  .tile--monetine .tile__art {
-    top: auto;
-  }
-  .tile--say {
-    grid-column: 1 / -1;
-  }
-  .tile--step {
-    grid-column: span 4;
-  }
-  .tile--desk .tile__line {
-    max-width: 11rem;
-  }
-  .tile--gittree .tile__art {
-    width: 34%;
-  }
-  .tile--lieve .tile__art {
-    width: 44%;
+  .is-front .tile__actions .button:not(.button--primary) {
+    animation: shelf-more 0.45s 0.55s backwards;
   }
 }
-
-/* a little wider: the line of an app may still take two rows */
-@media (min-width: 66.01rem) and (max-width: 74rem) {
-  .tile--app .tile__art {
-    top: 38%;
-  }
-  .tile--monetine .tile__art {
-    top: auto;
-  }
-}
-
-@media (max-width: 47rem) {
-  .tile--app {
-    grid-column: span 6;
-    height: auto;
-    aspect-ratio: 2 / 3;
-  }
-  .tile--app > a {
-    padding: 1.1rem 0.7rem 0 0.85rem;
-  }
-  .tile--app .tile__name {
-    font-size: calc(var(--page) * 0.095);
-  }
-  .tile--app .tile__line {
-    margin-top: 0.55rem;
-    font-size: 0.9375rem;
-  }
-  .tile--app .tile__art {
-    top: 42%;
-    width: 98%;
-  }
-  .tile--monetine .tile__art {
-    top: auto;
-    width: 77%;
-  }
-  /* the first app is as wide as the page, with the icon beside the words */
-  .tile--app.tile--mora {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 10;
-  }
-  .tile--mora .tile__line {
-    max-width: 50%;
-  }
-  .tile--mora .tile__art {
-    left: 73%;
-    top: 14%;
-    width: 44%;
-  }
-  .tile--say,
-  .tile--step,
-  .tile--desk {
-    grid-column: 1 / -1;
-  }
-  .tile--desk {
-    min-height: 16rem;
-    padding: 1.6rem 1.15rem 1.15rem;
-  }
-  .tile--desk .tile__name {
-    font-size: 3.75rem;
-  }
-  .tile--desk .tile__line {
-    max-width: 11rem;
-  }
-  .tile--gittree .tile__art,
-  .tile--lieve .tile__art {
-    right: 1.1rem;
-    top: 1.5rem;
-    width: auto;
-    height: 6.5rem;
-  }
-  .tile--lieve .tile__art {
-    height: 5.4rem;
-  }
-}
-
-/* the smallest phones */
-@media (max-width: 22rem) {
-  .tile--app {
-    aspect-ratio: 4 / 7;
-  }
-  .tile--arco .tile__art {
-    top: 50%;
-  }
-  .tile--monetine .tile__art {
-    top: auto;
-  }
-  .tile--desk .tile__line {
-    max-width: 9rem;
-  }
-}
-
-/* a wide phone or a tablet held upright: the app tiles need not be so tall */
-@media (min-width: 30rem) and (max-width: 47rem) {
-  .tile--app {
-    aspect-ratio: 1;
-  }
-  .tile--app.tile--mora {
-    aspect-ratio: 2;
-  }
-  .tile--mora .tile__art {
-    width: 36%;
-  }
-  .tile--arco .tile__art {
-    width: 76%;
-  }
-  .tile--app .tile__name {
-    font-size: calc(var(--page) * 0.075);
-  }
-  .tile--monetine .tile__art {
-    width: 60%;
-  }
+@keyframes shelf-more {
+  from { opacity: 0; }
 }
 
 /* ---------- mosaic (home): the phones in a row, one of them in the big tile, and three links under them ----------
@@ -1084,6 +1178,16 @@ pre code {
 
 .picks button[aria-pressed="true"]:not(.picks__stop) {
   border-bottom-color: var(--accent);
+}
+
+/* few names: they stay together on the left */
+.picks.picks--apps {
+  justify-content: flex-start;
+  gap: 0 1.4rem;
+}
+
+.picks--apps .picks__stop {
+  margin-left: auto;
 }
 
 .picks button:focus-visible {

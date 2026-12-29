@@ -26,10 +26,10 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=0f5363e92f">
   <link rel="preload" href="assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/passage.js?v=8d0ad7631a"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=893a6e2f45">
+  <link rel="stylesheet" href="assets/css/site.css?v=952136f053">
   <script src="assets/js/theme.js?v=1f32918e12" defer></script>
   <script src="assets/js/phone3d.js?v=050e75f69f" defer></script>
-  <script src="assets/js/mosaic.js?v=6ac3acf8e6" defer></script>
+  <script src="assets/js/mosaic.js?v=4b355c7aa5" defer></script>
   <script src="assets/js/dots.js?v=7bd693c282" defer></script>
   <script src="assets/js/coffee.js?v=d3b5d7d3d0" defer></script>
   <script src="assets/js/motion.js?v=9ef60f19c8" defer></script>
@@ -175,26 +175,38 @@
           <a class="button" href="android/">All the Android apps</a>
         </div>
 
-        <ul class="tiles" aria-label="Android apps">
-          <li class="tile tile--app tile--mora">
+        <div class="picks picks--apps" role="group" aria-label="App in the big tile" hidden>
+          <button type="button" data-pick="0" aria-pressed="true">Mora 10</button>
+          <button type="button" data-pick="1" aria-pressed="false">Monetine</button>
+          <button type="button" data-pick="2" aria-pressed="false">Arco</button>
+          <button type="button" class="picks__stop" aria-pressed="false" aria-label="Stop the tiles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="when-still" d="M7 4.5v15l12-7.5z"/></svg></button>
+        </div>
+        <ul class="tiles shelf" aria-label="Android apps">
+          <li class="tile tile--app tile--mora is-front" style="--f:0;--n:0">
             <a href="roms/mora-10-launcher/" data-goatcounter-click="mora">
               <img class="tile__art" src="assets/img/apps/mora-glyph.webp?v=5e1bd0a719" alt="" width="620" height="794" decoding="async">
-              <strong class="tile__name">Mora 10</strong>
+              <strong class="tile__name shelf__name">Mora 10</strong>
               <span class="tile__line">Home screen in the style of BlackBerry 10</span>
+              <span class="tile__facts"><strong>Android 11 and newer</strong><span>Active Frames, the Hub, widgets</span></span>
+              <span class="mosaic__bar" aria-hidden="true"></span>
             </a>
           </li>
-          <li class="tile tile--app tile--monetine">
+          <li class="tile tile--app tile--monetine" style="--f:1;--n:0">
             <a href="android/#monetine" data-goatcounter-click="monetine">
               <img class="tile__art" src="assets/img/apps/monetine-glyph.webp?v=1f080aeb0d" alt="" width="680" height="686" decoding="async">
-              <strong class="tile__name">Monetine</strong>
+              <strong class="tile__name shelf__name">Monetine</strong>
               <span class="tile__line">Expense tracker you talk to</span>
+              <span class="tile__facts"><strong>In closed test</strong><span>Three steps to try it, below</span></span>
+              <span class="mosaic__bar" aria-hidden="true"></span>
             </a>
           </li>
-          <li class="tile tile--app tile--arco">
+          <li class="tile tile--app tile--arco" style="--f:1;--n:1">
             <a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">
               <img class="tile__art" src="assets/img/apps/arco-glyph.svg?v=7075160192" alt="" width="108" height="108" decoding="async">
-              <strong class="tile__name">Arco</strong>
+              <strong class="tile__name shelf__name">Arco</strong>
               <span class="tile__line">Camera with manual arc dials</span>
+              <span class="tile__facts"><strong>For the Lumia 950 XL</strong><span>JPEG, DNG and video</span></span>
+              <span class="mosaic__bar" aria-hidden="true"></span>
             </a>
           </li>
         </ul>
@@ -220,20 +232,27 @@
           <a class="button" href="apps/">More about the apps</a>
         </div>
 
-        <ul class="tiles" aria-label="Desktop apps">
-          <li class="tile tile--desk tile--gittree">
+        <div class="picks picks--apps" role="group" aria-label="App in the big tile" hidden>
+          <button type="button" data-pick="0" aria-pressed="true">GitTree</button>
+          <button type="button" data-pick="1" aria-pressed="false">Lieve</button>
+          <button type="button" class="picks__stop" aria-pressed="false" aria-label="Stop the tiles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="when-still" d="M7 4.5v15l12-7.5z"/></svg></button>
+        </div>
+        <ul class="tiles shelf shelf--two" aria-label="Desktop apps">
+          <li class="tile tile--desk tile--gittree is-front" style="--f:0;--n:0">
             <img class="tile__art" src="assets/img/apps/gittree-glyph.webp?v=defee36744" alt="" width="520" height="872" loading="lazy" decoding="async">
-            <h3 class="tile__name"><a href="apps/gittree/">GitTree</a></h3>
+            <h3 class="tile__name"><a href="apps/gittree/"><span class="shelf__name">GitTree</span></a></h3>
             <p class="tile__line">Git client for Windows, macOS and Linux</p>
+            <span class="mosaic__bar" aria-hidden="true"></span>
             <div class="tile__actions">
               <a class="button button--primary" href="https://github.com/giannoccarol/gittree/releases/tag/v1.2.0" data-goatcounter-click="download-gittree"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Download 1.2.0</a>
               <a class="button" href="apps/gittree/">Features</a>
             </div>
           </li>
-          <li class="tile tile--desk tile--lieve">
+          <li class="tile tile--desk tile--lieve" style="--f:1;--n:0">
             <img class="tile__art" src="assets/img/apps/lieve-glyph.webp?v=ae638afbb3" alt="" width="640" height="510" loading="lazy" decoding="async">
-            <h3 class="tile__name"><a href="apps/lieve/">Lieve</a></h3>
+            <h3 class="tile__name"><a href="apps/lieve/"><span class="shelf__name">Lieve</span></a></h3>
             <p class="tile__line">Native code editor for Linux and Windows</p>
+            <span class="mosaic__bar" aria-hidden="true"></span>
             <div class="tile__actions">
               <a class="button button--primary" href="apps/lieve/#lieve-install"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Install 0.1.6</a>
               <a class="button" href="apps/lieve/">Features</a>
