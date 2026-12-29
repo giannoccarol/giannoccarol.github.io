@@ -935,6 +935,16 @@ pre code {
   }
 }
 
+/* a little wider: the line of an app may still take two rows */
+@media (min-width: 66.01rem) and (max-width: 74rem) {
+  .tile--app .tile__art {
+    top: 38%;
+  }
+  .tile--monetine .tile__art {
+    top: auto;
+  }
+}
+
 @media (max-width: 47rem) {
   .tile--app {
     grid-column: span 6;
