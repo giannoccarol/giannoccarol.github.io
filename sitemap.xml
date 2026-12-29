@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/"/>
   </url>
   <url>
+    <loc>https://giannoccarol.github.io/android/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/android/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/android/"/>
+  </url>
+  <url>
+    <loc>https://giannoccarol.github.io/it/android/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/android/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/android/"/>
+  </url>
+  <url>
     <loc>https://giannoccarol.github.io/roms/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://giannoccarol.github.io/roms/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://giannoccarol.github.io/it/roms/"/>

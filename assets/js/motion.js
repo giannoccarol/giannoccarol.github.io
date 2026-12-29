@@ -51,10 +51,11 @@
 
   // tiles: numbered per block so each block's turnstile starts from its first tile
   document.querySelectorAll(".tiles, .mosaic").forEach((list) => {
-    [...list.children].forEach((tile, k) => tile.style.setProperty("--i", k));
+    const tiles = list.querySelectorAll(".tile, .mosaic__tile");
+    tiles.forEach((tile, k) => tile.style.setProperty("--i", k));
     const tio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
-      list.querySelectorAll(":scope > li").forEach((t) => t.classList.add("in"));
+      tiles.forEach((t) => t.classList.add("in"));
       tio.disconnect();
     }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
     tio.observe(list);

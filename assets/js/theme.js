@@ -81,7 +81,7 @@
   window.addEventListener("scroll", function () {
     if (isOpen() && Math.abs(window.scrollY - openedAt) > 40) setOpen(false);
   }, { passive: true });
-  const wide = window.matchMedia("(min-width: 52.01rem)");
+  const wide = window.matchMedia("(min-width: 58.01rem)");
   const onWide = function () { if (wide.matches) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener("change", onWide);
 })();

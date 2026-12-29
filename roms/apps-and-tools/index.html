@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apps and tools for the ROMs | Lorenzo Giannoccaro</title>
-  <meta name="description" content="Apps and tools written for the Android ports: Mora 10 Launcher, Arco, ROM Bench, cityman-iris, installers and device settings.">
+  <title>ROM tools | Lorenzo Giannoccaro</title>
+  <meta name="description" content="Tools written for the Android ports: Iris Unlock for the Lumia 950 XL, installers and device settings.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Apps and tools for the ROMs">
-  <meta property="og:description" content="Apps and tools written for the Android ports: Mora 10 Launcher, Arco, ROM Bench, cityman-iris, installers and device settings.">
+  <meta property="og:title" content="ROM tools">
+  <meta property="og:description" content="Tools written for the Android ports: Iris Unlock for the Lumia 950 XL, installers and device settings.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
   <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-roms.png?v=76d1c29841">
@@ -25,8 +25,8 @@
   <link rel="icon" href="../../assets/img/favicon.svg?v=372e58398f" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=0f5363e92f">
   <link rel="preload" href="../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=2961dda77b">
-  <script src="../../assets/js/theme.js?v=faca456514" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=135c857320">
+  <script src="../../assets/js/theme.js?v=1f32918e12" defer></script>
   <script src="../../assets/js/coffee.js?v=d3b5d7d3d0" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
@@ -37,6 +37,7 @@
     <a class="brand" href="../../">Lorenzo Giannoccaro</a>
     <nav class="sitenav" aria-label="Site">
       <a href="../../roms/" aria-current="page">ROMs</a>
+      <a href="../../android/">Android apps</a>
       <a href="../../apps/">Desktop apps</a>
       <a href="../../#about">About</a>
       <a href="../../contact/">Contact</a>
@@ -61,30 +62,15 @@
         <a href="../lumia-1520/">Lumia 1520</a>
         <a href="../lumia-930/">Lumia 930</a>
         <a href="../blackberry-classic/">BlackBerry Classic</a>
-        <a href="../apps-and-tools/" aria-current="page">Apps and tools</a>
+        <a href="../apps-and-tools/" aria-current="page">ROM tools</a>
       </nav>
     </div>
 
     <section class="device" aria-labelledby="tools-title">
-      <h1 class="device__name" id="tools-title">Apps and tools</h1>
+      <h1 class="device__name" id="tools-title">ROM tools</h1>
       <p class="lede">Written for these ports, all open source.</p>
       <div class="block">
       <ul class="tools">
-        <li>
-          <h2><a href="../mora-10-launcher/" data-goatcounter-click="mora">Mora 10 Launcher</a></h2>
-          <p>Home screen in the style of BlackBerry 10, made for the BlackBerry Classic and the default home of its ROM: Active Frames, the Hub with direct replies, type-to-search and keyboard shortcuts. Also runs on other phones as an app.</p>
-          <p class="meta">Java, Android 11 and newer</p>
-        </li>
-        <li>
-          <h2><a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">Arco</a></h2>
-          <p>Camera app for the Lumia 950 XL: arc dials for white balance, focus, ISO, shutter and exposure, JPEG and DNG, video, optional multi-frame RAW processing on the GPU.</p>
-          <p class="meta">Kotlin, Camera2, Jetpack Compose</p>
-        </li>
-        <li>
-          <h2><a href="https://github.com/giannoccarol/rom-bench">ROM Bench</a></h2>
-          <p>Hardware test bench for custom ROM bring-up: automatic and guided checks, with reports ready for XDA, bug trackers and AI agents. Android 11 to 17.</p>
-          <p class="meta">Kotlin, Jetpack Compose</p>
-        </li>
         <li>
           <h2><a href="https://github.com/giannoccarol/cityman-iris">cityman-iris</a></h2>
           <p>Iris Unlock for the Lumia 950 XL on Android 16: recognition engine, face AIDL HAL and a capture tool for the IR camera.</p>
@@ -107,22 +93,23 @@
         </li>
       </ul>
       </div>
+      <p class="prose tools-more">Mora 10 Launcher, the Arco camera and ROM Bench are on the <a href="../../android/">Android apps page</a>.</p>
     </section>
 
     <!-- ---------- coffee (hidden until coffee.js shows it) ---------- -->
 
-    <section class="coffee" id="arco-coffee" aria-labelledby="arco-coffee-title" data-nosnippet hidden>
+    <section class="coffee" id="tools-coffee" aria-labelledby="tools-coffee-title" data-nosnippet hidden>
       <div class="coffee__head">
-        <h2 id="arco-coffee-title">Get me a coffee</h2>
+        <h2 id="tools-coffee-title">Get me a coffee</h2>
         <p>I work on this in my free time. If you feel like it, pick a cup.</p>
       </div>
       <div class="coffee__tiles">
-        <button type="button" data-cup="espresso" data-amount="2" data-goatcounter-click="coffee-arco-2"><strong>2 €</strong><span>An espresso</span></button>
-        <button type="button" data-cup="cappuccino" data-amount="5" data-goatcounter-click="coffee-arco-5"><strong>5 €</strong><span>A cappuccino</span></button>
-        <button type="button" data-cup="moka" data-amount="10" data-goatcounter-click="coffee-arco-10"><strong>10 €</strong><span>A moka pot</span></button>
-        <button type="button" data-cup="empty" data-goatcounter-click="coffee-arco-free"><strong class="is-words">Up to you</strong><span>Any amount</span></button>
+        <button type="button" data-cup="espresso" data-amount="2" data-goatcounter-click="coffee-tools-2"><strong>2 €</strong><span>An espresso</span></button>
+        <button type="button" data-cup="cappuccino" data-amount="5" data-goatcounter-click="coffee-tools-5"><strong>5 €</strong><span>A cappuccino</span></button>
+        <button type="button" data-cup="moka" data-amount="10" data-goatcounter-click="coffee-tools-10"><strong>10 €</strong><span>A moka pot</span></button>
+        <button type="button" data-cup="empty" data-goatcounter-click="coffee-tools-free"><strong class="is-words">Up to you</strong><span>Any amount</span></button>
       </div>
-      <p class="coffee__note">The coffee is for my time, the hours spent writing Arco and the other apps on this page and fixing their problems. They are free and open source. There is no support and no early version in return. PayPal opens with the amount filled in; with “Any amount” you type it.</p>
+      <p class="coffee__note">The coffee is for my time, the hours spent writing these tools and fixing their problems. They are free and open source. There is no support and no early version in return. PayPal opens with the amount filled in; with “Any amount” you type it.</p>
     </section>
   </main>
 

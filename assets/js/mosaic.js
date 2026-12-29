@@ -1,46 +1,32 @@
-// The Android ROMs mosaic on the home page: one phone stands in the big tile and, every few seconds, all the
-// tiles glide to a new arrangement with the next phone in front. The grid is full in every arrangement. The
-// clock is the bar at the foot of the big tile (a CSS animation): it stops while the pointer or the keyboard is
-// on the tiles, off screen, and with the stop button. The buttons above the tiles bring a phone to the front.
-// With reduced motion nothing moves by itself and the buttons change the arrangement at once.
+// The Android ROMs mosaic on the home page: the phones stand in a row, one of them in the big tile. Every few seconds the
+// next one opens and the others slide to make room. The clock is the bar at the foot of the big tile (a CSS animation): it
+// stops while the pointer or the keyboard is on the tiles, off screen, and with the stop button. The buttons above the
+// tiles open a phone. With reduced motion nothing moves by itself and the buttons change the arrangement at once.
 (function () {
   const mosaic = document.getElementById("mosaic");
   const picks = document.querySelector(".picks");
   if (!mosaic || !picks) return;
   const phones = [...mosaic.querySelectorAll(".mosaic__tile--phone")];
-  const tools = [...mosaic.querySelectorAll(".mosaic__tile--tool")];
   const buttons = [...picks.querySelectorAll("[data-pick]")];
   const stop = picks.querySelector(".picks__stop");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // One arrangement per phone in front, as [column, row]: the big tile (6 x 4), the other phones in page order
-  // (2 x 3 each), the apps and tools (2 x 2 each) on a 12 x 6 grid; on phones 4 x 3, 2 x 3 and 2 x 2 on 4 x 15.
-  const WIDE = [
-    { front: [0, 0], phones: [[6, 0], [8, 0], [6, 3], [8, 3]], tools: [[0, 4], [2, 4], [4, 4], [10, 0], [10, 2], [10, 4]] },
-    { front: [6, 0], phones: [[2, 0], [4, 0], [2, 3], [4, 3]], tools: [[0, 0], [0, 2], [0, 4], [6, 4], [8, 4], [10, 4]] },
-    { front: [2, 2], phones: [[8, 0], [10, 0], [8, 3], [10, 3]], tools: [[0, 0], [2, 0], [4, 0], [6, 0], [0, 2], [0, 4]] },
-    { front: [4, 0], phones: [[0, 0], [2, 0], [0, 3], [2, 3]], tools: [[4, 4], [6, 4], [8, 4], [10, 4], [10, 0], [10, 2]] },
-    { front: [6, 2], phones: [[0, 0], [2, 0], [0, 3], [2, 3]], tools: [[4, 0], [6, 0], [8, 0], [10, 0], [4, 2], [4, 4]] }
-  ];
-  const NARROW = [
-    { front: [0, 0], phones: [[0, 3], [2, 3], [0, 6], [2, 6]] },
-    { front: [0, 0], phones: [[0, 3], [2, 3], [0, 6], [2, 6]] },
-    { front: [0, 3], phones: [[0, 0], [2, 0], [0, 6], [2, 6]] },
-    { front: [0, 3], phones: [[0, 0], [2, 0], [0, 6], [2, 6]] },
-    { front: [0, 6], phones: [[0, 0], [2, 0], [0, 3], [2, 3]] }
-  ];
-
   let front = 0, turn = 0;
 
-  function place(tile, wide, narrow, delay) {
-    const set = (name, value) => tile.style.setProperty(name, value);
-    set("--x", wide[0]);
-    set("--y", wide[1]);
-    if (narrow) {
-      set("--a", narrow[0]);
-      set("--b", narrow[1]);
-    }
-    set("--d", `${delay}s`);
+  // On wide screens the phones keep the order of the page: four columns for the one in the big tile, two for the others.
+  // On phones the big tile is first, as wide as the page (4 x 3 cells), and the others follow in pairs (2 x 3 each).
+  function arrange() {
+    let column = 0, pair = 0;
+    phones.forEach((tile, i) => {
+      const on = i === front;
+      tile.classList.toggle("is-front", on);
+      tile.style.setProperty("--x", column);
+      tile.style.setProperty("--a", on ? 0 : 2 * (pair % 2));
+      tile.style.setProperty("--b", on ? 0 : 3 + 3 * Math.floor(pair / 2));
+      column += on ? 4 : 2;
+      if (!on) pair += 1;
+    });
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === front)));
   }
 
   // the 3D model takes the photo's place once the big tile has settled (assets/js/phone3d.js listens on the photo)
@@ -59,19 +45,7 @@
     clearTimeout(turn);
     model(phones[front], "phone-rest");
     front = next;
-    const wide = WIDE[front], narrow = NARROW[front];
-    let slot = 0;
-    phones.forEach((tile, i) => {
-      const on = i === front;
-      tile.classList.toggle("is-front", on);
-      if (on) place(tile, wide.front, narrow.front, 0);
-      else {
-        place(tile, wide.phones[slot], narrow.phones[slot], 0.05 * (slot + 1));
-        slot += 1;
-      }
-    });
-    tools.forEach((tile, i) => place(tile, wide.tools[i], null, 0.08 + 0.05 * i));
-    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === front)));
+    arrange();
     settle();
   }
 

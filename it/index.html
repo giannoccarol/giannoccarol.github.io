@@ -26,12 +26,13 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=0f5363e92f">
   <link rel="preload" href="../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/passage.js?v=8d0ad7631a"></script>
-  <link rel="stylesheet" href="../assets/css/site.css?v=2961dda77b">
-  <script src="../assets/js/theme.js?v=faca456514" defer></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=135c857320">
+  <script src="../assets/js/theme.js?v=1f32918e12" defer></script>
   <script src="../assets/js/phone3d.js?v=050e75f69f" defer></script>
-  <script src="../assets/js/mosaic.js?v=aec621ebdf" defer></script>
+  <script src="../assets/js/mosaic.js?v=6ac3acf8e6" defer></script>
   <script src="../assets/js/dots.js?v=7bd693c282" defer></script>
-  <script src="../assets/js/motion.js?v=6dacfd431d" defer></script>
+  <script src="../assets/js/coffee.js?v=d3b5d7d3d0" defer></script>
+  <script src="../assets/js/motion.js?v=9ef60f19c8" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -41,6 +42,7 @@
     <a class="brand" href="./">Lorenzo Giannoccaro</a>
     <nav class="sitenav" aria-label="Sito">
       <a href="roms/">ROM</a>
+      <a href="android/">App Android</a>
       <a href="apps/">App desktop</a>
       <a href="#about">Chi sono</a>
       <a href="contact/">Contatti</a>
@@ -70,12 +72,12 @@
       <article class="work" aria-labelledby="work-roms">
         <a class="work__title" id="work-roms" href="roms/">ROM Android<span class="work__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <div class="work__intro">
-          <p>LineageOS per telefoni che non hanno mai avuto un produttore Android: i Lumia di Microsoft e Nokia, nati con Windows, e il BlackBerry Classic, accanto a BlackBerry 10. Kernel, device tree, driver, installer e le app che li accompagnano.</p>
+          <p>LineageOS per telefoni che non hanno mai avuto un produttore Android: i Lumia di Microsoft e Nokia, nati con Windows, e il BlackBerry Classic, accanto a BlackBerry 10. Kernel, device tree, driver e installer.</p>
           <a class="button" href="roms/">Build, guide all’installazione e sorgenti</a>
         </div>
 
-        <!-- One phone stands in the big tile. assets/js/mosaic.js moves the next one there every few seconds: --x --y are the
-             column and row of a tile on wide screens, --a --b on phones. Without the script this arrangement stays. -->
+        <!-- One phone stands in the big tile. assets/js/mosaic.js opens the next one every few seconds: --x is the column of a
+             tile on wide screens, --a --b its column and row on phones. Without the script this arrangement stays. -->
         <div class="picks" role="group" aria-label="Telefono nel riquadro grande" hidden>
           <button type="button" data-pick="0" aria-pressed="true" aria-label="Lumia 950 XL">950 XL</button>
           <button type="button" data-pick="1" aria-pressed="false" aria-label="Lumia 950">950</button>
@@ -84,8 +86,8 @@
           <button type="button" data-pick="4" aria-pressed="false" aria-label="BlackBerry Classic">Classic</button>
           <button type="button" class="picks__stop" aria-pressed="false" aria-label="Ferma i riquadri"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-moving" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="when-still" d="M7 4.5v15l12-7.5z"/></svg></button>
         </div>
-        <ul class="mosaic" id="mosaic" aria-label="ROM Android: telefoni, app e strumenti">
-          <li class="mosaic__tile mosaic__tile--phone is-front is-long" style="--x: 0; --y: 0; --a: 0; --b: 0">
+        <ul class="mosaic" id="mosaic" aria-label="ROM Android: telefoni e strumenti">
+          <li class="mosaic__tile mosaic__tile--phone is-front" style="--x: 0; --a: 0; --b: 0">
             <a href="roms/lumia-950-xl/">
               <span class="visually-hidden">Lumia 950 XL<span>: LineageOS 24.0, Android 17, disponibile, ultima build 2026-12-28</span></span>
               <span class="mosaic__art" aria-hidden="true">
@@ -97,7 +99,7 @@
               </span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--phone" style="--x: 6; --y: 0; --a: 0; --b: 3">
+          <li class="mosaic__tile mosaic__tile--phone" style="--x: 4; --a: 0; --b: 3">
             <a href="roms/lumia-950/">
               <span class="visually-hidden">Lumia 950<span>: LineageOS 24.0, Android 17, disponibile, ultima build 2026-12-28</span></span>
               <span class="mosaic__art" aria-hidden="true">
@@ -109,7 +111,7 @@
               </span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--phone" style="--x: 8; --y: 0; --a: 2; --b: 3">
+          <li class="mosaic__tile mosaic__tile--phone" style="--x: 6; --a: 2; --b: 3">
             <a href="roms/lumia-1520/">
               <span class="visually-hidden">Lumia 1520<span>: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-28</span></span>
               <span class="mosaic__art" aria-hidden="true">
@@ -121,7 +123,7 @@
               </span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--phone on-ink" style="--x: 6; --y: 3; --a: 0; --b: 6">
+          <li class="mosaic__tile mosaic__tile--phone on-ink" style="--x: 8; --a: 0; --b: 6">
             <a href="roms/lumia-930/">
               <span class="visually-hidden">Lumia 930<span>: LineageOS 18.1, Android 11, disponibile, ultima build 2026-12-28</span></span>
               <span class="mosaic__art" aria-hidden="true">
@@ -133,7 +135,7 @@
               </span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--phone is-long has-ascender" style="--x: 8; --y: 3; --a: 2; --b: 6">
+          <li class="mosaic__tile mosaic__tile--phone has-ascender" style="--x: 10; --a: 2; --b: 6">
             <a href="roms/blackberry-classic/">
               <span class="visually-hidden">BlackBerry Classic<span>: LineageOS 18.1, Android 11, disponibile, release 0.3.11 del 2026-12-28</span></span>
               <span class="mosaic__art" aria-hidden="true">
@@ -145,43 +147,77 @@
               </span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 0; --y: 4; --a: 0; --b: 9">
-            <a href="roms/mora-10-launcher/" data-goatcounter-click="mora">
-              <span class="mosaic__icon mosaic__icon--mora" aria-hidden="true"><img src="../assets/img/apps/mora-icon.webp?v=7ae84205fc" alt="" width="96" height="96"></span>
-              <span class="mosaic__label"><strong>Mora 10 Launcher</strong><span>Home in stile BlackBerry 10</span></span>
-            </a>
-          </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 2; --y: 4; --a: 2; --b: 9">
-            <a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">
-              <span class="mosaic__icon mosaic__icon--arco" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 14h10l3-5h12l3 5h10v25H5z"/><circle class="iris" cx="24" cy="26" r="8"/></svg></span>
-              <span class="mosaic__label"><strong>Fotocamera Arco</strong><span>Multi-frame, sulla GPU</span></span>
-            </a>
-          </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 4; --y: 4; --a: 0; --b: 11">
-            <a href="https://github.com/giannoccarol/rom-bench">
-              <span class="mosaic__icon mosaic__icon--bench" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 36a18 18 0 1 1 36 0M10 22l3 2M24 14v4M38 22l-3 2"/><path class="needle" d="M24 36V20"/></svg></span>
-              <span class="mosaic__label"><strong>ROM Bench</strong><span>Prove dell’hardware</span></span>
-            </a>
-          </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 0; --a: 2; --b: 11">
+          <li class="mosaic__tile mosaic__tile--tool" style="--k: 0">
             <a href="https://github.com/giannoccarol/installer-cityman-a16" data-goatcounter-click="installer-950xl">
               <span class="mosaic__icon mosaic__icon--installer" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path class="arrow" d="M24 5v25M14 20l10 10 10-10"/><path d="M7 32v10h34V32"/></svg></span>
               <span class="mosaic__label"><strong>Scarica l’installer</strong><span>Lumia 950 XL</span></span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 2; --a: 0; --b: 13">
+          <li class="mosaic__tile mosaic__tile--tool" style="--k: 1">
             <a href="https://t.me/Android_Port_Nokia_1520_930" data-goatcounter-click="telegram-1520-930">
               <span class="mosaic__icon mosaic__icon--telegram" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><g class="plane"><path d="M43 7L4 22l12 5 4 12 6-8 10 7z"/><path d="M16 27L43 7"/></g></svg></span>
               <span class="mosaic__label"><strong>Telegram</strong><span>Lumia 1520 e 930</span></span>
             </a>
           </li>
-          <li class="mosaic__tile mosaic__tile--tool" style="--x: 10; --y: 4; --a: 2; --b: 13">
+          <li class="mosaic__tile mosaic__tile--tool" style="--k: 2">
             <a href="roms/apps-and-tools/">
               <span class="mosaic__icon mosaic__icon--apps" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="7" y="7" width="14" height="14"/><rect x="27" y="7" width="14" height="14"/><rect x="27" y="27" width="14" height="14"/><rect x="7" y="27" width="14" height="14"/></svg></span>
-              <span class="mosaic__label"><strong>App e strumenti</strong><span>Iris Unlock, installer</span></span>
+              <span class="mosaic__label"><strong>Strumenti ROM</strong><span>Iris Unlock, installer, impostazioni</span></span>
             </a>
           </li>
         </ul>
+      </article>
+
+      <article class="work" aria-labelledby="work-android">
+        <a class="work__title" id="work-android" href="android/">App Android<span class="work__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <div class="work__intro">
+          <p>Una home in stile BlackBerry 10, un’app per le spese a cui puoi parlare, una fotocamera con ghiere manuali e un banco di prova per le ROM.</p>
+          <a class="button" href="android/">Tutte le app Android</a>
+        </div>
+
+        <ul class="tiles" aria-label="App Android">
+          <li class="tile tile--app tile--mora">
+            <a href="roms/mora-10-launcher/" data-goatcounter-click="mora">
+              <img class="tile__art" src="../assets/img/apps/mora-glyph.webp?v=5e1bd0a719" alt="" width="620" height="794" decoding="async">
+              <strong class="tile__name">Mora 10</strong>
+              <span class="tile__line">Home in stile BlackBerry 10</span>
+            </a>
+          </li>
+          <li class="tile tile--app tile--monetine">
+            <a href="android/#monetine" data-goatcounter-click="monetine">
+              <img class="tile__art" src="../assets/img/apps/monetine-glyph.webp?v=1f080aeb0d" alt="" width="680" height="686" decoding="async">
+              <strong class="tile__name">Monetine</strong>
+              <span class="tile__line">Le spese, a voce</span>
+            </a>
+          </li>
+          <li class="tile tile--app tile--arco">
+            <a href="https://github.com/giannoccarol/cityman-camera" data-goatcounter-click="arco">
+              <img class="tile__art" src="../assets/img/apps/arco-glyph.svg?v=7075160192" alt="" width="108" height="108" decoding="async">
+              <strong class="tile__name">Arco</strong>
+              <span class="tile__line">Fotocamera con ghiere manuali</span>
+            </a>
+          </li>
+          <li class="tile tile--app tile--bench">
+            <a href="https://github.com/giannoccarol/rom-bench" data-goatcounter-click="rom-bench">
+              <img class="tile__art" src="../assets/img/apps/rombench-glyph.svg?v=70e8c08dd2" alt="" width="108" height="108" decoding="async">
+              <strong class="tile__name">ROM Bench</strong>
+              <span class="tile__line">Test hardware per le nuove build</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="tiles tiles--try">
+          <div class="tile tile--say">
+            <h3 class="tile__name">Prova Monetine</h3>
+            <p>In test chiuso su Google Play. Usa lo stesso account Google per tutti e tre i passi.</p>
+          </div>
+          <ol>
+            <li class="tile tile--step is-first"><a href="https://groups.google.com/g/monetine-testers" data-goatcounter-click="monetine-group"><span class="tile__number">1</span><span><strong>Entra nel gruppo</strong><span>su Google Gruppi</span></span></a></li>
+            <li class="tile tile--step"><a href="https://play.google.com/apps/testing/app.monetine" data-goatcounter-click="monetine-optin"><span class="tile__number">2</span><span><strong>Iscriviti</strong><span>come tester</span></span></a></li>
+            <li class="tile tile--step"><a href="https://play.google.com/store/apps/details?id=app.monetine" data-goatcounter-click="monetine-play"><span class="tile__number">3</span><span><strong>Scarica l’app</strong><span>su Google Play</span></span></a></li>
+          </ol>
+        </div>
+
       </article>
 
       <article class="work" aria-labelledby="work-apps">
@@ -192,39 +228,23 @@
         </div>
 
         <ul class="tiles" aria-label="App desktop">
-          <li class="tile tile--wide c-dark2 live" style="--live-delay: 3s">
-            <a href="apps/gittree/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><img src="../assets/img/apps/gittree-icon.webp?v=fc9123ea29" alt="" width="96" height="96"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">Versione 1.2.0</span>
-                  <span class="live__small">Windows, macOS e Linux</span>
-                </span>
-              </span>
-              <span class="tile__label">GitTree<span class="visually-hidden">: client Git per Windows, macOS e Linux, versione 1.2.0</span></span>
-            </a>
+          <li class="tile tile--desk tile--gittree">
+            <img class="tile__art" src="../assets/img/apps/gittree-glyph.webp?v=defee36744" alt="" width="520" height="872" loading="lazy" decoding="async">
+            <h3 class="tile__name"><a href="apps/gittree/">GitTree</a></h3>
+            <p class="tile__line">Client Git per Windows, macOS e Linux</p>
+            <div class="tile__actions">
+              <a class="button button--primary" href="https://github.com/giannoccarol/gittree/releases/tag/v1.2.0" data-goatcounter-click="download-gittree"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Scarica la 1.2.0</a>
+              <a class="button" href="apps/gittree/">Funzioni</a>
+            </div>
           </li>
-          <li class="tile c-dark2 live" style="--live-delay: 6.5s">
-            <a href="apps/lieve/">
-              <span class="live__faces" aria-hidden="true">
-                <span class="live__face"><span class="tile__glyph"><img src="../assets/img/apps/lieve-icon.svg?v=56e368a53c" alt="" width="96" height="96"></span></span>
-                <span class="live__face live__face--back">
-                  <span class="live__big">110 MB</span>
-                  <span class="live__small">VS Code: 1.270 MB</span>
-                </span>
-              </span>
-              <span class="tile__label">Lieve<span class="visually-hidden">: editor di codice nativo per Linux e Windows, circa 110 MB di memoria</span></span>
-            </a>
-          </li>
-          <li class="tile tile--bar c-dark">
-            <a href="https://github.com/giannoccarol/gittree/releases/tag/v1.2.0" data-goatcounter-click="download-gittree">
-              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg?v=06e883d217#install"/></svg><span><strong>Scarica GitTree</strong><span>Versione 1.2.0</span></span></span>
-            </a>
-          </li>
-          <li class="tile tile--bar c-dark">
-            <a href="apps/lieve/#lieve-install">
-              <span class="tile__bar"><svg aria-hidden="true"><use href="../assets/img/glyphs.svg?v=06e883d217#install"/></svg><span><strong>Installa Lieve</strong><span>Versione 0.1.6</span></span></span>
-            </a>
+          <li class="tile tile--desk tile--lieve">
+            <img class="tile__art" src="../assets/img/apps/lieve-glyph.webp?v=ae638afbb3" alt="" width="640" height="510" loading="lazy" decoding="async">
+            <h3 class="tile__name"><a href="apps/lieve/">Lieve</a></h3>
+            <p class="tile__line">Editor di codice nativo per Linux e Windows</p>
+            <div class="tile__actions">
+              <a class="button button--primary" href="apps/lieve/#lieve-install"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Installa 0.1.6</a>
+              <a class="button" href="apps/lieve/">Funzioni</a>
+            </div>
           </li>
         </ul>
       </article>
@@ -238,6 +258,22 @@
       <ul class="contact">
         <li><a href="https://github.com/giannoccarol">GitHub</a></li>
       </ul>
+    </section>
+
+    <!-- ---------- coffee (hidden until coffee.js shows it) ---------- -->
+
+    <section class="coffee coffee--home" id="coffee" aria-labelledby="coffee-title" data-nosnippet hidden>
+      <div class="coffee__head">
+        <h2 id="coffee-title">Offrimi un caffè</h2>
+        <p>Ci lavoro nel tempo libero. Se ti va, scegli la tazza.</p>
+      </div>
+      <div class="coffee__tiles">
+        <button type="button" data-cup="espresso" data-amount="2" data-goatcounter-click="coffee-home-2"><strong>2 €</strong><span>Un espresso</span></button>
+        <button type="button" data-cup="cappuccino" data-amount="5" data-goatcounter-click="coffee-home-5"><strong>5 €</strong><span>Un cappuccino</span></button>
+        <button type="button" data-cup="moka" data-amount="10" data-goatcounter-click="coffee-home-10"><strong>10 €</strong><span>Una moka</span></button>
+        <button type="button" data-cup="empty" data-goatcounter-click="coffee-home-free"><strong class="is-words">Quanto vuoi</strong><span>Cifra libera</span></button>
+      </div>
+      <p class="coffee__note">Il caffè è per il mio tempo, le ore passate a scrivere GitTree, Lieve, Mora 10, Arco e ROM Bench e a risolverne i problemi. Sono gratis e open source. In cambio non ci sono assistenza o versioni in anticipo. Si apre PayPal con la cifra già scritta, quella libera la scrivi tu.</p>
     </section>
   </main>
 
