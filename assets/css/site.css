@@ -480,9 +480,16 @@ pre code {
   margin-top: clamp(4rem, 10vw, 7rem);
 }
 
-.work {
-  border-top: 2px solid var(--ink);
-  padding-top: 1.5rem;
+/* a row of twelve thin tiles opens each part of the work, on the columns of the mosaic; the first is lit */
+.work::before {
+  --unit: calc((100% - 11 * 0.5rem) / 12);
+  content: "";
+  display: block;
+  height: 0.5rem;
+  margin-bottom: 1.75rem;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / var(--unit) 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--line-strong) 0 var(--unit), transparent 0 calc(var(--unit) + 0.5rem));
 }
 
 .work + .work {
@@ -685,6 +692,7 @@ pre code {
 .tile__line {
   display: block;
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 .tile__art {
@@ -694,7 +702,7 @@ pre code {
 
 /* an app: the name at the top, and its icon that comes up from the lower edge */
 .tile--app {
-  grid-column: span 3;
+  grid-column: span 4;
   height: calc(4 * (var(--cell) + var(--gap)) - var(--gap));
 }
 
@@ -705,7 +713,7 @@ pre code {
 }
 
 .tile--app .tile__name {
-  font-size: calc(var(--page) * 0.045);
+  font-size: calc(var(--page) * 0.05);
 }
 
 .tile--app .tile__line {
@@ -715,15 +723,14 @@ pre code {
 
 .tile--app .tile__art {
   left: 50%;
-  top: 38%;
-  width: 82%;
+  top: 33%;
+  width: 66%;
   transform: translateX(-50%);
 }
 
 .tile--mora { --tile-bg: #ffffff; --tile-fg: #141414; }
 .tile--monetine { --tile-bg: #0c3a28; --tile-fg: #f4f4f4; }
 .tile--arco { --tile-bg: #1a2128; --tile-fg: #f4f4f4; }
-.tile--bench { --tile-bg: #004f58; --tile-fg: #f4f4f4; }
 .tile--gittree { --tile-bg: linear-gradient(135deg, #2b679e, #173b68 55%, #0a1f3a); --tile-fg: #f4f4f4; }
 .tile--lieve { --tile-bg: linear-gradient(135deg, #8a2440, #5a1428 55%, #330a16); --tile-fg: #f4f4f4; }
 
@@ -731,16 +738,12 @@ pre code {
 .tile--monetine .tile__art {
   top: auto;
   bottom: 5%;
-  width: 77%;
+  width: 62%;
 }
 
 .tile--arco .tile__art {
-  top: 40%;
-  width: 98%;
-}
-
-.tile--bench .tile__art {
-  width: 72%;
+  top: 35%;
+  width: 80%;
 }
 
 /* a white tile on the white page */
@@ -909,7 +912,8 @@ pre code {
     font-size: 0.9375rem;
   }
   .tile--app .tile__art {
-    top: 48%;
+    top: 38%;
+    width: 78%;
   }
   .tile--monetine .tile__art {
     top: auto;
@@ -949,12 +953,24 @@ pre code {
   }
   .tile--app .tile__art {
     top: 42%;
-  }
-  .tile--mora .tile__art {
-    top: 47%;
+    width: 98%;
   }
   .tile--monetine .tile__art {
     top: auto;
+    width: 77%;
+  }
+  /* the first app is as wide as the page, with the icon beside the words */
+  .tile--app.tile--mora {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  .tile--mora .tile__line {
+    max-width: 50%;
+  }
+  .tile--mora .tile__art {
+    left: 73%;
+    top: 14%;
+    width: 44%;
   }
   .tile--say,
   .tile--step,
@@ -988,11 +1004,8 @@ pre code {
   .tile--app {
     aspect-ratio: 4 / 7;
   }
-  .tile--app .tile__art {
+  .tile--arco .tile__art {
     top: 50%;
-  }
-  .tile--bench .tile__art {
-    top: 55%;
   }
   .tile--monetine .tile__art {
     top: auto;
@@ -1006,6 +1019,15 @@ pre code {
 @media (min-width: 30rem) and (max-width: 47rem) {
   .tile--app {
     aspect-ratio: 1;
+  }
+  .tile--app.tile--mora {
+    aspect-ratio: 2;
+  }
+  .tile--mora .tile__art {
+    width: 36%;
+  }
+  .tile--arco .tile__art {
+    width: 76%;
   }
   .tile--app .tile__name {
     font-size: calc(var(--page) * 0.075);
@@ -2812,24 +2834,13 @@ button:active .coffee__drink {
 }
 
 /* project blocks: the rule above draws itself, the arrow spins in */
-.anim .work {
-  position: relative;
-  border-top-color: transparent;
-}
+/* the row lights up one tile at a time */
 .anim .work::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: 2px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s steps(12);
 }
 .anim .work.in::before {
-  transform: scaleX(1);
+  clip-path: inset(0);
 }
 .anim .work .work__arrow {
   transform: scale(0) rotate(-180deg);
