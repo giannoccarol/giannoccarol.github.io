@@ -74,9 +74,9 @@
           <h1 class="device__name" id="bandit-title">Lumia 1520</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261228-bandit" data-goatcounter-click="download-rom-1520">
+            <a class="button button--primary" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261230-bandit" data-goatcounter-click="download-rom-1520">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download build 2026-12-28
+              Download build 2026-12-30
             </a>
             <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Get the installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a>
@@ -88,7 +88,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest build</dt><dd>28 December 2026</dd></div>
+        <div><dt>Latest build</dt><dd>30 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, signed with my own keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -113,12 +113,10 @@
       </div>
 
       <section class="news" aria-labelledby="bandit-news">
-        <h2 id="bandit-news">New in build 2026-12-28</h2>
+        <h2 id="bandit-news">New in build 2026-12-30</h2>
         <ul>
-          <li>It should stop the freezes and restarts with the screen off. The last processor core could turn off the shared cache while another core was still going to sleep. The kernel now waits for the other cores, as Windows does. We forced that case on our 1520: without the fix the phone restarted, with it the phone holds.</li>
-          <li>SELinux is enforcing, and the system apps are signed with my own keys instead of the public test keys. The update keeps apps and data.</li>
-          <li>Rear camera: noise, sharpness, tones and the rest position of the lens follow the original camera data. Dark areas show more detail and there is less grain. In video the sensor is read faster, so moving things lean less, and the optical stabiliser uses its video mode.</li>
-          <li>Louder loudspeaker, with the same level and limiter as on Windows.</li>
+          <li>New vibration. A tick, a click and a long press are now short pulses of different length, and long vibrations follow the strength you set. Ringing is a bit softer than before.</li>
+          <li>Microphones: calls and videos now use all four, with the noise reduction modules made for this phone. The phone finds the ones that are dead and puts working ones in their place.</li>
           <li>From build 2026-11-25 this build installs from Settings &gt; System &gt; Updater, with no PC.</li>
         </ul>
       </section>
@@ -167,6 +165,7 @@
               <li>Calls with the earpiece and the microphone</li>
               <li>Loudspeaker (TI TAS2552 amplifier) and earpiece</li>
               <li>Headset jack detection</li>
+              <li>Vibration, with touches of different strength</li>
             </ul>
           </div>
           <div>
@@ -200,7 +199,7 @@
               <li>The thermal limits at their real temperatures</li>
               <li>Updates through the Updater with Google apps installed: the test phone has none</li>
               <li>Incoming calls</li>
-              <li>Microphone level in calls, recordings and video with the audio calibration of build 2026-12-13</li>
+              <li>Calls with the four microphones: never tried with a SIM, tell us how the others hear you</li>
               <li>The clock after a full power off with this build</li>
               <li>Always-on display: included but off by default, never tested on a 1520</li>
               <li>Battery life over long periods</li>
@@ -279,7 +278,7 @@
             <pre><code>fastboot boot twrp-3.7.0_9-2-bandit.img</code></pre></li>
           <li>First install only: Wipe &gt; Format Data, then wipe Cache and Dalvik.</li>
           <li>Sideload the ROM from Advanced &gt; ADB Sideload. The transfer stopping around 47% is normal.
-            <pre><code>adb sideload lineage-18.1-20261228-UNOFFICIAL-bandit.zip</code></pre></li>
+            <pre><code>adb sideload lineage-18.1-20261230-UNOFFICIAL-bandit.zip</code></pre></li>
           <li>Reboot.</li>
         </ol>
 
@@ -299,7 +298,7 @@
       <section class="block" id="bandit-downloads" aria-labelledby="bandit-downloads-title">
         <h2 id="bandit-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261228-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-28</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
+          <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261230-bandit" data-goatcounter-click="download-rom-1520">ROM, build 2026-12-30</a><span>GitHub release with the zip (about 600 MB) and its SHA256SUMS. The zip carries the phone’s firmware, so it installs on its own</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261219-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build 2026-12-19</a><span>The previous build, to go back: sideload it without a wipe</span></li>
           <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>For Windows and Linux, with Full, Clean and Update modes</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP for the Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, downloaded by the installer when it’s missing</span></li>
@@ -374,6 +373,7 @@
           <li><strong>Android4Lumia950</strong> (djokcho, EpicLPer, j0sh1x, sonic011gamer and the community): the Lumia Android installer used as the model for the boot chain and partition layout, and the 950 XL work reused here (modem bring-up, UIM bootstrap).</li>
           <li><strong>Gustave Monce</strong> (WOA-Project) and <strong>sonic011gamer</strong> (Lumia-Drivers): their work on the Lumia drivers, used to compare camera, loudspeaker and power management with Windows.</li>
           <li><strong>msm8974-mainline</strong> and <strong>postmarketOS</strong>.</li>
+          <li><strong>davigamer987</strong> (<a href="https://github.com/msm8994-mainline">msm8994-mainline</a>): the vibration service this one is based on.</li>
           <li><strong>LineageOS</strong> and <strong>TheMuppets</strong>: the msm8974 kernel, the OnePlus One (bacon) and msm8974-common trees and blobs, the legacy NXP NFC stack.</li>
           <li><strong>NXP</strong> (Sylvain Fonteneau): the Android PN544 kernel driver.</li>
           <li><strong>TeamWin</strong>: TWRP.</li>
