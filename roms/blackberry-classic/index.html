@@ -74,9 +74,9 @@
           <h1 class="device__name" id="q20-title">BlackBerry Classic</h1>
           <p class="device__meta"><span>LineageOS 18.1, Android 11</span><span class="status is-works">Available</span></p>
           <div class="actions">
-            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.13-testkeys" data-goatcounter-click="download-rom-classic">
+            <a class="button button--primary" href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.14" data-goatcounter-click="download-rom-classic">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-              Download 0.3.13
+              Download 0.3.14
             </a>
             <a class="button" href="#q20-install">Install guide</a>
             <a class="button" href="https://github.com/meowingwhitey/bb2droid" data-goatcounter-click="bb2droid-upstream">Upstream: bb2droid</a>
@@ -88,7 +88,7 @@
       </header>
 
       <dl class="facts">
-        <div><dt>Latest release</dt><dd>0.3.13, 30 December 2026</dd></div>
+        <div><dt>Latest release</dt><dd>0.3.14, 30 December 2026</dd></div>
         <div><dt>Android</dt><dd>11 (RQ3A.211001.001)</dd></div>
         <div><dt>LineageOS</dt><dd>18.1, userdebug, AOSP test keys</dd></div>
         <div><dt>Security patch</dt><dd>5 February 2024</dd></div>
@@ -114,14 +114,15 @@
       </div>
 
       <section class="news" aria-labelledby="q20-news">
-        <h2 id="q20-news">New in 0.3.13</h2>
+        <h2 id="q20-news">New in 0.3.14</h2>
         <ul>
-          <li>Apps start sooner. Dialer, messages, music, camera, gallery, calendar and Aurora Store now come compiled: the music app starts in 1.0 s instead of 1.4. Android compiles the apps you install after some use, when the phone has been on the charger for ten minutes with the screen off. Leave it on the charger once after the update.</li>
-          <li>The processor has three speeds instead of one: 1620 MHz for a moment after a touch, on phones whose chip is of the fast kind, 1512 MHz, and 1026 MHz when there is little to do. The graphics chip runs at 320 MHz instead of 192, and the screen comes on in 0.28 s instead of 0.69.</li>
-          <li>One cause of Android standing still for up to two minutes and then restarting itself is corrected. It was an old fault of the kernel, in every earlier release.</li>
-          <li>NFC can be switched on and looks for tags, and a computer can go on the internet through the phone and its cable. Files over USB work too.</li>
-          <li>Without a SIM card Android says “No SIM card”, the camera no longer closes with the phone flat on a table, and System update says before the restart that BB10 has to be unlocked.</li>
-          <li>Tried on an SQC100-1 on 30 December with the last test build, which has the same images and the same kernel, always with a USB cable and without a SIM card. A start without the cable was not tried, and what the new speeds do to the battery is not measured.</li>
+          <li>A phone that was started without a cable now charges when one comes in later. In every earlier release with charging it did not, until the next start with a cable.</li>
+          <li>A computer now sees such a phone too. It can take some ten seconds, up to a minute with the screen off.</li>
+          <li>Touches can be felt: a row of a menu, a key and a long press are short touches of different strength, and a notification gives two short beats.</li>
+          <li>Mora 10 Launcher 0.8.4: menus that follow the finger, four new widgets, two whole rows of Active Frames, and a swipe to the side no longer pulls the notifications down.</li>
+          <li>The version is a plain number, without “testkeys”. The keys are the same, so an update keeps apps and files.</li>
+          <li>Tried on an SQC100-1 on 30 December: a test build was started without a cable, then one with the kernel of this release. The release itself was not installed there before it was published.</li>
+          <li>From 0.3.13: apps start sooner because they come compiled, the processor has three speeds, NFC looks for tags, a computer can go on the internet through the phone, and a fault that could stop Android for two minutes is corrected.</li>
           <li>From 0.3.12: both cores at full speed at every start, more of the phone rests with the screen off, and one silent notification when there is a new release.</li>
           <li>From 0.3.11: calls over 3G or 2G, SMS and mobile data under Android. There is no VoLTE yet, airplane mode leaves the modem on the network, and nobody has tried an emergency call: do not count on it.</li>
           <li>From 0.3.10: Android starts without a computer on the USB cable. If you have 0.3.9, connect the phone to a computer, start Android and update from there.</li>
@@ -235,7 +236,7 @@
               <li>The SIM card’s PIN on Android’s lock screen, and the operator’s APN found by itself</li>
               <li>The stock browser opens pages but draws them badly</li>
               <li>NFC: it can be switched on and looks for tags. The phone does not act as a card, so no payments</li>
-              <li>Charging starts and stops the way BB10 does it, with BB10’s own values only</li>
+              <li>Charging starts and stops the way BB10 does it, with BB10’s own values only, also when the phone was started without a cable</li>
             </ul>
           </div>
           <div class="callout">
@@ -243,8 +244,8 @@
             <ul class="mark is-testing">
               <li>Calls that come in, the speakerphone in a call and SMS you receive. Upstream has seen calls that come in and received SMS work on its phone</li>
               <li>Other operators, a SIM card without a PIN, and roaming</li>
-              <li>0.3.12 and 0.3.13 with a SIM card, and mobile data without a computer on the USB cable</li>
-              <li>A start of 0.3.13 without a USB cable. The part that starts Android from BB10 has not changed since 0.3.12</li>
+              <li>0.3.12 and later with a SIM card, and mobile data without a computer on the USB cable</li>
+              <li>After a start without a cable: a charge from a low battery, a wall charger, which then charges slowly, and file transfer</li>
               <li>The daily look for a new release, seen with a test build only</li>
               <li>Wi-Fi on a Classic other than the SQC100-1, and the smaller of the two internal storages, both new in 0.3.6</li>
               <li>The rear camera of a Classic with the other sensor, a Samsung S5K3H7. The phone the releases are tried on has an OmniVision OV8835</li>
@@ -325,9 +326,9 @@
           <li>Root the phone with AutoRoot and wait for its root chain, about two and a half minutes after every start of BB10.</li>
           <li>Connect the phone by USB and set up the way into it, as the README describes.</li>
           <li>Download the zip and its <code>.sha256</code>, check it and unpack it:
-            <pre><code>sha256sum -c bb2droid-classic-0.3.13-testkeys-standard-test-keys.zip.sha256
-unzip bb2droid-classic-0.3.13-testkeys-standard-test-keys.zip
-cd bb2droid-0.3.13-testkeys-standard-test-keys</code></pre></li>
+            <pre><code>sha256sum -c bb2droid-classic-0.3.14-standard-test-keys.zip.sha256
+unzip bb2droid-classic-0.3.14-standard-test-keys.zip
+cd bb2droid-0.3.14-standard-test-keys</code></pre></li>
           <li>With the phone unlocked and its screen on, look at it, then install:
             <pre><code>installer/bb2droid status
 installer/bb2droid install --release release --storage emmc</code></pre></li>
@@ -349,8 +350,8 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
       <section class="block" id="q20-downloads" aria-labelledby="q20-downloads-title">
         <h2 id="q20-downloads-title">Downloads</h2>
         <ul class="links">
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.13-testkeys" data-goatcounter-click="download-rom-classic">Release 0.3.13</a><span>GitHub release with the zip (636 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
-          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.12-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.12</a><span>The previous release</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.14" data-goatcounter-click="download-rom-classic">Release 0.3.14</a><span>GitHub release with the zip (636 MB, the release and the installer) and its <code>.sha256</code>. The GPU driver is not in the zip: the installer fetches it</span></li>
+          <li><a href="https://github.com/giannoccarol/bb2droid/releases/tag/v0.3.13-testkeys" data-goatcounter-click="download-rom-classic-prev">Release 0.3.13</a><span>The previous release</span></li>
           <li><a href="https://t.me/bb10root">AutoRoot</a><span>Root for BB10, from its authors’ Telegram channel; their work, not this project’s</span></li>
         </ul>
       </section>
@@ -420,6 +421,7 @@ installer/bb2droid install --release release --storage emmc</code></pre></li>
           <li><strong>The Linux kernel community, Qualcomm / Code Aurora Forum and Sony</strong>: Linux 3.4 and the MSM8960 drivers the board support builds on.</li>
           <li><strong>Bartlomiej Zolnierkiewicz</strong> and <strong>Joonsoo Kim</strong>: two corrections of Linux’s memory management that this old kernel had missed, and that the camera needs.</li>
           <li><strong>Will Deacon</strong> and <strong>Kirill A. Shutemov</strong>: the correction for the stand-still and the cheaper page faults, from newer versions of Linux; <strong>showp1984</strong>, <strong>faux123</strong> and <strong>imoseyon</strong>: the voltage for 1620 MHz, from their kernels for phones with the same chip.</li>
+          <li><strong>davigamer987</strong>: the vibration service of the OnePlus 2, from which the Lumia 950’s and then this one come.</li>
           <li><strong>followmsi</strong>: the Nexus 7 (flo) trees, the reference for many settings of the Android 11 device tree.</li>
           <li><strong>AdrianDC</strong>: the Sony vendor repository the installer fetches the Adreno 225 driver from; <strong>AuroraOSS</strong>: Aurora Store, in the image.</li>
         </ul>
