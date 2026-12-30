@@ -1046,7 +1046,7 @@ pre code {
 
   .shelf--two {
     --hf: 17rem;
-    --hs: 12rem;
+    --hs: 13.25rem;
     --in: 1.15rem;
     --name: 3.75rem;
     --small: 0.72;
@@ -1091,7 +1091,7 @@ pre code {
   }
   .shelf--two {
     --hf: 19rem;
-    --hs: 13rem;
+    --hs: 14.75rem;
     --text: 8.6rem;
   }
   .tile--arco:not(.is-front) .tile__art {

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GitTree: client Git desktop | Lorenzo Giannoccaro</title>
-  <meta name="description" content="GitTree, un client Git desktop veloce e open source per Windows, macOS e Linux: cronologia visiva, operazioni esplicite, tutto in locale, senza account.">
+  <title>GitTree: client Git nativo in Rust | Lorenzo Giannoccaro</title>
+  <meta name="description" content="GitTree, un client Git nativo e open source per Windows, macOS e Linux, scritto in Rust con GPUI: cronologia visiva, operazioni esplicite, tutto sul tuo computer, senza account.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="GitTree: client Git desktop">
-  <meta property="og:description" content="GitTree, un client Git desktop veloce e open source per Windows, macOS e Linux: cronologia visiva, operazioni esplicite, tutto in locale, senza account.">
+  <meta property="og:title" content="GitTree: client Git nativo in Rust">
+  <meta property="og:description" content="GitTree, un client Git nativo e open source per Windows, macOS e Linux, scritto in Rust con GPUI: cronologia visiva, operazioni esplicite, tutto sul tuo computer, senza account.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lorenzo Giannoccaro">
-  <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-gittree.png?v=59274e27c2">
+  <meta property="og:image" content="https://giannoccarol.github.io/assets/img/og/og-gittree.png?v=ef5c6d37d2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   <link rel="icon" href="../../../assets/img/favicon.svg?v=372e58398f" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png?v=0f5363e92f">
   <link rel="preload" href="../../../assets/fonts/fira-sans-compressed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=952136f053">
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=5c1835817f">
   <script src="../../../assets/js/theme.js?v=1f32918e12" defer></script>
   <script data-goatcounter="https://giannoccarol.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
 </head>
@@ -67,35 +67,53 @@
           <img src="../../../assets/img/apps/gittree-icon.webp?v=fc9123ea29" alt="" width="96" height="96">
           <h1 class="device__name" id="gittree-title">GitTree</h1>
         </div>
-        <p class="device__meta"><span>Client Git desktop per Windows, macOS e Linux</span><span class="status is-works">Versione 1.2.0</span></p>
+        <p class="device__meta"><span>Client Git nativo per Windows, macOS e Linux</span><span class="status is-works">Versione 2.0.2</span></p>
       </header>
 
       <div class="actions">
-        <a class="button button--primary" href="https://github.com/giannoccarol/gittree/releases/tag/v1.2.0" data-goatcounter-click="download-gittree">
+        <a class="button button--primary" href="https://github.com/giannoccarol/gittree/releases/tag/v2.0.2" data-goatcounter-click="download-gittree">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
-          Scarica la 1.2.0
+          Scarica la 2.0.2
         </a>
         <a class="button" href="https://github.com/giannoccarol/gittree">Sorgenti su GitHub</a>
         <a class="button" href="https://github.com/giannoccarol/gittree/blob/master/docs/USER_GUIDE.md">Guida utente</a>
       </div>
 
       <dl class="facts">
-        <div><dt>Ultima versione</dt><dd>1.2.0, 14 novembre 2026</dd></div>
+        <div><dt>Ultima versione</dt><dd>2.0.2, 30 dicembre 2026</dd></div>
         <div><dt>Piattaforme</dt><dd>Windows, macOS, Linux</dd></div>
-        <div><dt>Scritto con</dt><dd>Electron, TypeScript</dd></div>
+        <div><dt>Scritto con</dt><dd>Rust, GPUI</dd></div>
         <div><dt>Interfaccia</dt><dd>Inglese e italiano, temi chiaro e scuro</dd></div>
         <div><dt>Licenza</dt><dd>MIT</dd></div>
       </dl>
 
       <div class="intro prose">
-        <p>Vedi chiaro nel tuo repository. GitTree è un client Git desktop veloce e open source per la cronologia visiva, le operazioni esplicite e la gestione dei repository in locale.</p>
-        <p>Lavora direttamente sul repository locale ed esegue vere operazioni Git, quindi resta compatibile con i flussi di lavoro e gli strumenti che usi già. Non serve un account, non c’è telemetria e non viene caricato niente da nessuna parte.</p>
+        <p>Vedi chiaro nel tuo repository. GitTree è un client Git nativo e open source: la cronologia come grafo, le tue modifiche, i merge e le pull request in un’unica finestra.</p>
+        <p>È scritto in Rust. L’interfaccia è fatta con <a href="https://gpui.rs">GPUI</a>, la libreria dell’editor Zed, che la disegna sulla scheda grafica.</p>
+        <p>GitTree lavora direttamente sul repository locale ed esegue vere operazioni Git, quindi resta compatibile con i flussi di lavoro e gli strumenti che usi già. Non serve un account, non c’è telemetria e niente viene caricato in automatico.</p>
       </div>
 
       <figure class="shot">
-        <img src="../../../assets/img/apps/gittree-history.webp?v=345802ed78" width="1440" height="900" loading="lazy" alt="GitTree nel tema scuro: i branch a sinistra, il grafo dei commit di un repository di prova al centro, un diff a destra">
+        <img src="../../../assets/img/apps/gittree-history-it.webp?v=cfcfd34b03" width="1440" height="900" loading="lazy" alt="GitTree nel tema scuro: i branch a sinistra, il grafo dei commit di un repository di prova al centro, un diff a destra">
         <figcaption>La cronologia dei commit nel tema scuro, su un repository di prova.</figcaption>
       </figure>
+
+      <section class="block" aria-labelledby="gittree-weight">
+        <h2 id="gittree-weight">Quanto è leggero</h2>
+        <p class="prose">GitTree è un solo programma e un solo processo. Misurato con la versione 2.0.2 sul mio PC Linux, con un repository di prova da 50.000 commit:</p>
+        <div class="table-wrap">
+          <table class="modes">
+            <caption class="visually-hidden">Quanto occupa GitTree</caption>
+            <thead><tr><th scope="col"></th><th scope="col">GitTree</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Dall’avvio ai commit sullo schermo</th><td>0,4 s</td></tr>
+              <tr><th scope="row">Memoria (PSS) con un commit aperto</th><td>circa 80 MB</td></tr>
+              <tr><th scope="row">Spazio su disco</th><td>circa 60 MB</td></tr>
+              <tr><th scope="row">Download (AppImage)</th><td>18 MB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section class="block" aria-labelledby="gittree-features">
         <h2 id="gittree-features">Funzioni</h2>
@@ -106,18 +124,19 @@
               <li>Più repository in schede, con importazione ricorsiva delle cartelle, rilevamento dei worktree e link <code>gittree://</code> dedicati</li>
               <li>Navigatore dei branch con cartelle locali e remote, ricerca immediata e conteggio dei commit avanti e indietro</li>
               <li>Crea, rinomina, elimina, traccia e fai il checkout dei branch, anche in un worktree collegato; recupera qualsiasi commit dal reflog</li>
+              <li>GitFlow: avvia e chiudi feature, release e hotfix</li>
             </ul>
           </div>
           <div>
             <h3>Cronologia</h3>
             <ul>
               <li>Grafo dei commit a più corsie, con i veri genitori e i merge octopus</li>
-              <li>Cronologia virtualizzata e a pagine, veloce anche sui repository grandi</li>
-              <li>Diff con evidenziazione per parola</li>
+              <li>Cronologia a pagine che resta veloce sui repository grandi, con filtri per autore e riferimento</li>
+              <li>Diff unificati o affiancati, con le parole cambiate in evidenza</li>
             </ul>
           </div>
           <div>
-            <h3>Modifiche</h3>
+            <h3>Modifiche e merge</h3>
             <ul>
               <li>Stage e unstage per file o per hunk, scarto delle modifiche, commit, amend, sign-off, firma GPG e SSH, hook</li>
               <li>Merge, rebase e cherry-pick con anteprima, e un editor dei conflitti con i riquadri in arrivo, attuale e risultato</li>
@@ -125,29 +144,47 @@
             </ul>
           </div>
           <div>
-            <h3>Hosting e comodità</h3>
+            <h3>Pull request</h3>
             <ul>
-              <li>Revisione delle pull request per GitHub e GitLab (accesso con un codice dispositivo) e Azure DevOps (token di accesso personale), con commenti in linea e bozze cifrate</li>
+              <li>Revisione per GitHub e GitLab (accesso con un codice) e Azure DevOps (token di accesso personale), con commenti sulle righe e bozze cifrate</li>
               <li>Link di confronto e di pull request per GitHub, GitLab, Bitbucket Cloud e Azure DevOps</li>
-              <li>Temi chiaro e scuro in cinque toni ciascuno, e scorciatoie da tastiera per fetch, pull, push e nuovo branch</li>
+            </ul>
+          </div>
+          <div>
+            <h3>AI e agenti, se li vuoi</h3>
+            <ul>
+              <li>Messaggi di commit, descrizioni delle pull request e spiegazioni di commit e conflitti, con OpenCode, Anthropic o un servizio compatibile con OpenAI a tua scelta</li>
+              <li>Codex, Claude Code e OpenCode al lavoro in worktree separati, lontano dai tuoi file</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Comodità</h3>
+            <ul>
+              <li>Tema chiaro e scuro in cinque toni ciascuno, italiano e inglese</li>
+              <li>Scorciatoie da tastiera per ricerca, fetch, pull, push e nuovo branch</li>
             </ul>
           </div>
         </div>
+        <figure class="shot shot--pair">
+          <img src="../../../assets/img/apps/gittree-changes-it.webp?v=c59f938c07" width="1440" height="900" loading="lazy" alt="Le modifiche nel tema chiaro: file fuori e dentro lo stage, il messaggio di commit sotto, il diff del file aperto a destra">
+          <img src="../../../assets/img/apps/gittree-conflicts-it.webp?v=dc1b51cff7" width="1440" height="900" loading="lazy" alt="L’editor dei conflitti nel tema scuro: incoming e current affiancati, sotto il risultato con i pulsanti per scegliere">
+          <figcaption>Le modifiche pronte per un commit e l’editor dei conflitti.</figcaption>
+        </figure>
       </section>
 
       <section class="block" aria-labelledby="gittree-privacy">
         <h2 id="gittree-privacy">Privacy e sicurezza</h2>
         <ul class="prose">
           <li>Nessun account GitTree e nessuna telemetria integrata</li>
-          <li>Niente caricato in automatico</li>
-          <li>I token di accesso restano nel processo principale, cifrati con l’archivio sicuro del sistema</li>
+          <li>Niente viene caricato in automatico; con l’assistente AI il tuo codice va solo al servizio che scegli, quando lo chiedi</li>
+          <li>I token di accesso sono cifrati, con una chiave custodita nel portachiavi del sistema</li>
           <li>Le operazioni Git vengono validate ed eseguite una alla volta per repository, e le modifiche sono protette da uno snapshot</li>
         </ul>
       </section>
 
       <section class="block" aria-labelledby="gittree-install">
         <h2 id="gittree-install">Installazione</h2>
-        <p class="prose">Scarica l’installer per il tuo sistema dalla pagina della <a href="https://github.com/giannoccarol/gittree/releases/tag/v1.2.0" data-goatcounter-click="download-gittree">release più recente</a>. Finché non ci saranno i certificati di produzione, il sistema potrebbe avvisare che la build non è firmata.</p>
+        <p class="prose">Scarica l’installer per il tuo sistema dalla pagina della <a href="https://github.com/giannoccarol/gittree/releases/tag/v2.0.2" data-goatcounter-click="download-gittree">release più recente</a>. Finché non ci saranno i certificati di produzione, il sistema potrebbe avvisare che la build non è firmata.</p>
         <div class="table-wrap">
           <table class="modes">
             <caption class="visually-hidden">Download per piattaforma</caption>
@@ -159,14 +196,24 @@
             </tbody>
           </table>
         </div>
-        <p class="prose">Su Arch Linux e derivate:</p>
+        <p class="prose">Serve anche Git. Su Linux GitTree funziona da Ubuntu 22.04 e Debian 12 in poi. Su Arch Linux e derivate:</p>
         <pre><code>sudo pacman -U GitTree-*-linux-x64.pacman</code></pre>
+        <h3>Aggiornamenti</h3>
+        <p class="prose">GitTree cerca da solo le nuove versioni e le mostra nella barra degli strumenti. Decidi tu quando scaricarle e installarle.</p>
         <h3>Dai sorgenti</h3>
-        <p class="prose">Servono Node.js 22 o successivo, Git e npm:</p>
+        <p class="prose">Servono Git e <a href="https://rustup.rs">rustup</a>, che installa da solo il compilatore giusto. Su Debian e Ubuntu <code>packaging/install-linux-libraries.sh</code> aggiunge le librerie per la compilazione.</p>
         <pre><code>git clone https://github.com/giannoccarol/gittree.git
 cd gittree
-npm ci
-npm start</code></pre>
+cargo run --release -p gittree-app</code></pre>
+      </section>
+
+      <section class="block" aria-labelledby="gittree-credits">
+        <h2 id="gittree-credits">Crediti</h2>
+        <ul class="credits">
+          <li><strong>Zed Industries</strong>: <a href="https://github.com/zed-industries/gpui">GPUI</a>, la libreria dell’interfaccia.</li>
+          <li><strong>Longbridge</strong>: <a href="https://github.com/longbridge/gpui-kit">GPUI Component</a>, i campi, i menu e gli elenchi costruiti su GPUI.</li>
+          <li><strong>Phosphor Icons</strong>: le icone; <strong>The DM Sans Project Authors</strong>: il carattere dell’interfaccia.</li>
+        </ul>
       </section>
     </article>
   </main>
