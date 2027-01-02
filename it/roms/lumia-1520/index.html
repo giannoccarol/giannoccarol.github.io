@@ -162,7 +162,7 @@
           <div>
             <h4>Chiamate e audio</h4>
             <ul class="mark is-works">
-              <li>Chiamate con capsula e microfono</li>
+              <li>Chiamate in uscita e in entrata, con i quattro microfoni. Sull’RM-940 di un tester le due persone si sentono bene</li>
               <li>Altoparlante (amplificatore TI TAS2552) e capsula</li>
               <li>Rilevamento del jack delle cuffie</li>
               <li>Vibrazione, con tocchi di forza diversa</li>
@@ -194,23 +194,22 @@
           <div class="callout">
             <h3 class="status-title">In attesa delle vostre prove</h3>
             <ul class="mark is-testing">
-              <li>Blocchi e riavvii a schermo spento: corretti sul nostro 1520 nella build del 28/12/2026, nessun tester l’ha ancora confermato</li>
-              <li>Chiamate, dati mobili e GPS con SELinux enforcing: prima funzionavano, il telefono di prova non ha una SIM per riprovarli</li>
+              <li>Blocchi e riavvii a schermo spento: corretti sul nostro 1520 nella build del 28/12/2026. Un tester ha passato una prima notte senza blocchi, diteci come va la vostra</li>
+              <li>Schermo che si accende solo dopo più pressioni: a un tester con un RM-940 succede spesso, diteci se capita anche a voi. I tasti del volume lo accendono solo se attivate Risveglia dispositivo in Impostazioni &gt; Sistema &gt; Tasti</li>
+              <li>GPS con SELinux enforcing: prima funzionava, non è ancora stato riprovato</li>
               <li>Le nuove regolazioni della fotocamera all’aperto e lo stabilizzatore mentre si cammina</li>
               <li>I limiti termici alle temperature vere</li>
               <li>Aggiornamenti senza PC con le app Google installate: il telefono di prova non le ha</li>
-              <li>Chiamate in entrata</li>
-              <li>Chiamate con i quattro microfoni: mai provate con una SIM, diteci come vi sentono gli altri</li>
               <li>L’orologio dopo uno spegnimento completo con questa build</li>
               <li>Display sempre attivo: presente ma spento di default, mai provato su un 1520</li>
               <li>Durata della batteria su lunghi periodi</li>
-              <li>Modelli diversi dall’RM-937 (RM-938, RM-939, RM-940)</li>
+              <li>Modelli RM-938 e RM-939: ancora nessuna prova</li>
             </ul>
           </div>
           <div class="callout">
             <h3 class="status-title">Non funziona ancora</h3>
             <ul class="mark is-broken">
-              <li>Niente sospensione profonda con questo firmware: ora la CPU si spegne tra un risveglio e l’altro, ma in standby la batteria scende ancora più in fretta che con Windows</li>
+              <li>Niente sospensione profonda con questo firmware: ora la CPU si spegne tra un risveglio e l’altro, ma in standby la batteria scende ancora più in fretta che con Windows. Un tester ha perso il 19% in circa 8 ore di notte</li>
             </ul>
           </div>
         </div>
@@ -283,11 +282,19 @@
           <li>Riavvia.</li>
         </ol>
 
+        <h3>Se una prima installazione si ferma</h3>
+        <p class="prose">Per lo sblocco WPinternals ha bisogno di un’immagine di Windows di una versione che conosce. Se rifiuta quella del tuo telefono con «OS version not supported», dagliene una seconda come donatrice: quella del Lumia 950 XL, <code>RM1085_1078.0053.10586.13169.12742</code>, ha funzionato per un RM-940. Presta solo alcuni file: non installarla mai su un 1520.</p>
+        <p class="prose">Se il backup su Windows si ferma con <code>WinError 206</code>, la cartella dell’installer ha un percorso troppo lungo. Spostala in uno corto come <code>C:\bi</code>, attiva i percorsi lunghi di Windows (<code>LongPathsEnabled</code>) e riavvia l’installer: riprende da dove si era fermato.</p>
+        <p class="prose">Se in fastboot Windows mostra il telefono senza driver, installa a mano il driver USB di Google da Gestione dispositivi e scegli Android Bootloader Interface.</p>
+
+        <h3>App Google</h3>
+        <p class="prose">La ROM non le contiene. Un tester con un RM-940 ha aggiunto le <a href="https://github.com/MindTheGapps/11.0.0-arm/releases/tag/MindTheGapps-11.0.0-arm-20230922_081034">MindTheGapps 11.0.0 per ARM</a>: Play Store, accesso a Google, WhatsApp e Instagram funzionano. Fai il sideload del pacchetto dalla TWRP avviata in RAM, poi usa Wipe &gt; Format Data, che cancella tutto quello che c’è sul telefono. Se all’inizio il Play Store si chiude, svuota la sua cache e lascia che si aggiorni. Nel frattempo il telefono si scalda ed è un po’ lento.</p>
+
         <h3>Aggiornamento</h3>
         <p class="prose">Dalla build del 25/11/2026 in poi, apri Impostazioni &gt; Sistema &gt; Aggiornamenti: quando c’è una nuova build la mostra, la scarica e la installa attraverso la recovery, senza PC. Se il Wi-Fi cade, il download riprende da solo appena torna (dalla build del 26/11/2026 in poi). Le build precedenti al 25/11/2026 si aggiornano come prima: avvia l’installer in modalità Aggiornamento, oppure avvia di nuovo la TWRP (passo 2 qui sopra) e fai il sideload del nuovo zip senza cancellare i dati.</p>
 
         <h3>Tasti o gesti</h3>
-        <p class="prose">I tre tasti capacitivi funzionano da subito. Per usare i gesti, attiva la barra di navigazione sullo schermo in Impostazioni &gt; Sistema &gt; Pulsanti: i tasti e la loro retroilluminazione si spengono. Poi scegli la navigazione con i gesti in Impostazioni &gt; Sistema &gt; Gesti &gt; Navigazione del sistema.</p>
+        <p class="prose">I tre tasti capacitivi funzionano da subito. Per usare i gesti, attiva la barra di navigazione sullo schermo in Impostazioni &gt; Sistema &gt; Tasti: i tasti e la loro retroilluminazione si spengono. Poi scegli la navigazione con i gesti in Impostazioni &gt; Sistema &gt; Gesti &gt; Navigazione del sistema.</p>
 
         <h3>Se resta in bootloop</h3>
         <p class="prose">Se adb vede ancora il telefono, avvia l’installer in modalità Aggiornamento o Pulita: ferma il ciclo con <code>adb reboot bootloader</code>. Altrimenti arriva a lk1st, avvia la TWRP con <code>fastboot boot</code> e rifai il sideload della ROM. Volume su all’accensione apre sempre la modalità flash, la via del ritorno con WPinternals.</p>
@@ -337,7 +344,7 @@
           <dt>Fotocamera frontale</dt><dd>1,2 MP, video a 720p</dd>
           <dt>Batteria</dt><dd>3400 mAh, non removibile, ricarica wireless Qi</dd>
           <dt>Connessioni</dt><dd>LTE, Wi-Fi 802.11ac, Bluetooth 4.0, NFC, micro USB</dd>
-          <dt>Modelli</dt><dd>RM-937, RM-938, RM-939, RM-940. Le build sono provate su un RM-937</dd>
+          <dt>Modelli</dt><dd>RM-937, RM-938, RM-939, RM-940. Le build sono provate su un RM-937, e un tester le usa su un RM-940</dd>
         </dl>
         <p class="specs-source">Dalle <a href="https://web.archive.org/web/20140904084801/http://www.nokia.com/global/products/phone/lumia1520/specifications/">specifiche di Nokia</a> (copia archiviata) e da <a href="https://en.wikipedia.org/wiki/Nokia_Lumia_1520">Wikipedia</a>.</p>
       </section>

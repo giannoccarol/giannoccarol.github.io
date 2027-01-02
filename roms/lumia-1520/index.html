@@ -162,7 +162,7 @@
           <div>
             <h4>Calls and sound</h4>
             <ul class="mark is-works">
-              <li>Calls with the earpiece and the microphone</li>
+              <li>Calls in both directions, with the four microphones. On a tester’s RM-940 both sides hear each other well</li>
               <li>Loudspeaker (TI TAS2552 amplifier) and earpiece</li>
               <li>Headset jack detection</li>
               <li>Vibration, with touches of different strength</li>
@@ -194,23 +194,22 @@
           <div class="callout">
             <h3 class="status-title">Waiting for your reports</h3>
             <ul class="mark is-testing">
-              <li>Freezes and restarts with the screen off: fixed on our 1520 in build 2026-12-28, no tester has confirmed it yet</li>
-              <li>Calls, mobile data and GPS with SELinux enforcing: they worked before, the test phone has no SIM to try them again</li>
+              <li>Freezes and restarts with the screen off: fixed on our 1520 in build 2026-12-28. A tester had a first night with no freeze, tell us how yours goes</li>
+              <li>Screen that needs more than one press to wake up: a tester sees it often on an RM-940, tell us if yours does it too. The volume keys wake it only if you turn on Wake device in Settings &gt; System &gt; Buttons</li>
+              <li>GPS with SELinux enforcing: it worked before, not tried again yet</li>
               <li>The new camera settings outdoors, and the stabiliser while you walk</li>
               <li>The thermal limits at their real temperatures</li>
               <li>Updates through the Updater with Google apps installed: the test phone has none</li>
-              <li>Incoming calls</li>
-              <li>Calls with the four microphones: never tried with a SIM, tell us how the others hear you</li>
               <li>The clock after a full power off with this build</li>
               <li>Always-on display: included but off by default, never tested on a 1520</li>
               <li>Battery life over long periods</li>
-              <li>Models other than the RM-937 (RM-938, RM-939, RM-940)</li>
+              <li>Models RM-938 and RM-939: no reports yet</li>
             </ul>
           </div>
           <div class="callout">
             <h3 class="status-title">Not working yet</h3>
             <ul class="mark is-broken">
-              <li>No deep sleep on this firmware: the CPU now powers down between wakeups, but standby still drains the battery faster than on Windows</li>
+              <li>No deep sleep on this firmware: the CPU now powers down between wakeups, but standby still drains the battery faster than on Windows. A tester lost 19% in about 8 hours overnight</li>
             </ul>
           </div>
         </div>
@@ -283,6 +282,14 @@
           <li>Reboot.</li>
         </ol>
 
+        <h3>If something stops a first install</h3>
+        <p class="prose">To unlock, WPinternals needs a Windows image with a version it knows. If it refuses the one of your phone with “OS version not supported”, give it a second image as donor: the Lumia 950 XL one, <code>RM1085_1078.0053.10586.13169.12742</code>, worked for an RM-940. It only lends some files: never flash it on a 1520.</p>
+        <p class="prose">If the backup stops on Windows with <code>WinError 206</code>, the folder of the installer has too long a path. Move it to a short one like <code>C:\bi</code>, turn on long paths in Windows (<code>LongPathsEnabled</code>) and start it again: it goes on from where it stopped.</p>
+        <p class="prose">If Windows shows the phone in fastboot with a missing driver, install the Google USB driver by hand from Device Manager and pick Android Bootloader Interface.</p>
+
+        <h3>Google apps</h3>
+        <p class="prose">The ROM comes without them. A tester with an RM-940 added <a href="https://github.com/MindTheGapps/11.0.0-arm/releases/tag/MindTheGapps-11.0.0-arm-20230922_081034">MindTheGapps 11.0.0 for ARM</a>: Play Store, Google sign-in, WhatsApp and Instagram work. Sideload the package from the TWRP started in RAM, then use Wipe &gt; Format Data, which erases everything on the phone. If the Play Store closes at first, clear its cache and let it update itself. The phone gets warm and a bit slow while it does.</p>
+
         <h3>Updating</h3>
         <p class="prose">From build 2026-11-25 on, open Settings &gt; System &gt; Updater: it shows a new build when there is one, downloads it and installs it through the recovery, with no PC. If the Wi-Fi drops, the download goes on by itself once it is back (from build 2026-11-26 on). Builds older than 2026-11-25 have to be updated the old way: run the installer in Update mode, or boot the TWRP again (step 2 above) and sideload the new zip without wiping data.</p>
 
@@ -337,7 +344,7 @@
           <dt>Front camera</dt><dd>1.2 MP, 720p video</dd>
           <dt>Battery</dt><dd>3400 mAh, not removable, Qi wireless charging</dd>
           <dt>Connections</dt><dd>LTE, Wi-Fi 802.11ac, Bluetooth 4.0, NFC, micro USB</dd>
-          <dt>Models</dt><dd>RM-937, RM-938, RM-939, RM-940. The builds are tested on an RM-937</dd>
+          <dt>Models</dt><dd>RM-937, RM-938, RM-939, RM-940. The builds are tested on an RM-937, and a tester runs them on an RM-940</dd>
         </dl>
         <p class="specs-source">From <a href="https://web.archive.org/web/20140904084801/http://www.nokia.com/global/products/phone/lumia1520/specifications/">Nokia’s specifications</a> (archived copy) and <a href="https://en.wikipedia.org/wiki/Nokia_Lumia_1520">Wikipedia</a>.</p>
       </section>
