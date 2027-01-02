@@ -78,7 +78,7 @@
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
               Scarica la build 2026-12-30
             </a>
-            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Scarica l’installer</a>
+            <a class="button" href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.6" data-goatcounter-click="installer-1520">Scarica l’installer</a>
             <a class="button" href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a>
           </div>
         </div>
@@ -223,7 +223,7 @@
 
         <h3>Con l’installer (consigliato)</h3>
         <div class="prose">
-          <p>L’installer per Windows e Linux fa il backup del telefono, copia il firmware originale, installa BootShim e lk1st su EFIESP, crea le partizioni Android e poi installa la ROM. Avvia la TWRP del Lumia 1520 in RAM e non la scrive mai sul telefono. La sua <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.5/docs/GUIDE.md">guida</a> descrive ogni passo.</p>
+          <p>L’installer per Windows e Linux fa il backup del telefono, copia il firmware originale, installa BootShim e lk1st su EFIESP, crea le partizioni Android e poi installa la ROM. Avvia la TWRP del Lumia 1520 in RAM e non la scrive mai sul telefono. La sua <a href="https://github.com/lumia-msm8974/bandit-installer/blob/v0.3.6/docs/GUIDE.md">guida</a> descrive ogni passo.</p>
           <p>Ti servono:</p>
           <ul>
             <li>Un Lumia 1520 (RM-937, RM-938, RM-939 o RM-940)</li>
@@ -284,8 +284,8 @@
 
         <h3>Se una prima installazione si ferma</h3>
         <p class="prose">Per lo sblocco WPinternals ha bisogno di un’immagine di Windows di una versione che conosce. Se rifiuta quella del tuo telefono con «OS version not supported», dagliene una seconda come donatrice: quella del Lumia 950 XL, <code>RM1085_1078.0053.10586.13169.12742</code>, ha funzionato per un RM-940. Presta solo alcuni file: non installarla mai su un 1520.</p>
-        <p class="prose">Se il backup su Windows si ferma con <code>WinError 206</code>, la cartella dell’installer ha un percorso troppo lungo. Spostala in uno corto come <code>C:\bi</code>, attiva i percorsi lunghi di Windows (<code>LongPathsEnabled</code>) e riavvia l’installer: riprende da dove si era fermato.</p>
-        <p class="prose">Se in fastboot Windows mostra il telefono senza driver, installa a mano il driver USB di Google da Gestione dispositivi e scegli Android Bootloader Interface.</p>
+        <p class="prose">Se il backup su Windows si ferma con <code>WinError 206</code>, l’installer è precedente alla 0.3.6 e la sua cartella ha un percorso troppo lungo. Scarica quello nuovo, oppure sposta la cartella in un percorso corto come <code>C:\bi</code> e riavvialo: riprende da dove si era fermato.</p>
+        <p class="prose">Windows non ha un suo driver per il telefono in fastboot, e il driver USB di Google va assegnato a mano, una volta sola. Dalla 0.3.6 l’installer mostra i passi e va avanti da solo quando il driver è a posto.</p>
 
         <h3>App Google</h3>
         <p class="prose">La ROM non le contiene. Un tester con un RM-940 ha aggiunto le <a href="https://github.com/MindTheGapps/11.0.0-arm/releases/tag/MindTheGapps-11.0.0-arm-20230922_081034">MindTheGapps 11.0.0 per ARM</a>: Play Store, accesso a Google, WhatsApp e Instagram funzionano. Fai il sideload del pacchetto dalla TWRP avviata in RAM, poi usa Wipe &gt; Format Data, che cancella tutto quello che c’è sul telefono. Se all’inizio il Play Store si chiude, svuota la sua cache e lascia che si aggiorni. Nel frattempo il telefono si scalda ed è un po’ lento.</p>
@@ -308,7 +308,7 @@
         <ul class="links">
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261230-bandit" data-goatcounter-click="download-rom-1520">ROM, build del 30/12/2026</a><span>Release su GitHub con lo zip (circa 600 MB) e il suo SHA256SUMS. Lo zip contiene il firmware del telefono, quindi si installa da solo</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/lineage-18.1-20261219-bandit" data-goatcounter-click="download-rom-1520-prev">ROM, build del 19/12/2026</a><span>La build precedente, per tornare indietro: fai il sideload senza wipe</span></li>
-          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.5" data-goatcounter-click="installer-1520">Installer 0.3.5</a><span>Per Windows e Linux, con le modalità Completa, Pulita e Aggiornamento</span></li>
+          <li><a href="https://github.com/lumia-msm8974/bandit-installer/releases/tag/v0.3.6" data-goatcounter-click="installer-1520">Installer 0.3.6</a><span>Per Windows e Linux, con le modalità Completa, Pulita e Aggiornamento</span></li>
           <li><a href="https://github.com/lumia-msm8974/android_device_nokia_bandit/releases/tag/twrp-bandit-20261212" data-goatcounter-click="download-twrp-1520">TWRP per il Lumia 1520</a><span><code>twrp-3.7.0_9-2-bandit.img</code>, la scarica l’installer quando manca</span></li>
           <li><a href="https://github.com/ReneLergner/WPinternals">WPinternals</a><span>Sblocco del bootloader e modalità mass storage, solo su Windows</span></li>
         </ul>
